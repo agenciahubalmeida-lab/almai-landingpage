@@ -1,0 +1,9 @@
+{
+  "name": "almai-landingpage",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Landing page oficial ALM AI (v3 · Identidade Milênio Caminho 04) com trackeamento avançado Meta Pixel + CAPI",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
