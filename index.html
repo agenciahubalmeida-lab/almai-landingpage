@@ -11,12 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,400..700;1,125,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <!-- Meta Pixel Code (ALM AI · 4396005223955499 · PageView disparado com eventID deduplicado para CAPI) -->
   <script>
+    window.ALM_ANALYTICS_CONFIG = {
+      metaPixelId: '4396005223955499',
+      ga4MeasurementId: '',
+      clarityProjectId: ''
+    };
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '4396005223955499');
+    fbq('init', window.ALM_ANALYTICS_CONFIG.metaPixelId);
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4396005223955499&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
   <!-- End Meta Pixel Code -->
@@ -3251,6 +3256,59 @@
               /* ignore */
             }
           }
+          sendAnalyticsEvent(eventName, customData);
+        }
+
+        function sendAnalyticsEvent(eventName, params) {
+          if (typeof window.gtag === 'function') {
+            try {
+              window.gtag('event', eventName, params || {});
+            } catch {
+              /* ignore */
+            }
+          }
+          if (typeof window.clarity === 'function') {
+            try {
+              window.clarity('event', eventName);
+            } catch {
+              /* ignore */
+            }
+          }
+        }
+
+        // Carregamento automático opcional de GA4 e Microsoft Clarity quando configurados
+        (function loadOptionalAnalytics() {
+          const cfg = window.ALM_ANALYTICS_CONFIG || {};
+          if (cfg.ga4MeasurementId) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', cfg.ga4MeasurementId, { send_page_view: true });
+            const gs = document.createElement('script');
+            gs.async = true;
+            gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4MeasurementId);
+            document.head.appendChild(gs);
+          }
+          if (cfg.clarityProjectId) {
+            (function (c, l, a, r, i, t, y) {
+              c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+              t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+              y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+            })(window, document, 'clarity', 'script', cfg.clarityProjectId);
+          }
+        })();
+
+        // ID anônimo de sessão da LP para correlacionar visita -> signup -> checkout no app
+        const SESSION_KEY = 'alm_lp_sid_v1';
+        let sessionId = '';
+        try {
+          sessionId = window.sessionStorage.getItem(SESSION_KEY) || '';
+          if (!sessionId) {
+            sessionId = genEventId();
+            window.sessionStorage.setItem(SESSION_KEY, sessionId);
+          }
+        } catch {
+          sessionId = genEventId();
         }
 
         function decorateSignupUrl(rawHref, planKey) {
@@ -3265,6 +3323,7 @@
             const fbc = readCookie('_fbc');
             if (fbp) url.searchParams.set('fbp', fbp);
             if (fbc) url.searchParams.set('fbc', fbc);
+            if (sessionId) url.searchParams.set('alm_sid', sessionId);
             if (planKey && PLAN_META[planKey]) {
               url.searchParams.set('plan', planKey);
             }
@@ -3294,12 +3353,14 @@
                   viewTimer = setTimeout(() => {
                     if (firedViewContent) return;
                     firedViewContent = true;
-                    sendDualEvent('ViewContent', {
+                    const vcData = {
                       content_name: 'Planos ALM AI',
                       content_category: 'saas_plan',
                       content_type: 'product',
                       content_ids: ['alm_ai_lite', 'alm_ai_plus', 'alm_ai_max']
-                    }, true, false);
+                    };
+                    sendDualEvent('ViewContent', vcData, true, false);
+                    sendAnalyticsEvent('view_plans', vcData);
                     plansObserver.disconnect();
                   }, 1000);
                 }
@@ -3312,7 +3373,7 @@
           plansObserver.observe(plansEl);
         }
 
-        // 3) SignupStart (custom) + decoração cross-domain de UTMs/fbclid/fbp/fbc/plan
+        // 3) SignupStart (custom) + decoração cross-domain de UTMs/fbclid/fbp/fbc/plan/alm_sid
         document.querySelectorAll('[data-signup-cta]').forEach((cta) => {
           const planKey = cta.dataset.plan || 'lite';
           const ctaLocation = cta.dataset.ctaLocation || 'unknown';
@@ -3321,7 +3382,7 @@
           cta.addEventListener('click', () => {
             cta.href = decorateSignupUrl(cta.href, planKey);
             const planInfo = PLAN_META[planKey] || PLAN_META.lite;
-            sendDualEvent('SignupStart', {
+            const signupData = {
               plan: planKey,
               content_name: planInfo.name,
               content_ids: [planInfo.id],
@@ -3329,8 +3390,71 @@
               content_category: 'saas_subscription',
               plan_monthly_price: planInfo.monthlyPrice,
               cta_location: ctaLocation
-            }, false, true);
+            };
+            sendDualEvent('SignupStart', signupData, false, true);
+            sendAnalyticsEvent('signup_start', signupData);
           });
+        });
+
+        // 4) Tempo ativo na página (só conta aba visível: 15s, 30s, 60s, 120s + resumo na saída)
+        const TIME_MILESTONES = [15, 30, 60, 120];
+        const firedTimeMilestones = new Set();
+        let engagedSeconds = 0;
+        let maxScrollPct = 0;
+        let exitSent = false;
+
+        setInterval(() => {
+          if (document.visibilityState !== 'visible') return;
+          engagedSeconds += 1;
+          TIME_MILESTONES.forEach((sec) => {
+            if (engagedSeconds >= sec && !firedTimeMilestones.has(sec)) {
+              firedTimeMilestones.add(sec);
+              sendPixelCustom('TimeOnPage', { seconds: sec });
+            }
+          });
+        }, 1000);
+
+        // 5) Profundidade de rolagem (25%, 50%, 75%, 100%)
+        const SCROLL_MILESTONES = [25, 50, 75, 100];
+        const firedScrollMilestones = new Set();
+        function checkScrollDepth() {
+          const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
+          if (pct > maxScrollPct) maxScrollPct = pct;
+          SCROLL_MILESTONES.forEach((m) => {
+            if (pct >= m && !firedScrollMilestones.has(m)) {
+              firedScrollMilestones.add(m);
+              sendPixelCustom('ScrollDepth', { percent: m });
+            }
+          });
+        }
+        window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+        // 6) Rastreamento universal de cliques em botões e links da LP
+        document.addEventListener('click', (ev) => {
+          const target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+          if (!target || target.hasAttribute('data-signup-cta')) return;
+          const label = (target.dataset.ctaLocation || target.dataset.scenario || target.dataset.slot || target.dataset.lead || target.id || target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+          const href = target.tagName === 'A' ? (target.getAttribute('href') || '').slice(0, 120) : '';
+          sendPixelCustom('ButtonClick', {
+            button_label: label || 'button',
+            button_tag: target.tagName.toLowerCase(),
+            button_target: href || 'ui_action'
+          });
+        }, { passive: true });
+
+        // 7) Resumo de sessão ao sair (tempo ativo total + rolagem máxima)
+        function sendExitSummary() {
+          if (exitSent || engagedSeconds < 2) return;
+          exitSent = true;
+          sendAnalyticsEvent('lp_session_summary', {
+            engaged_seconds: engagedSeconds,
+            max_scroll_pct: maxScrollPct
+          });
+        }
+        window.addEventListener('pagehide', sendExitSummary);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') sendExitSummary();
         });
 
         window.ALMTracking = {
