@@ -10,8 +10,6 @@ const ALLOWED_EVENTS = new Set([
   'PageView',
   'ViewContent',
   'SignupStart',
-  'InitiateCheckout',
-  'Lead',
   'SimulatorStart',
   'SimulatorComplete',
   'FAQOpen',

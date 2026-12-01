@@ -13,8 +13,8 @@ Landing page oficial da **ALM AI** (`++ BY HUB ALMEIDA`) na identidade **Milêni
   - `SimulatorStart`, `SimulatorComplete`, `FAQOpen`, `WorkModuleSelect` *(Pixel custom)*: sinais de engajamento comportamental sem dados pessoais.
 - **Persistência de atribuição e repasse cross-domain:**
   - Captura `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid` e `plan`, salvando primeiro toque e último toque por 90 dias em `localStorage`.
-  - Decora automaticamente os links de `https://alm-ai.vercel.app/signup` com UTMs, `fbclid`, `fbp`, `fbc` reais (quando existirem, sem fabricar cookies) e `plan=lite|plus|max`.
-- **Eventos que pertencem ao App (`alm-ai.vercel.app` / VYVE CRM):**
+  - Decora automaticamente os links de `https://almai.hubalmeida.com.br/signup` com UTMs, `fbclid`, `fbp`, `fbc` reais (quando existirem, sem fabricar cookies) e `plan=lite|plus|max`.
+- **Eventos que pertencem ao App (`almai.hubalmeida.com.br` / VYVE CRM):**
   - `Lead` (cadastro concluído), `InitiateCheckout` (entrada no pagamento em `BRL`) e `Purchase` (**CAPI-only** disparado de forma idempotente pelo webhook confirmado do Asaas em `BRL` com Advanced Matching SHA-256).
 
 ## Variáveis de Ambiente na Vercel
