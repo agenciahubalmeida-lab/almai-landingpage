@@ -3202,9 +3202,28 @@
           return Object.assign({}, first, last);
         }
 
+        function getEffectiveFbc() {
+          const cookieFbc = readCookie('_fbc');
+          if (cookieFbc) return cookieFbc;
+          const attr = getAttributionParams();
+          if (attr.fbclid) {
+            return 'fb.1.' + Date.now() + '.' + attr.fbclid;
+          }
+          return '';
+        }
+
+        function withUtmParams(baseData) {
+          const attr = getAttributionParams();
+          const out = Object.assign({}, baseData || {});
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+            if (attr[k]) out[k] = attr[k];
+          });
+          return out;
+        }
+
         function sendCapi(eventName, eventId, customData, useBeacon) {
           const fbp = readCookie('_fbp');
-          const fbc = readCookie('_fbc');
+          const fbc = getEffectiveFbc();
           const payload = {
             event_name: eventName,
             event_id: eventId,
@@ -3213,6 +3232,7 @@
           };
           if (fbp) payload.fbp = fbp;
           if (fbc) payload.fbc = fbc;
+          if (sessionId) payload.alm_sid = sessionId;
 
           const body = JSON.stringify(payload);
           if (useBeacon && navigator.sendBeacon) {
@@ -3237,14 +3257,15 @@
 
         function sendDualEvent(eventName, customData, isStandard, useBeacon) {
           const eventId = genEventId();
+          const enriched = withUtmParams(customData);
           if (typeof window.fbq === 'function') {
             try {
-              window.fbq(isStandard ? 'track' : 'trackCustom', eventName, customData || {}, { eventID: eventId });
+              window.fbq(isStandard ? 'track' : 'trackCustom', eventName, enriched, { eventID: eventId });
             } catch {
               /* ignore */
             }
           }
-          sendCapi(eventName, eventId, customData, !!useBeacon);
+          sendCapi(eventName, eventId, enriched, !!useBeacon);
           return eventId;
         }
 
@@ -3320,7 +3341,7 @@
               if (attr[k]) url.searchParams.set(k, attr[k]);
             });
             const fbp = readCookie('_fbp');
-            const fbc = readCookie('_fbc');
+            const fbc = getEffectiveFbc();
             if (fbp) url.searchParams.set('fbp', fbp);
             if (fbc) url.searchParams.set('fbc', fbc);
             if (sessionId) url.searchParams.set('alm_sid', sessionId);
