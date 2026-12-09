@@ -3158,6 +3158,15 @@
           }
         }
 
+        function writeCookie(name, value, maxAgeSec) {
+          try {
+            const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+            document.cookie = name + '=' + encodeURIComponent(value) + '; Path=/; Max-Age=' + maxAgeSec + '; SameSite=Lax' + secure;
+          } catch {
+            /* cookie blocked */
+          }
+        }
+
         function safeStorageGet(key) {
           try {
             const raw = window.localStorage.getItem(key);
@@ -3189,12 +3198,29 @@
             if (v && v.trim()) fresh[k] = v.trim().slice(0, 120);
           });
 
+          const existingCookieFbc = readCookie('_fbc');
+          if (fresh.fbclid) {
+            if (existingCookieFbc && existingCookieFbc.endsWith('.' + fresh.fbclid)) {
+              fresh.fbc = existingCookieFbc;
+            } else {
+              fresh.fbc = 'fb.1.' + Date.now() + '.' + fresh.fbclid;
+              writeCookie('_fbc', fresh.fbc, 7776000);
+            }
+          } else if (existingCookieFbc && existingCookieFbc.startsWith('fb.')) {
+            fresh.fbc = existingCookieFbc;
+          }
+
           if (Object.keys(fresh).length > 0) {
             if (!safeStorageGet(ATTR_FIRST_KEY)) {
               safeStorageSet(ATTR_FIRST_KEY, fresh);
             }
             const prevLast = safeStorageGet(ATTR_LAST_KEY) || {};
             safeStorageSet(ATTR_LAST_KEY, Object.assign({}, prevLast, fresh));
+          }
+
+          const merged = getAttributionParams();
+          if (merged.fbc && !readCookie('_fbc') && merged.fbc.startsWith('fb.')) {
+            writeCookie('_fbc', merged.fbc, 7776000);
           }
         }
 
@@ -3206,10 +3232,18 @@
 
         function getEffectiveFbc() {
           const cookieFbc = readCookie('_fbc');
-          if (cookieFbc) return cookieFbc;
+          if (cookieFbc && cookieFbc.startsWith('fb.')) return cookieFbc;
           const attr = getAttributionParams();
+          if (attr.fbc && attr.fbc.startsWith('fb.')) {
+            writeCookie('_fbc', attr.fbc, 7776000);
+            return attr.fbc;
+          }
           if (attr.fbclid) {
-            return 'fb.1.' + Date.now() + '.' + attr.fbclid;
+            const created = 'fb.1.' + Date.now() + '.' + attr.fbclid;
+            const prevLast = safeStorageGet(ATTR_LAST_KEY) || {};
+            safeStorageSet(ATTR_LAST_KEY, Object.assign({}, prevLast, { fbc: created }));
+            writeCookie('_fbc', created, 7776000);
+            return created;
           }
           return '';
         }
@@ -3364,46 +3398,65 @@
           content_category: 'saas'
         }, true, false);
 
-        // 2) ViewContent quando #planos fica >=50% visível por >=1s (uma vez)
+        // 2) ViewContent quando #planos entra na viewport (mobile-safe: threshold 5% + fallback de rolagem)
+        function triggerViewContentOnce() {
+          if (firedViewContent) return;
+          firedViewContent = true;
+          const vcData = {
+            content_name: 'Planos ALM AI',
+            content_category: 'saas_plan',
+            content_type: 'product',
+            content_ids: ['alm_ai_lite', 'alm_ai_plus', 'alm_ai_max']
+          };
+          sendDualEvent('ViewContent', vcData, true, false);
+          sendAnalyticsEvent('view_plans', vcData);
+        }
+
         const plansEl = document.getElementById('planos');
-        if (plansEl && 'IntersectionObserver' in window) {
+        if (plansEl) {
           let viewTimer = null;
-          const plansObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (firedViewContent) return;
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-                if (!viewTimer) {
-                  viewTimer = setTimeout(() => {
-                    if (firedViewContent) return;
-                    firedViewContent = true;
-                    const vcData = {
-                      content_name: 'Planos ALM AI',
-                      content_category: 'saas_plan',
-                      content_type: 'product',
-                      content_ids: ['alm_ai_lite', 'alm_ai_plus', 'alm_ai_max']
-                    };
-                    sendDualEvent('ViewContent', vcData, true, false);
-                    sendAnalyticsEvent('view_plans', vcData);
-                    plansObserver.disconnect();
-                  }, 1000);
+          if ('IntersectionObserver' in window) {
+            const plansObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (firedViewContent) return;
+                if (entry.isIntersecting) {
+                  if (!viewTimer) {
+                    viewTimer = setTimeout(() => {
+                      triggerViewContentOnce();
+                      plansObserver.disconnect();
+                    }, 800);
+                  }
+                } else if (viewTimer) {
+                  clearTimeout(viewTimer);
+                  viewTimer = null;
                 }
-              } else if (viewTimer) {
-                clearTimeout(viewTimer);
-                viewTimer = null;
-              }
-            });
-          }, { threshold: [0.5] });
-          plansObserver.observe(plansEl);
+              });
+            }, { threshold: [0.05, 0.15] });
+            plansObserver.observe(plansEl);
+          }
+          const checkPlansFallback = () => {
+            if (firedViewContent) return;
+            const rect = plansEl.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15) {
+              triggerViewContentOnce();
+            }
+          };
+          window.addEventListener('scroll', checkPlansFallback, { passive: true });
         }
 
         // 3) SignupStart (custom) + decoração cross-domain de UTMs/fbclid/fbp/fbc/plan/alm_sid
         document.querySelectorAll('[data-signup-cta]').forEach((cta) => {
           const planKey = cta.dataset.plan || 'lite';
           const ctaLocation = cta.dataset.ctaLocation || 'unknown';
-          cta.href = decorateSignupUrl(cta.href, planKey);
+          const refreshHref = () => {
+            cta.href = decorateSignupUrl(cta.href, planKey);
+          };
+          refreshHref();
+          cta.addEventListener('pointerdown', refreshHref, { passive: true });
+          cta.addEventListener('touchstart', refreshHref, { passive: true });
 
           cta.addEventListener('click', () => {
-            cta.href = decorateSignupUrl(cta.href, planKey);
+            refreshHref();
             const planInfo = PLAN_META[planKey] || PLAN_META.lite;
             const signupData = {
               plan: planKey,
