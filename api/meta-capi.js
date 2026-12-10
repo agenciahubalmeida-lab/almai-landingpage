@@ -1,5 +1,7 @@
 'use strict';
 
+const crypto = require('node:crypto');
+
 const GRAPH_API_VERSION = process.env.META_GRAPH_API_VERSION || 'v22.0';
 const DEFAULT_PIXEL_ID = '4396005223955499';
 const REQUEST_TIMEOUT_MS = 6000;
@@ -10,12 +12,12 @@ const ALLOWED_EVENTS = new Set([
   'PageView',
   'ViewContent',
   'SignupStart',
-  'InitiateCheckout',
-  'Lead',
   'SimulatorStart',
   'SimulatorComplete',
   'FAQOpen',
-  'WorkModuleSelect'
+  'WorkModuleSelect',
+  'VideoDemoOpen',
+  'CycleSelect'
 ]);
 
 const ALLOWED_CUSTOM_KEYS = new Set([
@@ -26,11 +28,18 @@ const ALLOWED_CUSTOM_KEYS = new Set([
   'currency',
   'value',
   'plan',
+  'cycle',
   'plan_monthly_price',
   'cta_location',
   'scenario',
   'faq_id',
-  'module_id'
+  'module_id',
+  'video',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term'
 ]);
 
 const ipBuckets = new Map();
@@ -72,7 +81,6 @@ function sanitizeUrl(rawUrl) {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return undefined;
-    // Strip potential PII keys if accidentally present
     for (const key of ['email', 'em', 'phone', 'ph', 'token', 'access_token']) {
       parsed.searchParams.delete(key);
     }
@@ -163,7 +171,7 @@ module.exports = async function handler(req, res) {
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
   const pixelId = process.env.META_PIXEL_ID || DEFAULT_PIXEL_ID;
   if (!accessToken) {
-    return res.status(503).json({ ok: false, error: 'CAPI not configured' });
+    return res.status(200).json({ ok: false, skipped: true, event_id: eventId, reason: 'capi_token_pending' });
   }
 
   const eventTime = Math.floor(Date.now() / 1000);
@@ -171,19 +179,25 @@ module.exports = async function handler(req, res) {
   const userAgent = sanitizeString(req.headers['user-agent'], 512);
   const fbp = sanitizeFbpFbc(body.fbp, 'fb.');
   const fbc = sanitizeFbpFbc(body.fbc, 'fb.');
+  const almSid = sanitizeString(body.alm_sid, 120);
   const customData = sanitizeCustomData(body.custom_data);
 
-  // Enforce semantic rule: SignupStart never sends conversion revenue value
+  // Regra semântica: SignupStart nunca envia valor monetário de conversão
   if (eventName === 'SignupStart' && customData && 'value' in customData) {
     delete customData.value;
     delete customData.currency;
   }
 
-  const userData = {};
+  const userData = {
+    country: [crypto.createHash('sha256').update('br').digest('hex')]
+  };
   if (clientIp) userData.client_ip_address = clientIp;
   if (userAgent) userData.client_user_agent = userAgent;
   if (fbp) userData.fbp = fbp;
   if (fbc) userData.fbc = fbc;
+  if (almSid) {
+    userData.external_id = [crypto.createHash('sha256').update(almSid).digest('hex')];
+  }
 
   const eventPayload = {
     event_name: eventName,
