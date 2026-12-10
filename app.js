@@ -399,9 +399,9 @@
         const ATTR_TTL_MS = 90 * 24 * 60 * 60 * 1000;
         const ALLOWLIST_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'plan'];
         const PLAN_META = {
-          lite: { id: 'alm_ai_lite', name: 'ALM Lite', monthlyPrice: 99.90 },
-          plus: { id: 'alm_ai_plus', name: 'ALM Plus', monthlyPrice: 197.90 },
-          max: { id: 'alm_ai_max', name: 'ALM Max', monthlyPrice: 397.90 }
+          mensal: { id: 'alm_ai_mensal', name: 'ALM AI Mensal', monthlyPrice: 97.00 },
+          trimestral: { id: 'alm_ai_trimestral', name: 'ALM AI Trimestral', monthlyPrice: 247.00 },
+          anual: { id: 'alm_ai_anual', name: 'ALM AI Anual', monthlyPrice: 797.00 }
         };
 
         const firedSimStart = new Set();
@@ -674,7 +674,7 @@
             content_name: 'Planos ALM AI',
             content_category: 'saas_plan',
             content_type: 'product',
-            content_ids: ['alm_ai_lite', 'alm_ai_plus', 'alm_ai_max']
+            content_ids: ['alm_ai_mensal', 'alm_ai_trimestral', 'alm_ai_anual']
           };
           sendDualEvent('ViewContent', vcData, true, false);
           sendAnalyticsEvent('view_plans', vcData);
@@ -714,7 +714,7 @@
 
         // 3) SignupStart (custom) + decoração cross-domain de UTMs/fbclid/fbp/fbc/plan/alm_sid
         document.querySelectorAll('[data-signup-cta]').forEach((cta) => {
-          const planKey = cta.dataset.plan || 'lite';
+          const planKey = cta.dataset.plan || 'mensal';
           const ctaLocation = cta.dataset.ctaLocation || 'unknown';
           const refreshHref = () => {
             cta.href = decorateSignupUrl(cta.href, planKey);
@@ -725,7 +725,7 @@
 
           cta.addEventListener('click', () => {
             refreshHref();
-            const planInfo = PLAN_META[planKey] || PLAN_META.lite;
+            const planInfo = PLAN_META[planKey] || PLAN_META.mensal;
             const signupData = {
               plan: planKey,
               content_name: planInfo.name,
