@@ -8,208 +8,336 @@
   const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ============================================================================
-   * 1. ANIMAÇÃO CONTÍNUA DAS 4 NOTIFICAÇÕES DO HERO (COPY V6 OFICIAL DUDU)
+   * 1. HERO PUSH REAL COMPACTO (4 NOTIFICAÇÕES REAIS · COPY V7 + SVGs MIGUEL)
    * ========================================================================== */
-  const heroEvents = [
+  const heroPushEvents = [
     {
-      status: 'ALM AI · AGENDAMENTO AO VIVO',
-      tag: 'Google Calendar · Agora',
-      tagClass: '',
-      title: 'Reunião marcada · Carla Mendes',
-      body: 'Mandou foto no WhatsApp. IA respondeu em 4s e confirmou Qui 14h30 na agenda.',
-      isPixBox: false,
-      pillMain: 'Google Calendar · Qui 14h30 ✓',
-      pillDot: '',
-      pillSecK: 'KANBAN',
-      pillSecV: '+1 Agendado',
-      histBadge: 'AGENDA ✓',
-      histClass: 'cal',
-      histText: '<strong>Reunião marcada · Carla Mendes</strong> · Qui 14h30',
-      histTime: '21:47'
+      id: 'pix',
+      iconClass: 'ev-pix',
+      progressColor: '#00D1B2',
+      header: 'Banco · agora',
+      title: 'Pix recebido: R$ 380,00',
+      detail: 'Lucas Ribeiro · via ALM AI',
+      iconSvg:
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 3.2L15.6 6.8L12 10.4L8.4 6.8L12 3.2Z" stroke="#00D1B2" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<path d="M12 13.6L15.6 17.2L12 20.8L8.4 17.2L12 13.6Z" stroke="#00D1B2" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<path d="M6.8 8.4L10.4 12L6.8 15.6L3.2 12L6.8 8.4Z" fill="#00D1B2"/>' +
+          '<path d="M17.2 8.4L20.8 12L17.2 15.6L13.6 12L17.2 8.4Z" fill="#00D1B2"/>' +
+        '</svg>',
+      rightHtml: '<span class="push-pill-pix">+ R$ 380</span>'
     },
     {
-      status: 'ALM AI · PIX & VENDA FECHADA',
-      tag: 'Pix recebido · +R$ 380,00',
-      tagClass: 'pix',
-      title: 'Venda fechada · Lucas R.',
-      body: 'Pagou pelo link enviado pela ALM AI. Movido para "Fechado" no Kanban.',
-      isPixBox: true,
-      pillMain: 'Pix recebido · +R$ 380,00 ✓',
-      pillDot: 'green',
-      pillSecK: 'KANBAN',
-      pillSecV: 'Movido p/ Fechado',
-      histBadge: 'PIX +R$ 380',
-      histClass: '',
-      histText: '<strong>Venda fechada · Lucas R.</strong> · Movido p/ Fechado',
-      histTime: '21:49'
+      id: 'calendar',
+      iconClass: 'ev-cal',
+      progressColor: '#1F4FD8',
+      header: 'Google Agenda · 1m',
+      title: 'Reunião confirmada · Qui 14h30',
+      detail: 'Carla Mendes · via WhatsApp',
+      iconSvg:
+        '<svg width="40" height="40" viewBox="0 0 40 40" fill="none">' +
+          '<rect width="40" height="11" fill="#1F4FD8"/>' +
+          '<text x="20" y="27" text-anchor="middle" fill="#111111" font-family="Archivo, sans-serif" font-weight="800" font-size="14">18</text>' +
+          '<rect x="0" y="36" width="10" height="4" fill="#4285F4"/>' +
+          '<rect x="10" y="36" width="10" height="4" fill="#34A853"/>' +
+          '<rect x="20" y="36" width="10" height="4" fill="#FBBC05"/>' +
+          '<rect x="30" y="36" width="10" height="4" fill="#EA4335"/>' +
+        '</svg>',
+      rightHtml:
+        '<span class="push-check-circle" aria-hidden="true">' +
+          '<svg width="14" height="14" viewBox="0 0 16 16" fill="none">' +
+            '<path class="push-check-path" d="M3 8.5L6.5 12L13 4.5" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+        '</span>'
     },
     {
-      status: 'ALM AI · RETOMADA 48H CONVERTIDA',
-      tag: 'Follow-up 48h · +R$ 620,00',
-      tagClass: 'followup',
-      title: 'Orçamento recuperado · Rafael T.',
-      body: 'IA retomou conversa parada há 2 dias. Cliente fechou no Pix na hora.',
-      isPixBox: true,
-      pillMain: 'Follow-up 48h · +R$ 620,00 ✓',
-      pillDot: 'orange',
-      pillSecK: 'RETOMADA',
-      pillSecV: 'Pix na hora',
-      histBadge: '48H +R$ 620',
-      histClass: 'fu',
-      histText: '<strong>Orçamento recuperado · Rafael T.</strong> · Pix na hora',
-      histTime: '21:52'
+      id: 'whatsapp',
+      iconClass: 'ev-wpp',
+      progressColor: '#25D366',
+      header: 'WhatsApp · 2m',
+      title: 'Foto respondida em 4s',
+      detail: 'Ana Paula · preço e catálogo',
+      iconSvg:
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 3C7.03 3 3 6.84 3 11.58C3 13.28 3.53 14.87 4.44 16.2L3.5 20.5L8 19.56C9.22 20.14 10.58 20.46 12 20.46C16.97 20.46 21 16.62 21 11.88C21 7.14 16.97 3 12 3Z" fill="#FFFFFF"/>' +
+          '<rect x="8" y="8.6" width="8" height="6.2" rx="1.2" stroke="#16A34A" stroke-width="1.4"/>' +
+          '<circle cx="10.2" cy="10.8" r="0.8" fill="#16A34A"/>' +
+          '<path d="M8.8 14L11 11.8L12.7 13.3L14 12.2L15.4 14" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</svg>',
+      rightHtml:
+        '<span class="push-wpp-right">' +
+          '<span class="push-wpp-ticks" aria-hidden="true">' +
+            '<svg class="tick-1" width="13" height="10" viewBox="0 0 14 10" fill="none"><path d="M1.5 5.2L4.8 8.5L12 1.5" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '<svg class="tick-2" width="13" height="10" viewBox="0 0 14 10" fill="none"><path d="M1.5 5.2L4.8 8.5L12 1.5" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</span>' +
+          '<span class="push-wpp-sec">4s</span>' +
+        '</span>'
     },
-    /* CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 -> tag: 'Fora do expediente · 22h15', body: 'Chamou à noite fora do horário. IA tirou dúvidas e reservou Sex 10h00.' */
     {
-      status: 'ALM AI · ATENDIMENTO NO RECESSO',
-      tag: 'Recesso · 22h15',
-      tagClass: 'recesso',
-      title: 'Agenda confirmada · Marina Costa',
-      body: 'Chamou no recesso de fim de ano. IA tirou dúvidas e reservou Sex 10h00.',
-      isPixBox: false,
-      pillMain: 'Reservado · Sex 10h00 + Resumo ✓',
-      pillDot: '',
-      pillSecK: 'RECESSO',
-      pillSecV: '24h no ar',
-      histBadge: '22H15 ✓',
-      histClass: 'cal',
-      histText: '<strong>Agenda confirmada · Marina Costa</strong> · Sex 10h00',
-      histTime: '22:15'
+      id: 'followup',
+      iconClass: 'ev-hub',
+      progressColor: '#F26A1B',
+      header: 'ALM AI · 48h',
+      title: 'Pix recuperado: R$ 620,00',
+      detail: 'Rafael Torres · follow-up automático',
+      iconSvg:
+        '<svg width="24" height="24" viewBox="0 0 112 112" fill="none">' +
+          '<g transform="translate(6 6)">' +
+            '<path d="M8 94 43 18h14L22 94zM40 94 66 40l30 54H77L64 70 51 94z" fill="#EFE6D2"/>' +
+            '<path d="m50 80 13-26 13 26z" fill="#F26A1B"/>' +
+          '</g>' +
+        '</svg>',
+      rightHtml: '<span class="push-pill-hub">+ R$ 620 <span class="hub-arrow">↗</span></span>'
     }
   ];
 
-  let currentHeroIdx = 0;
-  let heroTimer = null;
+  const heroSectionEl = document.getElementById('hero-section');
+  const pushBannerEl = document.getElementById('hero-push-banner');
+  const pushIconEl = document.getElementById('hero-push-icon');
+  const pushHeaderEl = document.getElementById('hero-push-header');
+  const pushTitleEl = document.getElementById('hero-push-title');
+  const pushDetailEl = document.getElementById('hero-push-detail');
+  const pushRightEl = document.getElementById('hero-push-right');
+  const pushProgressEl = document.getElementById('hero-push-progress');
+  const pushDots = document.querySelectorAll('#hero-push-dots .push-dot');
 
-  const cardEl = document.getElementById('hero-active-card');
-  const progEl = document.getElementById('hero-progress-bar');
-  const statusEl = document.getElementById('hero-status-label');
-  const notifBoxEl = document.getElementById('hero-notif-box');
-  const tagPillEl = document.getElementById('hero-tag-pill');
-  const stepCounterEl = document.getElementById('hero-step-counter');
-  const titleEl = document.getElementById('hero-notif-title');
-  const bodyEl = document.getElementById('hero-notif-body');
-  const pillMainEl = document.getElementById('hero-pill-main');
-  const pillMainTextEl = document.getElementById('hero-pill-main-text');
-  const pillDotEl = document.getElementById('hero-pill-dot');
-  const pillSecEl = document.getElementById('hero-pill-sec');
-  const pillSecKEl = document.getElementById('hero-pill-sec-k');
-  const pillSecVEl = document.getElementById('hero-pill-sec-v');
-  const historyStackEl = document.getElementById('hero-history-stack');
-  const stepDots = document.querySelectorAll('#hero-step-dots .gc-step-dot');
+  let currentPushIdx = 0;
+  let pushTimer = null;
+  let heroInView = true;
 
-  function renderHeroEvent(idx, animate) {
-    if (!cardEl) return;
-    const ev = heroEvents[idx];
-    const next1 = heroEvents[(idx + heroEvents.length - 1) % heroEvents.length];
-    const next2 = heroEvents[(idx + heroEvents.length - 2) % heroEvents.length];
+  function renderPush(idx, animate) {
+    if (!pushBannerEl) return;
+    const ev = heroPushEvents[idx] || heroPushEvents[0];
+    pushIconEl.className = 'push-icon-slot ' + ev.iconClass;
+    pushIconEl.innerHTML = ev.iconSvg;
+    pushHeaderEl.textContent = ev.header;
+    pushTitleEl.textContent = ev.title;
+    pushDetailEl.textContent = ev.detail;
+    pushRightEl.innerHTML = ev.rightHtml;
+    pushProgressEl.style.background = ev.progressColor;
 
-    statusEl.textContent = ev.status;
-    tagPillEl.textContent = ev.tag;
-    tagPillEl.className = 'notif-tag-pill' + (ev.tagClass ? ' ' + ev.tagClass : '');
-    stepCounterEl.textContent = '0' + (idx + 1) + '/04';
-    titleEl.textContent = ev.title;
-    bodyEl.textContent = ev.body;
-    notifBoxEl.className = 'notif-main-box' + (ev.isPixBox ? ' is-pix' : '');
-
-    pillMainTextEl.textContent = ev.pillMain;
-    pillDotEl.className = 'pill-dot' + (ev.pillDot ? ' ' + ev.pillDot : '');
-    pillSecKEl.textContent = ev.pillSecK;
-    pillSecVEl.textContent = ev.pillSecV;
-
-    stepDots.forEach((d, i) => d.classList.toggle('active', i === idx));
-
-    historyStackEl.innerHTML =
-      '<div class="history-toast ' + (animate ? 'entering' : '') + '">' +
-        '<div class="history-toast-left">' +
-          '<span class="history-badge ' + next1.histClass + '">' + next1.histBadge + '</span>' +
-          '<span>' + next1.histText + '</span>' +
-        '</div>' +
-        '<span class="mono" style="font-size:9px;opacity:0.65;">' + next1.histTime + '</span>' +
-      '</div>' +
-      '<div class="history-toast older">' +
-        '<div class="history-toast-left">' +
-          '<span class="history-badge ' + next2.histClass + '">' + next2.histBadge + '</span>' +
-          '<span>' + next2.histText + '</span>' +
-        '</div>' +
-        '<span class="mono" style="font-size:9px;opacity:0.65;">' + next2.histTime + '</span>' +
-      '</div>';
+    pushDots.forEach((dot, i) => {
+      const active = i === idx;
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
 
     if (animate && !REDUCED_MOTION) {
-      cardEl.classList.remove('is-entering');
-      pillMainEl.classList.remove('pop');
-      pillSecEl.classList.remove('pop');
-      progEl.classList.remove('running');
-      void cardEl.offsetWidth;
-      cardEl.classList.add('is-entering');
-      pillMainEl.classList.add('pop');
-      pillSecEl.classList.add('pop');
-      progEl.classList.add('running');
-    } else if (progEl) {
-      progEl.style.transform = 'scaleX(0.45)';
+      pushBannerEl.classList.remove('is-leaving', 'is-entering');
+      pushProgressEl.classList.remove('running');
+      void pushBannerEl.offsetWidth;
+      pushBannerEl.classList.add('is-entering');
+      pushProgressEl.classList.add('running');
+    } else {
+      pushBannerEl.classList.remove('is-leaving', 'is-entering');
+      pushProgressEl.classList.remove('running');
+      pushProgressEl.style.transform = 'scaleX(1)';
     }
   }
 
-  function startHeroLoop() {
-    if (REDUCED_MOTION) return;
-    if (heroTimer) clearInterval(heroTimer);
-    heroTimer = setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
-      currentHeroIdx = (currentHeroIdx + 1) % heroEvents.length;
-      renderHeroEvent(currentHeroIdx, true);
-    }, 2600);
+  function startPushLoop() {
+    if (REDUCED_MOTION || !pushBannerEl) return;
+    if (pushTimer) clearInterval(pushTimer);
+    pushTimer = setInterval(() => {
+      if (document.visibilityState !== 'visible' || !heroInView) return;
+      currentPushIdx = (currentPushIdx + 1) % heroPushEvents.length;
+      renderPush(currentPushIdx, true);
+    }, 3500);
   }
 
-  if (cardEl) {
-    renderHeroEvent(currentHeroIdx, !REDUCED_MOTION);
-    startHeroLoop();
-    stepDots.forEach((dot) => {
+  if (pushBannerEl) {
+    renderPush(0, !REDUCED_MOTION);
+    startPushLoop();
+    pushDots.forEach((dot) => {
       dot.addEventListener('click', () => {
-        currentHeroIdx = parseInt(dot.getAttribute('data-step'), 10) || 0;
-        renderHeroEvent(currentHeroIdx, true);
-        startHeroLoop();
+        const next = parseInt(dot.getAttribute('data-push-idx'), 10) || 0;
+        currentPushIdx = next;
+        renderPush(currentPushIdx, true);
+        startPushLoop();
+        if (window.ALMTracking) {
+          window.ALMTracking.trackControlEvent('hero_push_select', heroPushEvents[next].id);
+        }
       });
     });
+
+    if ('IntersectionObserver' in window && heroSectionEl) {
+      const heroIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          heroInView = entry.isIntersecting;
+        });
+      }, { threshold: 0.1 });
+      heroIO.observe(heroSectionEl);
+    }
   }
 
   /* ============================================================================
-   * 2. BENTO KANBAN COM TRANSIÇÃO SUAVE DE COLUNA
+   * 2. BLOCO 2 · SWITCH COMPARATIVO MOBILE ("SEM ALM AI" vs "COM ALM AI")
    * ========================================================================== */
+  const compareWrap = document.getElementById('compare-mobile-wrap');
+  const compareBtns = document.querySelectorAll('[data-compare-mode]');
+  const comparePhotoLabel = document.getElementById('compare-photo-label');
+  const comparePhotoDot = document.getElementById('compare-photo-dot');
+
+  function setCompareMode(mode, isUserClick) {
+    if (!compareWrap) return;
+    const nextMode = mode === 'sem' ? 'sem' : 'com';
+    compareWrap.setAttribute('data-mode', nextMode);
+    compareBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-compare-mode') === nextMode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    if (comparePhotoLabel) {
+      comparePhotoLabel.textContent = nextMode === 'sem'
+        ? 'SEM ALM AI · 21H40'
+        : 'COM ALM AI';
+    }
+    if (comparePhotoDot) {
+      comparePhotoDot.classList.toggle('orange', nextMode === 'sem');
+    }
+    if (isUserClick && window.ALMTracking) {
+      window.ALMTracking.trackCompareToggle(nextMode);
+    }
+  }
+
+  compareBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setCompareMode(btn.getAttribute('data-compare-mode'), true);
+    });
+  });
+
+  /* ============================================================================
+   * 3. BLOCO 3 · PALCO ÚNICO DE 5 ABAS INTERATIVAS + KANBAN + PAUSA 1 CLIQUE
+   * ========================================================================== */
+  const tabMeta = [
+    { key: 'chat_foto', label: 'Chat & Foto' },
+    { key: 'agenda', label: 'Agenda' },
+    { key: 'kanban', label: 'Kanban' },
+    { key: 'followup', label: 'Follow-up' },
+    { key: 'simulador_pausa', label: 'Simulador & Pausa' }
+  ];
+
+  const tabBtns = document.querySelectorAll('#showcase-tabs .tab-pill');
+  const tabPanels = document.querySelectorAll('#showcase-stage .tab-panel');
+  const stageCounterEl = document.getElementById('stage-counter');
+  const stagePrevBtn = document.getElementById('stage-prev-btn');
+  const stageNextBtn = document.getElementById('stage-next-btn');
+  const showcaseStageEl = document.getElementById('showcase-stage');
+  const tabsBarEl = document.getElementById('showcase-tabs');
+  const tabsWrapEl = document.getElementById('showcase-tabs-wrap');
+
+  let activeTabIdx = 0;
+  let stageInView = false;
+
+  function activateTab(idx, isUserAction) {
+    const safeIdx = ((idx % tabMeta.length) + tabMeta.length) % tabMeta.length;
+    activeTabIdx = safeIdx;
+    tabBtns.forEach((btn, i) => {
+      const active = i === safeIdx;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+      if (active && isUserAction && btn.scrollIntoView) {
+        try {
+          btn.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+        } catch {}
+      }
+    });
+    tabPanels.forEach((panel, i) => {
+      panel.classList.toggle('active', i === safeIdx);
+    });
+    if (stageCounterEl) {
+      stageCounterEl.textContent = (safeIdx + 1) + ' / ' + tabMeta.length + ' · ' + tabMeta[safeIdx].label;
+    }
+    if (isUserAction && window.ALMTracking) {
+      window.ALMTracking.trackTabSelect(tabMeta[safeIdx].key);
+    }
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-tab-idx'), 10) || 0;
+      activateTab(idx, true);
+    });
+  });
+  if (stagePrevBtn) stagePrevBtn.addEventListener('click', () => activateTab(activeTabIdx - 1, true));
+  if (stageNextBtn) stageNextBtn.addEventListener('click', () => activateTab(activeTabIdx + 1, true));
+
+  // Máscara lateral direita nas abas mobile (some ao chegar ao fim)
+  if (tabsBarEl && tabsWrapEl) {
+    const updateTabsMask = () => {
+      const atEnd = tabsBarEl.scrollLeft + tabsBarEl.clientWidth >= tabsBarEl.scrollWidth - 8;
+      tabsWrapEl.classList.toggle('has-right-fade', !atEnd);
+    };
+    tabsBarEl.addEventListener('scroll', updateTabsMask, { passive: true });
+    updateTabsMask();
+  }
+
+  // Swipe horizontal no palco mobile
+  if (showcaseStageEl) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    showcaseStageEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    showcaseStageEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        activateTab(dx < 0 ? activeTabIdx + 1 : activeTabIdx - 1, true);
+      }
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const stageIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          stageInView = entry.isIntersecting;
+        });
+      }, { threshold: 0.15 });
+      stageIO.observe(showcaseStageEl);
+    }
+  }
+
+  // Abrir aba 5 se âncora #simulador for acessada
+  if (window.location.hash === '#simulador') {
+    activateTab(4, false);
+  }
+
+  // Micro-demo Aba 3: Kanban (cicla somente quando Aba 3 ativa e visível)
   const kbStates = [
     {
       counts: ['04', '03', '04'],
       targetCol: 0,
       cols: [
-        '<div class="kb-item just-moved" style="border-color:rgba(31,79,216,0.4);"><strong>Lucas R.</strong><br><span style="color:var(--azul);font-weight:700;font-size:10px;">Link Pix enviado · R$ 380</span></div>' +
-        '<div class="kb-item"><strong>Carla M.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Foto lida · R$ 380</span></div>',
-        '<div class="kb-item blue"><strong>Marina C.</strong><br><span style="opacity:0.88;font-size:10px;">Sex 10:00 · Sync</span></div>',
-        '<div class="kb-item"><strong>Rafael T.</strong><br><span style="color:var(--laranja);font-weight:700;font-size:10px;">Pix R$ 620 ✓</span></div>'
+        '<div class="kb-card just-moved"><strong>Ana P.</strong><span>Catálogo</span></div>',
+        '<div class="kb-card is-blue"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
+        '<div class="kb-card"><strong>Rafael T.</strong><span>Pix R$ 620</span></div>'
       ]
     },
     {
       counts: ['03', '04', '04'],
       targetCol: 1,
       cols: [
-        '<div class="kb-item"><strong>Lucas R.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Aguardando Pix</span></div>',
-        '<div class="kb-item blue just-moved"><strong>Carla M.</strong><br><span style="opacity:0.92;font-size:10px;">Qui 14:30 · Calendar ✓</span></div>' +
-        '<div class="kb-item"><strong>Marina C.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Sex 10:00 · Sync</span></div>',
-        '<div class="kb-item"><strong>Rafael T.</strong><br><span style="color:var(--laranja);font-weight:700;font-size:10px;">Pix R$ 620 ✓</span></div>'
+        '<div class="kb-card"><strong>Ana P.</strong><span>Catálogo</span></div>',
+        '<div class="kb-card is-blue just-moved"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
+        '<div class="kb-card"><strong>Lucas R.</strong><span>Pix R$ 380</span></div>'
       ]
     },
     {
-      counts: ['02', '04', '05'],
+      counts: ['03', '04', '05'],
       targetCol: 2,
       cols: [
-        '<div class="kb-item"><strong>Novo lead</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Catálogo enviado</span></div>',
-        '<div class="kb-item blue"><strong>Carla M.</strong><br><span style="opacity:0.92;font-size:10px;">Qui 14:30 · Calendar ✓</span></div>',
-        '<div class="kb-item closed-pix just-moved"><strong>Lucas R.</strong><br><span style="color:var(--verde-vivo);font-weight:700;font-size:10px;">Pix R$ 380 ✓ Fechado</span></div>' +
-        '<div class="kb-item"><strong>Rafael T.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Pix R$ 620 ✓</span></div>'
+        '<div class="kb-card"><strong>Ana P.</strong><span>Catálogo</span></div>',
+        '<div class="kb-card is-blue"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
+        '<div class="kb-card is-pix just-moved"><strong>Lucas R.</strong><span>Pix R$ 380</span></div>'
       ]
     }
   ];
 
+  const kbBoard = document.getElementById('stage-kanban-board');
   let kbIdx = 2;
-  const kbBoard = document.getElementById('bento-kanban-board');
   function renderKanban(i) {
     if (!kbBoard) return;
     const st = kbStates[i];
@@ -226,128 +354,105 @@
     renderKanban(kbIdx);
     if (!REDUCED_MOTION) {
       setInterval(() => {
-        if (document.visibilityState !== 'visible') return;
+        if (document.visibilityState !== 'visible' || !stageInView || activeTabIdx !== 2) return;
         kbIdx = (kbIdx + 1) % kbStates.length;
         renderKanban(kbIdx);
-      }, 3200);
+      }, 3000);
     }
   }
 
-  /* ============================================================================
-   * 3. TOGGLE INTERATIVO "PAUSAR IA (1 CLIQUE)"
-   * ========================================================================== */
+  // Micro-demo Aba 5: Toggle Interativo "Pausar IA (1 clique)"
   const pauseBtn = document.getElementById('pause-ia-btn');
   const pauseLabel = document.getElementById('pause-btn-label');
   const inboxPill = document.getElementById('inbox-state-pill');
   const inboxDot = document.getElementById('inbox-state-dot');
   const inboxText = document.getElementById('inbox-state-text');
-  const inboxDesc = document.getElementById('inbox-state-desc');
   let isPaused = true;
-  let userClickedPause = false;
 
   function updatePauseUI(paused) {
     isPaused = paused;
     if (!pauseBtn) return;
     pauseBtn.classList.toggle('ai-running', !paused);
     pauseBtn.setAttribute('aria-pressed', String(paused));
-    inboxPill.classList.toggle('ai-running', !paused);
-    inboxDot.classList.toggle('orange', paused);
-    if (paused) {
-      pauseLabel.textContent = 'Pausar IA (1 clique)';
-      inboxText.textContent = 'PAUSA ATIVA · VOCÊ ASSUMIU';
-      inboxDesc.textContent = 'Um clique pausa a IA e você entra no mesmo WhatsApp com o histórico inteiro aberto.';
-    } else {
-      pauseLabel.textContent = 'IA ativa · Pausar em 1 clique';
-      inboxText.textContent = 'IA ATIVA · RESPONDENDO AGORA';
-      inboxDesc.textContent = 'Qualificando orçamento e mantendo a memória do cliente em tempo real.';
-    }
+    if (inboxPill) inboxPill.classList.toggle('ai-running', !paused);
+    if (inboxDot) inboxDot.classList.toggle('orange', paused);
+    if (pauseLabel) pauseLabel.textContent = paused ? 'Pausar IA (1 clique)' : 'IA ativa · Pausar';
+    if (inboxText) inboxText.textContent = paused ? 'VOCÊ ASSUMIU' : 'IA ATIVA';
   }
 
   if (pauseBtn) {
     pauseBtn.addEventListener('click', () => {
-      userClickedPause = true;
       updatePauseUI(!isPaused);
       if (window.ALMTracking) {
         window.ALMTracking.trackControlEvent('pause_toggle', isPaused ? 'paused_human' : 'ai_running');
       }
     });
-    if (!REDUCED_MOTION) {
-      setInterval(() => {
-        if (!userClickedPause && document.visibilityState === 'visible') updatePauseUI(!isPaused);
-      }, 4200);
-    }
   }
 
   /* ============================================================================
-   * 4. MODAL PLAYER DE DEMONSTRAÇÃO (PRONTO PARA VÍDEO DE 1 MIN DO LUISINHO)
+   * 4. BLOCO 4 · CARROSSEL SCROLL-SNAP NAS 3 CENAS (MOBILE)
    * ========================================================================== */
-  const videoModal = document.getElementById('video-demo-modal');
-  const openVideoBtn = document.getElementById('open-video-demo-btn');
-  const closeVideoBtn = document.getElementById('close-video-demo-btn');
-  const videoModalStage = document.getElementById('video-modal-stage');
-  const videoModalCta = document.getElementById('video-modal-cta');
-  let mountedVideoEl = null;
+  const scenesTrack = document.getElementById('scenes-track');
+  const sceneCards = document.querySelectorAll('#scenes-track .scene-card');
+  const sceneDots = document.querySelectorAll('#scenes-dots .scene-dot');
 
-  function openVideoModal() {
-    if (!videoModal) return;
-    videoModal.hidden = false;
-    videoModal.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-
-    if (LP_CONFIG.demoVideoUrl && !mountedVideoEl && videoModalStage) {
-      const video = document.createElement('video');
-      video.src = LP_CONFIG.demoVideoUrl;
-      if (LP_CONFIG.demoVideoPoster) video.poster = LP_CONFIG.demoVideoPoster;
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      video.addEventListener('play', () => {
-        if (window.ALMTracking) window.ALMTracking.trackControlEvent('video_play', 'demo_1min');
-      });
-      video.addEventListener('ended', () => {
-        if (window.ALMTracking) window.ALMTracking.trackControlEvent('video_complete', 'demo_1min');
-      });
-      videoModalStage.innerHTML = '';
-      videoModalStage.appendChild(video);
-      mountedVideoEl = video;
-      video.play().catch(() => {});
-    } else if (mountedVideoEl) {
-      mountedVideoEl.play().catch(() => {});
-    }
-
-    if (window.ALMTracking) {
-      window.ALMTracking.trackVideoOpen();
-    }
+  function setActiveScene(idx) {
+    sceneCards.forEach((c, i) => c.classList.toggle('is-active-snap', i === idx));
+    sceneDots.forEach((d, i) => d.classList.toggle('active', i === idx));
   }
 
-  function closeVideoModal() {
-    if (!videoModal) return;
-    videoModal.classList.remove('is-open');
-    videoModal.hidden = true;
-    document.body.style.overflow = '';
-    if (mountedVideoEl) {
-      try { mountedVideoEl.pause(); } catch {}
-    }
-  }
+  if (scenesTrack && sceneCards.length) {
+    let scrollRaf = null;
+    scenesTrack.addEventListener('scroll', () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = null;
+        const center = scenesTrack.scrollLeft + scenesTrack.clientWidth / 2;
+        let closestIdx = 0;
+        let closestDist = Infinity;
+        sceneCards.forEach((card, idx) => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const dist = Math.abs(cardCenter - center);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = idx;
+          }
+        });
+        setActiveScene(closestIdx);
+      });
+    }, { passive: true });
 
-  if (openVideoBtn) openVideoBtn.addEventListener('click', openVideoModal);
-  if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeVideoModal);
-  if (videoModalCta) videoModalCta.addEventListener('click', closeVideoModal);
-  if (videoModal) {
-    videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) closeVideoModal();
+    sceneDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-scene-dot'), 10) || 0;
+        const targetCard = sceneCards[idx];
+        if (targetCard) {
+          scenesTrack.scrollTo({
+            left: targetCard.offsetLeft - 18,
+            behavior: REDUCED_MOTION ? 'auto' : 'smooth'
+          });
+          setActiveScene(idx);
+        }
+      });
     });
   }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && videoModal && videoModal.classList.contains('is-open')) {
-      closeVideoModal();
-    }
-  });
 
   /* ============================================================================
-   * 5. REVEAL SUAVE DE SEÇÕES
+   * 5. VALUE STACK ACORDEÃO MOBILE + REVEAL DE SEÇÕES
    * ========================================================================== */
-  const reveals = document.querySelectorAll('.reveal');
+  const vsWrap = document.getElementById('value-stack-wrap');
+  const vsToggle = document.getElementById('value-stack-toggle');
+  if (vsWrap && vsToggle) {
+    vsToggle.addEventListener('click', () => {
+      const open = vsWrap.classList.toggle('is-open');
+      vsToggle.setAttribute('aria-expanded', String(open));
+      if (window.ALMTracking) {
+        window.ALMTracking.trackControlEvent('value_stack_toggle', open ? 'open' : 'close');
+      }
+    });
+  }
+
+  const revealTargets = document.querySelectorAll('.reveal, .slide-left, .slide-right, .clip-reveal');
   if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -356,14 +461,14 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-    reveals.forEach((el) => io.observe(el));
+    }, { threshold: 0.12 });
+    revealTargets.forEach((el) => io.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
   /* ============================================================================
-   * 6. FAQ ACORDEÃO INTERATIVO
+   * 6. FAQ ACORDEÃO GRID SUAVE (0fr -> 1fr)
    * ========================================================================== */
   const faqItems = document.querySelectorAll('#faq-accordion .faq-item');
   faqItems.forEach((item, idx) => {
@@ -669,7 +774,7 @@
 
     captureAttribution();
 
-    // Carregamento opcional de GA4 / Clarity caso o usuário também preencha no futuro
+    // Carregamento opcional de GA4 / Clarity caso preenchido no futuro
     (function loadOptionalAnalytics() {
       const cfg = window.ALM_ANALYTICS_CONFIG || {};
       if (cfg.ga4MeasurementId) {
@@ -691,20 +796,22 @@
       }
     })();
 
-    // Seletor de ciclo dos planos (Mensal / Trimestral / Anual)
+    // Seletor de ciclo dos planos com Price Slot Flip
+    const billingSwitchEl = document.getElementById('billing-switch');
     const billingBtns = document.querySelectorAll('.billing-btn');
     const plansGridEl = document.querySelector('.plans-grid');
+    const cycleIndexMap = { monthly: '0', quarterly: '1', annual: '2' };
     const periodMap = { monthly: '/mês', quarterly: '/trimestre', annual: '/ano' };
     const subnoteMap = {
       essencial: {
         monthly: 'Trim. R$ 247 (R$ 82/mês) · Anual R$ 797 (R$ 66/mês)',
-        quarterly: 'Equivalente a R$ 82/mês · economize ~15%',
-        annual: 'Equivalente a R$ 66/mês · economize ~32%'
+        quarterly: 'Equivalente a R$ 82/mês · economize ~16%',
+        annual: 'Equivalente a R$ 66/mês · economize ~33%'
       },
       pro: {
         monthly: 'Trim. R$ 497 (R$ 165/mês) · Anual R$ 1.597 (R$ 133/mês)',
         quarterly: 'Equivalente a R$ 165/mês · economize ~16%',
-        annual: 'Equivalente a R$ 133/mês · economize ~32%'
+        annual: 'Equivalente a R$ 133/mês · economize ~33%'
       },
       escala: {
         monthly: 'Trim. R$ 997 (R$ 332/mês) · Anual R$ 3.197 (R$ 266/mês)',
@@ -716,6 +823,9 @@
     function applyBillingCycle(cycle, isUserClick) {
       if (!periodMap[cycle]) return;
       currentCycle = cycle;
+      if (billingSwitchEl) {
+        billingSwitchEl.setAttribute('data-active-index', cycleIndexMap[cycle] || '0');
+      }
       billingBtns.forEach((b) => {
         const active = b.getAttribute('data-cycle') === cycle;
         b.classList.toggle('active', active);
@@ -726,12 +836,15 @@
       document.querySelectorAll('.plan-amount').forEach((amt) => {
         const plan = amt.getAttribute('data-plan');
         const nextPrice = amt.getAttribute('data-' + cycle);
-        if (isUserClick) {
-          amt.style.opacity = '0.35';
+        if (isUserClick && !REDUCED_MOTION) {
+          amt.classList.add('flip-out');
           setTimeout(() => {
             amt.textContent = nextPrice;
-            amt.style.opacity = '1';
-          }, 110);
+            amt.classList.remove('flip-out');
+            amt.classList.add('flip-in');
+            void amt.offsetWidth;
+            amt.classList.remove('flip-in');
+          }, 120);
         } else {
           amt.textContent = nextPrice;
         }
@@ -763,12 +876,12 @@
 
     // 1) PageView (Pixel + CAPI + Mini Clarity)
     sendDualMetaEvent('PageView', {
-      content_name: 'ALM AI LP V6',
+      content_name: 'ALM AI LP V7',
       content_category: 'saas'
     }, true, false);
-    sendControlTrack('pageview', { label: 'lp_v6_open' }, false);
+    sendControlTrack('pageview', { label: 'lp_v7_open' }, false);
 
-    // 2) ViewContent quando #planos entra em foco (mobile-safe threshold 0.25)
+    // 2) ViewContent quando #planos entra em foco
     const plansEl = document.getElementById('planos');
     if (plansEl && 'IntersectionObserver' in window) {
       let viewTimer = null;
@@ -781,7 +894,7 @@
                 if (firedViewContent) return;
                 firedViewContent = true;
                 const vcData = {
-                  content_name: 'Planos ALM AI V6',
+                  content_name: 'Planos ALM AI V7',
                   content_category: 'saas_plan',
                   content_type: 'product',
                   content_ids: ['alm_ai_essencial', 'alm_ai_pro', 'alm_ai_escala']
@@ -833,7 +946,7 @@
       });
     });
 
-    // 4) Tempo real de permanência (heartbeat a cada 10s ativo + pagehide/visibilitychange)
+    // 4) Tempo real de permanência (heartbeat a cada 10s ativo)
     const TIME_MILESTONES = [15, 30, 60, 120];
     setInterval(() => {
       if (document.visibilityState !== 'visible') return;
@@ -869,7 +982,20 @@
     // 6) Rastreamento de cliques gerais em CTAs e botões da LP
     document.addEventListener('click', (ev) => {
       const target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
-      if (!target || target.hasAttribute('data-signup-cta') || target.classList.contains('billing-btn') || target.classList.contains('faq-trigger') || target.id === 'pause-ia-btn' || target.id === 'open-video-demo-btn' || target.id === 'close-video-demo-btn' || target.classList.contains('gc-step-dot')) return;
+      if (
+        !target ||
+        target.hasAttribute('data-signup-cta') ||
+        target.classList.contains('billing-btn') ||
+        target.classList.contains('faq-trigger') ||
+        target.classList.contains('push-dot') ||
+        target.classList.contains('tab-pill') ||
+        target.classList.contains('compare-switch-btn') ||
+        target.classList.contains('scene-dot') ||
+        target.id === 'pause-ia-btn' ||
+        target.id === 'value-stack-toggle' ||
+        target.id === 'stage-prev-btn' ||
+        target.id === 'stage-next-btn'
+      ) return;
       const label = (target.getAttribute('data-track-label') || target.getAttribute('data-cta') || target.id || target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 64);
       const href = target.tagName === 'A' ? (target.getAttribute('href') || '').slice(0, 140) : '';
       if (!label) return;
@@ -897,9 +1023,13 @@
         sendPixelCustom('FAQOpen', { faq_id: faqId });
         sendControlTrack('faq_open', { label: faqId }, false);
       },
-      trackVideoOpen: function () {
-        sendPixelCustom('VideoDemoOpen', { video: 'demo_1min' });
-        sendControlTrack('video_open', { label: 'demo_1min' }, false);
+      trackTabSelect: function (tabKey) {
+        sendPixelCustom('TabSelect', { tab: tabKey });
+        sendControlTrack('tab_select', { label: 'tab_' + tabKey }, false);
+      },
+      trackCompareToggle: function (mode) {
+        sendPixelCustom('CompareToggle', { mode: mode });
+        sendControlTrack('compare_toggle', { label: 'compare_' + mode }, false);
       },
       trackControlEvent: function (type, label) {
         sendControlTrack(type, { label: label || type }, false);
