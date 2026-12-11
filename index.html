@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 (ver C:\Users\sonyv\OpenBot\Shared\alm-ai-copy-v7-compacta.md) -->
-  <title>ALM AI · Curta o fim de ano. Seu WhatsApp vende.</title>
-  <meta name="description" content="Atende no seu tom, agenda no Google Agenda, cobra no Pix, organiza no Kanban e retoma orçamentos parados. Acesso imediato e garantia de 7 dias." />
+  <!-- CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 (ver C:\Users\sonyv\OpenBot\Shared\alm-ai-copy-v7-5-equilibrada.md) -->
+  <title>ALM AI · A sua empresa rodando enquanto você curte o seu fim de ano.</title>
+  <meta name="description" content="Um agente de IA no seu WhatsApp que atende do seu jeito, lê fotos, marca na agenda, cobra no Pix e recupera orçamentos 24h. Acesso imediato e garantia de 7 dias." />
   <meta name="theme-color" content="#111111" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112'%3E%3Crect width='112' height='112' rx='24' fill='%23111111'/%3E%3Cg transform='translate(6 6)'%3E%3Cpath d='M8 94 43 18h14L22 94zM40 94 66 40l30 54H77L64 70 51 94z' fill='%23EFE6D2'/%3E%3Cpath d='m50 80 13-26 13 26z' fill='%23F26A1B'/%3E%3C/g%3E%3C/svg%3E" />
 
@@ -251,8 +251,8 @@
       line-height: 1.2;
     }
     .sec-h2 {
-      font-size: clamp(21px, 5.4vw, 34px);
-      line-height: 1.06;
+      font-size: clamp(21px, 2.35vw, 31px);
+      line-height: 1.07;
       color: var(--tinta);
       margin-bottom: 8px;
     }
@@ -371,11 +371,11 @@
       z-index: 5;
       padding: 40px 0 48px;
       display: grid;
-      grid-template-columns: 1.06fr 0.94fr;
-      gap: 36px;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 32px;
       align-items: end;
     }
-    .hero-copy { max-width: 600px; }
+    .hero-copy { max-width: 720px; }
 
     .eyebrow-glass {
       display: inline-flex;
@@ -398,17 +398,19 @@
     }
 
     .hero-h1 {
-      font-size: clamp(23px, 6.2vw, 44px);
-      line-height: 1.03;
+      font-size: clamp(21px, 2.45vw, 34px);
+      font-stretch: 114%;
+      font-variation-settings: "wght" 900, "wdth" 114;
+      line-height: 1.05;
       color: var(--papel);
       margin-bottom: 14px;
       text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
     .hero-sub {
-      font-size: clamp(14.5px, 1.45vw, 18px);
-      line-height: 1.42;
-      color: rgba(239, 230, 210, 0.88);
-      max-width: 44ch;
+      font-size: clamp(13.8px, 1.32vw, 17px);
+      line-height: 1.44;
+      color: rgba(239, 230, 210, 0.90);
+      max-width: 48ch;
       margin-bottom: 24px;
     }
 
@@ -743,7 +745,7 @@
       padding: 64px 0 56px;
     }
     .section-head {
-      max-width: 700px;
+      max-width: 780px;
       margin-bottom: 28px;
     }
 
@@ -872,35 +874,37 @@
     .compare-mobile-wrap[data-mode="sem"] .cmp-mob-topic { color: var(--neg-amber); }
     .cmp-mob-line {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
+      line-height: 1.38;
       transition: opacity 240ms ease, transform 240ms var(--ease-out-expo);
     }
+    .cmp-mob-line .cmp-ico { margin-top: 2px; }
     .cmp-mob-line.sem {
-      font-size: 11.4px;
+      font-size: 11.6px;
       color: var(--tinta-soft);
-      opacity: 0.58;
+      opacity: 0.62;
       text-decoration: line-through;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .cmp-mob-line.com {
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 700;
       color: var(--tinta);
       opacity: 1;
     }
     .compare-mobile-wrap[data-mode="sem"] .cmp-mob-line.sem {
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 700;
       color: var(--tinta);
       opacity: 1;
       text-decoration: none;
     }
     .compare-mobile-wrap[data-mode="sem"] .cmp-mob-line.com {
-      font-size: 11.4px;
+      font-size: 11.6px;
       font-weight: 500;
       color: var(--tinta-soft);
-      opacity: 0.56;
+      opacity: 0.58;
     }
     .cmp-ico {
       width: 19px;
@@ -988,12 +992,19 @@
     }
     .cmp-desk-row {
       display: grid;
-      grid-template-columns: 22px 116px 1fr;
+      grid-template-columns: 22px 1fr;
       gap: 10px;
-      align-items: center;
-      padding: 10px 12px;
+      align-items: flex-start;
+      padding: 11px 13px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.6px;
+      line-height: 1.42;
+    }
+    .cmp-desk-row .cmp-ico { margin-top: 2px; }
+    .cmp-desk-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .cmp-col-card.is-sem .cmp-desk-row {
       background: rgba(17, 17, 17, 0.04);
@@ -1006,11 +1017,14 @@
     }
     .cmp-desk-topic {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
       opacity: 0.72;
+      color: var(--azul);
     }
+    .cmp-col-card.is-sem .cmp-desk-topic { color: var(--neg-amber); opacity: 0.88; }
+    .cmp-col-card.is-com .cmp-desk-topic { color: #93C5FD; opacity: 0.92; }
     .cmp-col-card.is-com .cmp-ico.yes {
       background: var(--verde-vivo);
       color: var(--tinta);
@@ -1022,21 +1036,30 @@
       background: var(--tinta);
       color: var(--papel);
       border-radius: 18px;
-      padding: 18px 24px;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       position: relative;
       overflow: hidden;
     }
-    .manifesto-strip-title {
+    .manifesto-strip-copy {
       position: relative;
       z-index: 2;
-      font-size: clamp(18px, 2.3vw, 26px);
+      max-width: 680px;
+    }
+    .manifesto-strip-title {
+      font-size: clamp(18px, 2.2vw, 25px);
       color: var(--papel);
+      margin-bottom: 4px;
     }
     .manifesto-strip-title span { color: var(--laranja); }
+    .manifesto-strip-sub {
+      font-size: 13.8px;
+      line-height: 1.44;
+      color: rgba(239, 230, 210, 0.84);
+    }
     .manifesto-strip-tag {
       position: relative;
       z-index: 2;
@@ -1114,8 +1137,8 @@
       border-radius: 24px;
       border: var(--line-dark);
       box-shadow: 0 22px 54px rgba(17, 17, 17, 0.16);
-      padding: 32px;
-      min-height: 390px;
+      padding: 28px 30px 24px;
+      min-height: 492px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1124,14 +1147,19 @@
     }
     .tab-panel {
       display: none;
-      grid-template-columns: 0.42fr 0.58fr;
-      gap: 32px;
-      align-items: center;
+      grid-template-columns: 0.43fr 0.57fr;
+      gap: 28px;
+      align-items: start;
       flex: 1;
     }
     .tab-panel.active {
       display: grid;
       animation: tabPanelIn 260ms ease-out both;
+    }
+    .stage-copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
     .stage-kicker {
       font-family: var(--font-mono);
@@ -1139,54 +1167,403 @@
       font-weight: 700;
       text-transform: uppercase;
       color: var(--laranja);
-      margin-bottom: 10px;
       display: inline-flex;
       align-items: center;
       gap: 7px;
     }
     .stage-title {
-      font-size: clamp(18px, 4.4vw, 24px);
+      font-size: clamp(19px, 2.1vw, 24px);
       font-weight: 700;
       line-height: 1.18;
       color: var(--papel);
-      margin-bottom: 8px;
       letter-spacing: -0.015em;
     }
     .stage-desc {
-      font-size: 14.5px;
-      line-height: 1.48;
-      color: rgba(239, 230, 210, 0.82);
+      font-size: 14.2px;
+      line-height: 1.54;
+      color: rgba(239, 230, 210, 0.84);
     }
+    .stage-desc strong { color: #FFFFFF; font-weight: 700; }
 
-    .stage-demo-box {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(239, 230, 210, 0.13);
-      border-radius: 18px;
-      padding: 18px;
-      min-height: 224px;
+    /* 2 Micro-Destaques Embalados (Dudu V7.5) */
+    .stage-highlights {
       display: flex;
       flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .stage-hl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(239, 230, 210, 0.055);
+      border: 1px solid rgba(239, 230, 210, 0.11);
+      font-size: 13px;
+      line-height: 1.42;
+      color: rgba(239, 230, 210, 0.84);
+    }
+    .stage-hl-item strong { color: var(--papel); font-weight: 700; }
+    .stage-hl-ico {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: rgba(31, 79, 216, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93C5FD;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .stage-hl-ico.orange {
+      background: rgba(242, 106, 27, 0.22);
+      border-color: rgba(242, 106, 27, 0.48);
+      color: #FDBA74;
     }
 
-    /* Demo 1: Chat & Foto */
-    .demo-chat-client {
+    /* ================= MINI-SIMULAÇÃO VIVA DE WHATSAPP (5 ABAS) ================= */
+    .wa-sim-card {
+      background: #14171A;
+      border: 1px solid rgba(239, 230, 210, 0.16);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+    }
+    .wa-sim-header {
+      background: #1B2226;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
-      gap: 11px;
-      background: rgba(239, 230, 210, 0.08);
-      border: 1px solid rgba(239, 230, 210, 0.14);
-      border-radius: 14px;
-      padding: 10px 12px;
+      justify-content: space-between;
+      gap: 10px;
     }
+    .wa-sim-contact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .wa-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--azul) 0%, #15359A 100%);
+      color: var(--papel);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .wa-avatar.green { background: linear-gradient(135deg, #25D366 0%, #15803D 100%); }
+    .wa-avatar.orange { background: linear-gradient(135deg, var(--laranja) 0%, #C2410C 100%); }
+    .wa-contact-meta { min-width: 0; }
+    .wa-contact-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-contact-status {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--verde-vivo);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-contact-status.is-paused { color: #FDBA74; }
+    .wa-sim-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .wa-reset-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 230, 210, 0.22);
+      background: rgba(239, 230, 210, 0.08);
+      color: var(--papel);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+    .wa-reset-btn.is-visible { display: inline-flex; }
+    .wa-reset-btn:hover { background: rgba(239, 230, 210, 0.16); }
+
+    .wa-sim-widget {
+      padding: 10px 13px 0;
+    }
+
+    .wa-sim-feed {
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 186px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(31, 79, 216, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 12% 88%, rgba(37, 211, 102, 0.06) 0%, transparent 50%);
+    }
+    @keyframes waMsgIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wa-msg-in {
+      align-self: flex-start;
+      max-width: 92%;
+      background: #222B31;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #F4F1EA;
+      border-radius: 4px 14px 14px 14px;
+      padding: 9px 11px;
+      font-size: 12.8px;
+      line-height: 1.44;
+      animation: waMsgIn 240ms var(--ease-out-expo) both;
+    }
+    .wa-photo-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+      background: rgba(17, 17, 17, 0.56);
+      border: 1px solid rgba(239, 230, 210, 0.14);
+    }
+    .wa-photo-caption {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: rgba(239, 230, 210, 0.84);
+      line-height: 1.3;
+    }
+    .wa-photo-caption strong { display: block; color: var(--papel); font-size: 10px; }
+    .wa-action-chip {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--verde-vivo);
+      text-align: center;
+      animation: waMsgIn 240ms var(--ease-out-expo) both;
+    }
+    .wa-action-chip.orange {
+      background: rgba(242, 106, 27, 0.16);
+      border-color: rgba(242, 106, 27, 0.44);
+      color: #FDBA74;
+    }
+    .wa-action-chip.blue {
+      background: rgba(59, 106, 240, 0.20);
+      border-color: rgba(96, 165, 250, 0.44);
+      color: #BFDBFE;
+    }
+    .wa-msg-out {
+      align-self: flex-end;
+      max-width: 94%;
+      background: linear-gradient(155deg, #1E47BF 0%, #173796 100%);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      color: #FFFFFF;
+      border-radius: 14px 4px 14px 14px;
+      padding: 10px 12px 8px;
+      font-size: 12.8px;
+      line-height: 1.46;
+      box-shadow: 0 8px 22px rgba(23, 55, 150, 0.28);
+      animation: waMsgIn 280ms var(--ease-out-expo) both;
+    }
+    .wa-msg-sender {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: #BFDBFE;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+    .wa-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .wa-ticks {
+      color: var(--wpp-check);
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin-right: 2px;
+    }
+
+    /* Animação real "ALM AI digitando..." */
+    .wa-typing-bubble {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px 4px 14px 14px;
+      background: rgba(31, 79, 216, 0.24);
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #DBEAFE;
+      animation: waMsgIn 180ms ease-out both;
+    }
+
+    /* Card nativo de Estado Visual pós-resposta (Pix, Agenda, Toast, Selo) */
+    .wa-state-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(0, 209, 178, 0.14);
+      border: 1px solid rgba(0, 209, 178, 0.42);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #5EEAD4;
+      animation: toastRise 360ms var(--ease-spring) both;
+    }
+    .wa-state-card.is-pix {
+      background: linear-gradient(135deg, rgba(10, 42, 38, 0.94) 0%, rgba(15, 62, 54, 0.94) 100%);
+      border-color: rgba(0, 209, 178, 0.56);
+      color: #5EEAD4;
+    }
+    .wa-state-card.is-green {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.50);
+      color: var(--verde-vivo);
+    }
+    .wa-state-card.is-blue {
+      background: rgba(31, 79, 216, 0.22);
+      border-color: rgba(96, 165, 250, 0.48);
+      color: #DBEAFE;
+    }
+    .wa-state-card.is-orange {
+      background: rgba(242, 106, 27, 0.20);
+      border-color: rgba(242, 106, 27, 0.54);
+      color: #FDBA74;
+    }
+    .wa-state-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .wa-state-card > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Barra de 3 botões clicáveis ("Testar próxima mensagem") */
+    .wa-prompt-bar {
+      padding: 11px 13px 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border-top: 1px solid rgba(239, 230, 210, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wa-prompt-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: rgba(239, 230, 210, 0.72);
+    }
+    .wa-prompt-label span.accent { color: var(--laranja); }
+    .wa-prompt-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .wa-prompt-btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(239, 230, 210, 0.22);
+      background: rgba(239, 230, 210, 0.07);
+      color: var(--papel);
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      line-height: 1.25;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out-expo), box-shadow 180ms ease;
+    }
+    .wa-prompt-btn:hover {
+      background: rgba(31, 79, 216, 0.28);
+      border-color: rgba(96, 165, 250, 0.65);
+      transform: translateY(-1px);
+    }
+    .wa-prompt-btn.is-active {
+      background: var(--azul);
+      border-color: #60A5FA;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(31, 79, 216, 0.34);
+    }
+    .wa-prompt-btn.is-tested:not(.is-active) {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: rgba(52, 211, 153, 0.10);
+    }
+    .wa-prompt-arrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--laranja);
+      flex-shrink: 0;
+    }
+    .wa-prompt-btn.is-active .wa-prompt-arrow { color: #FFFFFF; }
+    .wa-prompt-btn.is-tested:not(.is-active) .wa-prompt-arrow { color: var(--verde-vivo); }
+
+    /* Widgets específicos dentro da Mini-Simulação */
     .demo-photo-thumb {
       position: relative;
-      width: 56px;
-      height: 52px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3D3830 0%, #24211C 100%);
-      border: 1px solid rgba(239, 230, 210, 0.22);
+      width: 44px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4A3828 0%, #261E17 100%);
+      border: 1px solid rgba(239, 230, 210, 0.24);
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
@@ -1198,236 +1575,160 @@
       left: 0;
       right: 0;
       top: 0;
-      height: 14px;
-      background: linear-gradient(180deg, rgba(0, 209, 178, 0) 0%, rgba(0, 209, 178, 0.65) 50%, rgba(0, 209, 178, 0) 100%);
+      height: 12px;
+      background: linear-gradient(180deg, rgba(0, 209, 178, 0) 0%, rgba(0, 209, 178, 0.68) 50%, rgba(0, 209, 178, 0) 100%);
       animation: scanBeam 2.4s ease-in-out infinite;
-    }
-    .demo-chat-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-    }
-    .demo-badge-ok {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.34);
-      color: var(--verde-vivo);
-      font-weight: 700;
-    }
-    .demo-typing-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      color: rgba(239, 230, 210, 0.68);
     }
     .typing-dots { display: inline-flex; gap: 3px; }
     .typing-dots i {
-      width: 4px;
-      height: 4px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: var(--laranja);
       display: inline-block;
-      animation: typingDot 1.3s ease-in-out infinite;
+      animation: typingDot 1.1s ease-in-out infinite;
     }
-    .typing-dots i:nth-child(2) { animation-delay: 0.18s; }
-    .typing-dots i:nth-child(3) { animation-delay: 0.36s; }
-    .demo-ai-bubble {
-      background: var(--azul);
-      color: #FFFFFF;
-      border-radius: 14px 14px 4px 14px;
-      padding: 11px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(31, 79, 216, 0.32);
-    }
+    .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
 
-    /* Demo 2: Agenda */
-    .demo-mini-q {
-      background: rgba(239, 230, 210, 0.08);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-    }
-    .demo-mini-a {
-      background: rgba(31, 79, 216, 0.28);
-      border: 1px solid rgba(59, 106, 240, 0.45);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-    }
+    /* Widget Agenda (Aba 2) */
     .demo-cal-slots {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-top: 2px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
     .cal-day-box {
-      border-radius: 11px;
-      padding: 8px 9px;
+      border-radius: 10px;
+      padding: 7px 8px;
       background: rgba(239, 230, 210, 0.06);
       border: 1px solid rgba(239, 230, 210, 0.12);
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: rgba(239, 230, 210, 0.56);
+      font-size: 9.2px;
+      color: rgba(239, 230, 210, 0.66);
+      line-height: 1.3;
+      transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
     }
-    .cal-day-box strong { display: block; font-size: 10.5px; margin-bottom: 2px; }
+    .cal-day-box strong { display: block; font-size: 10px; color: var(--papel); margin-bottom: 1px; }
+    .cal-day-box.is-free {
+      border-color: rgba(52, 211, 153, 0.36);
+      background: rgba(52, 211, 153, 0.09);
+      color: var(--verde-vivo);
+    }
     .cal-day-box.stamped {
       background: var(--papel);
       color: var(--tinta);
       border-color: var(--papel);
-      animation: stampDrop 460ms var(--ease-spring) both;
+      animation: stampDrop 440ms var(--ease-spring) both;
     }
-    .cal-day-box.stamped .cal-tag { color: var(--azul); font-weight: 700; }
+    .cal-day-box.stamped strong { color: var(--tinta); }
+    .cal-day-box.stamped .cal-tag { color: var(--azul); font-weight: 700; display: block; }
 
-    /* Demo 3: Kanban (3 colunas mesmo no mobile!) */
+    /* Widget Kanban (Aba 3 — 3 colunas lado a lado mesmo no mobile!) */
     .kanban-live-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: 6px;
     }
     .kb-col {
-      background: rgba(239, 230, 210, 0.06);
+      background: rgba(239, 230, 210, 0.055);
       border: 1px solid rgba(239, 230, 210, 0.12);
-      border-radius: 13px;
-      padding: 8px;
-      min-height: 148px;
+      border-radius: 11px;
+      padding: 7px;
+      min-height: 92px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       transition: border-color 260ms ease, background-color 260ms ease;
     }
     .kb-col.is-target {
-      border-color: rgba(52, 211, 153, 0.52);
-      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.54);
+      background: rgba(52, 211, 153, 0.09);
     }
     .kb-col-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 8.8px;
+      font-size: 8.5px;
       font-weight: 700;
-      color: rgba(239, 230, 210, 0.72);
+      color: rgba(239, 230, 210, 0.76);
       text-transform: uppercase;
     }
     .kb-count {
       padding: 1px 5px;
       border-radius: 999px;
-      background: rgba(239, 230, 210, 0.12);
+      background: rgba(239, 230, 210, 0.13);
       color: var(--papel);
     }
     .kb-card {
-      background: rgba(24, 24, 26, 0.92);
+      background: rgba(24, 24, 26, 0.94);
       border: 1px solid rgba(239, 230, 210, 0.16);
-      border-radius: 9px;
-      padding: 7px 8px;
-      font-size: 11px;
-      line-height: 1.28;
+      border-radius: 8px;
+      padding: 6px 7px;
+      font-size: 10.5px;
+      line-height: 1.25;
     }
-    .kb-card strong { display: block; color: var(--papel); font-size: 11.2px; }
-    .kb-card span { color: rgba(239, 230, 210, 0.72); font-size: 10px; }
+    .kb-card strong { display: block; color: var(--papel); font-size: 10.8px; }
+    .kb-card span { color: rgba(239, 230, 210, 0.74); font-size: 9.4px; }
     .kb-card.is-blue {
       background: var(--azul);
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.24);
     }
     .kb-card.is-blue span { color: #DBEAFE; }
+    .kb-card.is-orange {
+      background: rgba(242, 106, 27, 0.22);
+      border-color: rgba(242, 106, 27, 0.55);
+    }
+    .kb-card.is-orange span { color: #FDBA74; font-weight: 700; }
     .kb-card.is-pix {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(52, 211, 153, 0.50);
+      background: rgba(16, 185, 129, 0.20);
+      border-color: rgba(52, 211, 153, 0.56);
     }
     .kb-card.is-pix span { color: var(--verde-vivo); font-weight: 700; }
     .kb-card.just-moved { animation: kbSlideIn 380ms var(--ease-out-expo) both; }
 
-    /* Demo 4: Follow-up */
+    /* Widget Follow-up (Aba 4) */
     .fu-timeline {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
     }
     .fu-step {
-      padding: 7px 8px;
-      border-radius: 10px;
+      padding: 6px 7px;
+      border-radius: 9px;
       background: rgba(239, 230, 210, 0.06);
       border: 1px solid rgba(239, 230, 210, 0.12);
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 8.6px;
+      line-height: 1.25;
       text-align: center;
       color: rgba(239, 230, 210, 0.72);
+      transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
     }
     .fu-step.active {
       background: rgba(242, 106, 27, 0.20);
-      border-color: rgba(242, 106, 27, 0.50);
+      border-color: rgba(242, 106, 27, 0.52);
       color: #FDBA74;
       font-weight: 700;
     }
-    .fu-msg-card {
-      background: rgba(239, 230, 210, 0.09);
-      border: 1px solid rgba(239, 230, 210, 0.16);
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 13px;
-    }
-    .fu-pix-toast {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 13px;
-      border-radius: 12px;
+    .fu-step.done {
       background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.48);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
+      border-color: rgba(52, 211, 153, 0.50);
       color: var(--verde-vivo);
-      animation: toastRise 420ms var(--ease-spring) both;
+      font-weight: 700;
     }
 
-    /* Demo 5: Simulador & Pausa */
-    .sim-box {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(239, 230, 210, 0.12);
-    }
-    .sim-label {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--laranja);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .sim-q {
-      background: rgba(239, 230, 210, 0.08);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12px;
-    }
-    .sim-a {
-      background: var(--azul);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+    /* Widget Simulador & Pausa (Aba 5) */
     .pause-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(239, 230, 210, 0.05);
+      border: 1px solid rgba(239, 230, 210, 0.12);
     }
     .inbox-state-pill {
       display: inline-flex;
@@ -1436,29 +1737,30 @@
       padding: 5px 10px;
       border-radius: 999px;
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 9.4px;
       font-weight: 700;
-      background: rgba(242, 106, 27, 0.20);
-      border: 1px solid rgba(242, 106, 27, 0.45);
+      background: rgba(242, 106, 27, 0.22);
+      border: 1px solid rgba(242, 106, 27, 0.50);
       color: #FDBA74;
       transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
     }
     .inbox-state-pill.ai-running {
       background: rgba(52, 211, 153, 0.16);
-      border-color: rgba(52, 211, 153, 0.42);
+      border-color: rgba(52, 211, 153, 0.44);
       color: var(--verde-vivo);
     }
     .pause-switch {
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      border-radius: 12px;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 10px;
       border: 1px solid rgba(242, 106, 27, 0.55);
-      background: rgba(242, 106, 27, 0.16);
+      background: rgba(242, 106, 27, 0.18);
       color: var(--papel);
-      font-size: 12px;
+      font-size: 11.6px;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 220ms ease, border-color 220ms ease;
@@ -1468,8 +1770,8 @@
       background: rgba(52, 211, 153, 0.14);
     }
     .toggle-pill {
-      width: 36px;
-      height: 20px;
+      width: 34px;
+      height: 19px;
       border-radius: 999px;
       background: var(--laranja);
       position: relative;
@@ -1481,11 +1783,11 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: var(--papel);
-      transform: translateX(16px);
+      transform: translateX(15px);
       transition: transform 240ms var(--ease-spring);
     }
     .pause-switch.ai-running .toggle-pill { background: var(--verde-vivo); }
@@ -1775,23 +2077,33 @@
     }
     .vs-wrap.is-open .vs-toggle-arrow { transform: rotate(180deg); }
     .vs-panel { display: block; }
+    .vs-desk-head {
+      padding: 13px 18px 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--azul);
+    }
     .vs-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px 14px;
-      padding: 14px 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      padding: 12px 18px 16px;
     }
     .vs-chip {
       display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.8px;
-      font-weight: 600;
-      color: var(--tinta);
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--tinta-soft);
     }
+    .vs-chip strong { color: var(--tinta); font-weight: 700; }
+    .vs-chip.is-wide { grid-column: 1 / -1; }
     .vs-check {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: rgba(31, 79, 216, 0.12);
       color: var(--azul);
@@ -1801,6 +2113,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
     /* Cards de Planos */
@@ -1916,19 +2229,20 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .plan-list li {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      font-size: 13.5px;
-      line-height: 1.32;
+      font-size: 13.3px;
+      line-height: 1.4;
     }
     .plan-list .ck {
       color: var(--azul);
       font-weight: 700;
       flex-shrink: 0;
+      margin-top: 1px;
     }
     .plan-card.dark-tier .plan-list .ck { color: var(--verde-vivo); }
 
@@ -2007,7 +2321,7 @@
     }
     .faq-wrap {
       display: grid;
-      grid-template-columns: 0.36fr 0.64fr;
+      grid-template-columns: 0.42fr 0.58fr;
       gap: 36px;
       align-items: start;
     }
@@ -2098,9 +2412,9 @@
       gap: 28px;
       margin-bottom: 36px;
     }
-    .closing-copy { position: relative; z-index: 2; max-width: 560px; }
+    .closing-copy { position: relative; z-index: 2; max-width: 640px; }
     .closing-copy h2 {
-      font-size: clamp(21px, 5.4vw, 34px);
+      font-size: clamp(21px, 2.35vw, 31px);
       color: var(--papel);
       margin-bottom: 8px;
     }
@@ -2205,6 +2519,7 @@
       .guarantee-card { grid-template-columns: 52px 1fr; }
       .guarantee-pill { display: none; }
       .vs-toggle { display: flex; }
+      .vs-desk-head { display: none; }
       .vs-panel {
         display: grid;
         grid-template-rows: 0fr;
@@ -2213,12 +2528,13 @@
       .vs-wrap.is-open .vs-panel { grid-template-rows: 1fr; }
       .vs-panel-inner { overflow: hidden; }
       .vs-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px 10px;
-        padding: 4px 14px 14px;
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 10px 14px 14px;
         border-top: var(--line-light);
       }
-      .vs-chip { font-size: 11.4px; }
+      .vs-chip { font-size: 12.4px; }
+      .vs-chip.is-wide { grid-column: auto; }
     }
 
     @media (max-width: 720px) {
@@ -2254,26 +2570,33 @@
       .push-banner {
         min-height: 68px;
         max-height: 74px;
-        padding: 10px 12px;
+        padding: 10px 11px;
+        gap: 9px;
         border-radius: 18px;
+      }
+      .push-title { font-size: 13px; }
+      .push-detail { font-size: 10.6px; }
+      .push-pill-pix, .push-pill-hub {
+        font-size: 10px;
+        padding: 4px 6px;
       }
       .push-dots { margin-top: 6px; }
 
       .eyebrow-glass {
         font-size: 9px;
         padding: 4px 10px;
-        margin-bottom: 10px;
+        margin-bottom: 9px;
       }
       .hero-h1 {
-        font-size: clamp(23px, 6.2vw, 26px);
-        line-height: 1.03;
+        font-size: clamp(20.5px, 5.45vw, 23px);
+        line-height: 1.05;
         margin-bottom: 8px;
       }
       .hero-sub {
-        font-size: 14.5px;
+        font-size: 13.4px;
         line-height: 1.38;
-        max-width: 34ch;
-        margin-bottom: 16px;
+        max-width: 100%;
+        margin-bottom: 14px;
       }
       .hero-actions {
         flex-direction: column;
@@ -2283,21 +2606,21 @@
       }
       .btn-hero-primary {
         width: 100%;
-        height: 50px;
+        height: 48px;
         font-size: 14px;
         padding: 0 18px;
       }
       .btn-hero-secondary {
         width: 100%;
-        height: 36px;
+        height: 38px;
         font-size: 12.5px;
         background: rgba(239, 230, 210, 0.08);
         border-color: rgba(239, 230, 210, 0.20);
       }
       .hero-trust {
         justify-content: center;
-        gap: 4px 8px;
-        font-size: 9.2px;
+        gap: 4px 6px;
+        font-size: 8.6px;
         line-height: 1.3;
         flex-wrap: nowrap;
       }
@@ -2321,18 +2644,37 @@
         mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
       }
       .showcase-stage {
-        padding: 20px;
-        min-height: 468px;
+        padding: 18px 15px 16px;
+        min-height: 560px;
         border-radius: 20px;
       }
-      .stage-demo-box { padding: 14px; min-height: 204px; }
       .stage-title { font-size: 18px; }
-      .stage-desc { font-size: 13.5px; }
-      .kanban-live-grid { gap: 6px; }
-      .kb-col { padding: 6px; min-height: 136px; }
-      .kb-card { padding: 6px; font-size: 10px; }
-      .kb-card strong { font-size: 10.5px; }
-      .kb-card span { font-size: 9.2px; }
+      .stage-desc { font-size: 13.4px; }
+      .stage-hl-item { padding: 9px 10px; font-size: 12.4px; }
+      .wa-sim-header { padding: 9px 11px; }
+      .wa-sim-widget { padding: 9px 10px 0; }
+      .wa-sim-feed { padding: 10px 10px; min-height: 174px; }
+      .wa-msg-in, .wa-msg-out { font-size: 12.4px; max-width: 96%; }
+      .wa-prompt-bar { padding: 10px; }
+      .wa-prompt-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+      .wa-prompt-btn {
+        width: 100%;
+        justify-content: space-between;
+        min-height: 40px;
+        padding: 9px 12px;
+        font-size: 12.4px;
+      }
+      .kanban-live-grid { gap: 5px; }
+      .kb-col { padding: 6px 5px; min-height: 86px; }
+      .kb-card { padding: 5px 6px; font-size: 9.8px; }
+      .kb-card strong { font-size: 10.2px; }
+      .kb-card span { font-size: 8.8px; }
+      .pause-row { padding: 7px 8px; }
+      .pause-switch { width: 100%; justify-content: space-between; }
 
       /* Bloco 4: 3 Cenas Snap Carousel Mobile */
       .scenes-section { padding: 42px 0; }
@@ -2494,14 +2836,14 @@
             <span class="live-dot orange" aria-hidden="true"></span>
             <span>Fim de ano sem plantão</span>
           </div>
-          <h1 class="hero-h1 display">Curta o fim de ano. Seu WhatsApp vende.</h1>
-          <p class="hero-sub">Atende no seu tom, agenda, cobra no Pix e entra 2027 rodando.</p>
+          <h1 class="hero-h1 display">A sua empresa rodando enquanto você curte o seu fim de ano.</h1>
+          <p class="hero-sub">Um agente de IA no seu WhatsApp que atende do seu jeito, lê fotos, marca na agenda, cobra no Pix e recupera orçamentos 24h.</p>
           <div class="hero-actions">
             <a href="#planos" class="btn-hero-primary" data-cta="hero-primary" data-track-label="hero_cta_planos">Ativar antes do recesso →</a>
-            <a href="#como-funciona" class="btn-hero-secondary" data-cta="hero-demo" data-track-label="hero_ver_por_dentro">Ver por dentro ↓</a>
+            <a href="#como-funciona" class="btn-hero-secondary" data-cta="hero-demo" data-track-label="hero_testar_agente">Testar o agente ao vivo ↓</a>
           </div>
           <div class="hero-trust">
-            <span><i>✦</i> Pix na hora</span>
+            <span><i>✦</i> Pix ou cartão na hora</span>
             <span><i>✦</i> Garantia 7 dias</span>
             <span><i>✦</i> Cancela 1 clique</span>
           </div>
@@ -2523,10 +2865,10 @@
               <div class="push-text-col">
                 <div class="push-header-line" id="hero-push-header">Banco · agora</div>
                 <div class="push-title" id="hero-push-title">Pix recebido: R$ 380,00</div>
-                <div class="push-detail" id="hero-push-detail">Lucas Ribeiro · via ALM AI</div>
+                <div class="push-detail" id="hero-push-detail">Lucas Ribeiro · fechado pela ALM AI</div>
               </div>
               <div class="push-right-slot" id="hero-push-right">
-                <span class="push-pill-pix">+ R$ 380</span>
+                <span class="push-pill-pix">+ R$ 380,00</span>
               </div>
               <div class="push-progress-track" aria-hidden="true">
                 <div class="push-progress-bar running" id="hero-push-progress"></div>
@@ -2551,8 +2893,8 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow-clean">++ 02 · Antes e depois</div>
-          <h2 class="sec-h2 display">Bot comum responde. <span class="accent-blue">A ALM AI fecha.</span></h2>
-          <p class="sec-sub">Troque o plantão no celular por vendas no automático.</p>
+          <h2 class="sec-h2 display">Bot comum responde seco. <span class="accent-blue">A ALM AI conversa e fecha.</span></h2>
+          <p class="sec-sub">Quem chama no WhatsApp não quer escolher número em menu travado nem esperar até segunda. Quer ser <strong style="color:var(--tinta);">atendido na hora, com clareza e atenção</strong>, como se falasse com o melhor vendedor da sua equipe.</p>
         </div>
 
         <!-- Mobile: Switch Sem/Com + Strip Fotográfico Crossfade + 5 Cards -->
@@ -2576,28 +2918,28 @@
           <div class="compare-mobile-list">
             <div class="cmp-mob-card">
               <div class="cmp-mob-topic">Fora de hora</div>
-              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Cliente espera e some</span></div>
-              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Responde em segundos, 24h</span></div>
+              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Cliente chama às 22h, fica sem resposta e compra no concorrente.</span></div>
+              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Responde em segundos, tira dúvidas com calma e já encaminha o pedido.</span></div>
             </div>
             <div class="cmp-mob-card">
               <div class="cmp-mob-topic">Foto recebida</div>
-              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Bot trava no "digite 1"</span></div>
-              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Lê a foto e passa preço</span></div>
+              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Bot comum trava no "digite 1" e irrita quem só queria preço.</span></div>
+              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Reconhece a foto na hora, consulta seu catálogo e responde com valor.</span></div>
             </div>
             <div class="cmp-mob-card">
-              <div class="cmp-mob-topic">Agenda</div>
-              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Vai e volta sem fim</span></div>
-              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Marca no Google Agenda</span></div>
+              <div class="cmp-mob-topic">Agendamento</div>
+              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Troca de mensagens sem fim até o cliente esfriar e desistir.</span></div>
+              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Consulta sua Google Agenda ao vivo e já confirma o horário escolhido.</span></div>
             </div>
             <div class="cmp-mob-card">
               <div class="cmp-mob-topic">Orçamento parado</div>
-              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Esfriou, venda perdida</span></div>
-              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Retoma sozinha em 48h</span></div>
+              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Cliente diz "vou pensar", a conversa afunda e a venda morre.</span></div>
+              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Retoma no tempo certo, lembra o assunto exato e puxa o fechamento.</span></div>
             </div>
             <div class="cmp-mob-card">
-              <div class="cmp-mob-topic">Controle</div>
-              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>40 chats bagunçados</span></div>
-              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Funil Kanban + pausa 1 clique</span></div>
+              <div class="cmp-mob-topic">Controle do funil</div>
+              <div class="cmp-mob-line sem"><span class="cmp-ico no" aria-hidden="true">✕</span><span>Dezenas de conversas soltas sem saber quem pagou, agendou ou sumiu.</span></div>
+              <div class="cmp-mob-line com"><span class="cmp-ico yes" aria-hidden="true">✓</span><span>Funil Kanban automático, memória do cliente e pausa em 1 clique.</span></div>
             </div>
           </div>
         </div>
@@ -2607,14 +2949,14 @@
           <div class="cmp-col-card is-sem slide-left">
             <div class="cmp-col-media">
               <img src="/assets/dor-empresario-noite.webp" alt="Empreendedora cansada com conversas acumuladas no WhatsApp" width="864" height="1152" loading="lazy" decoding="async" />
-              <span class="cmp-col-media-badge">✕ Manual ou bot comum</span>
+              <span class="cmp-col-media-badge">✕ Sem ALM AI · Manual ou bot comum</span>
             </div>
             <div class="cmp-col-body">
-              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><span class="cmp-desk-topic">Fora de hora</span><span>Cliente espera e some</span></div>
-              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><span class="cmp-desk-topic">Foto recebida</span><span>Bot trava no "digite 1"</span></div>
-              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><span class="cmp-desk-topic">Agenda</span><span>Vai e volta sem fim</span></div>
-              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><span class="cmp-desk-topic">Orçamento</span><span>Esfriou, venda perdida</span></div>
-              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><span class="cmp-desk-topic">Controle</span><span>40 chats bagunçados</span></div>
+              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Fora de hora</span><span>Cliente chama às 22h, fica sem resposta e compra no concorrente.</span></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Foto recebida</span><span>Bot comum trava no "digite 1" e irrita quem só queria preço.</span></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Agendamento</span><span>Troca de mensagens sem fim até o cliente esfriar e desistir.</span></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Orçamento parado</span><span>Cliente diz "vou pensar", a conversa afunda e a venda morre.</span></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico no" aria-hidden="true">✕</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Controle do funil</span><span>Dezenas de conversas soltas sem saber quem pagou, agendou ou sumiu.</span></div></div>
             </div>
           </div>
 
@@ -2624,17 +2966,20 @@
               <span class="cmp-col-media-badge">✓ Com a ALM AI</span>
             </div>
             <div class="cmp-col-body">
-              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><span class="cmp-desk-topic">Fora de hora</span><strong>Responde em segundos, 24h</strong></div>
-              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><span class="cmp-desk-topic">Foto recebida</span><strong>Lê a foto e passa preço</strong></div>
-              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><span class="cmp-desk-topic">Agenda</span><strong>Marca no Google Agenda</strong></div>
-              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><span class="cmp-desk-topic">Orçamento</span><strong>Retoma sozinha em 48h</strong></div>
-              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><span class="cmp-desk-topic">Controle</span><strong>Funil Kanban + pausa 1 clique</strong></div>
+              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Fora de hora</span><strong>Responde em segundos, tira dúvidas com calma e já encaminha o pedido.</strong></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Foto recebida</span><strong>Reconhece a foto na hora, consulta seu catálogo e responde com valor.</strong></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Agendamento</span><strong>Consulta sua Google Agenda ao vivo e já confirma o horário escolhido.</strong></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Orçamento parado</span><strong>Retoma no tempo certo, lembra o assunto exato e puxa o fechamento.</strong></div></div>
+              <div class="cmp-desk-row"><span class="cmp-ico yes" aria-hidden="true">✓</span><div class="cmp-desk-content"><span class="cmp-desk-topic">Controle do funil</span><strong>Funil Kanban automático, memória do cliente e pausa em 1 clique.</strong></div></div>
             </div>
           </div>
         </div>
 
         <div class="manifesto-strip reveal">
-          <div class="manifesto-strip-title display">IA trabalha, <span>gente decide.</span></div>
+          <div class="manifesto-strip-copy">
+            <div class="manifesto-strip-title display">IA trabalha, <span>gente decide.</span></div>
+            <p class="manifesto-strip-sub">A ALM AI segura o atendimento 24h; você entra só nas conversas que realmente precisam de você.</p>
+          </div>
           <div class="manifesto-strip-tag">✦ FAMÍLIA PRIMEIRO · HUB ALMEIDA</div>
           <svg class="manifesto-stripes" viewBox="0 0 260 180" fill="none" aria-hidden="true">
             <path d="M 35 190 Q 95 75 270 30" stroke="#1F4FD8" stroke-width="20"/>
@@ -2645,13 +2990,13 @@
       </div>
     </section>
 
-    <!-- ================= BLOCO 3 · PALCO ÚNICO DE 5 ABAS INTERATIVAS (PERENE) ================= -->
+    <!-- ================= BLOCO 3 · PALCO INTERATIVO COM 5 MINI-SIMULAÇÕES REAIS (PERENE) ================= -->
     <section class="showcase-section" id="como-funciona">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow-clean">++ 03 · Veja por dentro</div>
-          <h2 class="sec-h2 display">Cinco peças rodando juntas <span class="accent-blue">no seu WhatsApp.</span></h2>
-          <p class="sec-sub">Toque nas abas e veja rodando na prática.</p>
+          <div class="eyebrow-clean">++ 03 · Teste na prática</div>
+          <h2 class="sec-h2 display">Teste agora como a ALM AI atende <span class="accent-blue">pelo seu WhatsApp.</span></h2>
+          <p class="sec-sub">Escolha uma aba, clique nas mensagens de cliente abaixo e veja a resposta real do agente em tempo real.</p>
         </div>
 
         <div class="tabs-bar-wrap has-right-fade reveal" id="showcase-tabs-wrap">
@@ -2675,132 +3020,358 @@
         </div>
 
         <div class="showcase-stage reveal" id="showcase-stage">
-          <!-- ABA 1 · Chat & Foto -->
+          <!-- ABA 01 · Chat & Foto -->
           <div class="tab-panel active" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
-            <div>
+            <div class="stage-copy-col">
               <div class="stage-kicker"><span class="live-dot" aria-hidden="true"></span>01 // CHAT &amp; FOTO</div>
-              <h3 class="stage-title">Fala como você. Lê até foto.</h3>
-              <p class="stage-desc">Usa seus preços, lê fotos e envia catálogo ou Pix.</p>
-            </div>
-            <div class="stage-demo-box">
-              <div class="demo-chat-client">
-                <div class="demo-photo-thumb" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="4" width="18" height="16" rx="3" stroke="#EFE6D2" stroke-width="1.5"/>
-                    <circle cx="8.5" cy="9.5" r="1.5" fill="#F26A1B"/>
-                    <path d="M4.5 17L9.5 12L13 15.5L16 13L19.5 17" stroke="#EFE6D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <div class="demo-scan-beam"></div>
+              <h3 class="stage-title">Conversa como gente. Entende até foto de produto.</h3>
+              <p class="stage-desc">Você sobe seus preços, políticas e catálogo no painel. Quando o cliente manda uma foto ou pergunta o valor, a ALM AI <strong>identifica a peça em segundos</strong> e responde com o mesmo cuidado de uma vendedora experiente, sem respostas secas nem menu de números.</p>
+              <div class="stage-highlights">
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico" aria-hidden="true">✓</span>
+                  <div><strong>Lê fotos na hora:</strong> identifica o item e já consulta preço e condições.</div>
                 </div>
-                <div style="font-size:13px;"><strong>[Foto]</strong> Quanto sai esse?</div>
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico orange" aria-hidden="true">✦</span>
+                  <div><strong>Conduz até o Pix:</strong> tira dúvidas, envia mídia e fecha o pedido no chat.</div>
+                </div>
               </div>
-              <div class="demo-chat-meta">
-                <span class="demo-badge-ok">✓ Foto lida · 4s</span>
-                <span class="demo-typing-row">ALM AI respondendo <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+            </div>
+
+            <div class="wa-sim-card" data-sim-card="chat_foto">
+              <div class="wa-sim-header">
+                <div class="wa-sim-contact">
+                  <div class="wa-avatar green" aria-hidden="true">AP</div>
+                  <div class="wa-contact-meta">
+                    <div class="wa-contact-name">Ana Paula · Loja/Catálogo</div>
+                    <div class="wa-contact-status" id="sim-status-chat_foto">WhatsApp · ALM AI online</div>
+                  </div>
+                </div>
+                <div class="wa-sim-header-right">
+                  <button type="button" class="wa-reset-btn" data-sim-reset="chat_foto" aria-label="Voltar ao início da conversa">↺ Início</button>
+                </div>
               </div>
-              <div class="demo-ai-bubble">R$ 380 no Pix. Catálogo e link aqui.</div>
+
+              <div class="wa-sim-feed" id="sim-feed-chat_foto" aria-live="polite">
+                <div class="wa-msg-in">
+                  <div class="wa-photo-chip">
+                    <div class="demo-photo-thumb" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="16" rx="3" stroke="#EFE6D2" stroke-width="1.5"/>
+                        <circle cx="8.5" cy="9.5" r="1.5" fill="#F26A1B"/>
+                        <path d="M4.5 17L9.5 12L13 15.5L16 13L19.5 17" stroke="#EFE6D2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <div class="demo-scan-beam"></div>
+                    </div>
+                    <div class="wa-photo-caption">
+                      <strong>Foto da peça</strong>
+                      <span>Bolsa Tote Caramelo · JPG</span>
+                    </div>
+                  </div>
+                  Oi! Vi essa bolsa no catálogo de vocês, quanto tá saindo?
+                  <div class="wa-msg-meta"><span>21:14</span></div>
+                </div>
+                <div class="wa-action-chip">✦ Foto identificada · catálogo consultado · 4s</div>
+                <div class="wa-msg-out">
+                  <div class="wa-msg-sender">ALM AI · Atendimento</div>
+                  Oi, Ana! Tudo bem? Essa é a Bolsa Tote Caramelo, ela tá R$ 380 no Pix (já com 5% de desconto) ou 3x de R$ 133 sem juros no cartão. Você quer ver as outras cores disponíveis ou já prefere calcular o prazo de entrega?
+                  <div class="wa-msg-meta"><span>21:14</span><span class="wa-ticks" aria-hidden="true">✓✓</span></div>
+                </div>
+              </div>
+
+              <div class="wa-prompt-bar">
+                <div class="wa-prompt-label">
+                  <span>Testar próxima mensagem</span>
+                  <span class="accent">Toque para simular ↓</span>
+                </div>
+                <div class="wa-prompt-list">
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="chat_foto" data-sim-prompt="cor"><span>Tem outra cor?</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="chat_foto" data-sim-prompt="prazo"><span>Qual o prazo?</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="chat_foto" data-sim-prompt="pix"><span>Quero pagar no Pix</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- ABA 2 · Agenda -->
+          <!-- ABA 02 · Agenda -->
           <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
-            <div>
+            <div class="stage-copy-col">
               <div class="stage-kicker"><span class="live-dot" aria-hidden="true"></span>02 // AGENDA REAL</div>
-              <h3 class="stage-title">Marca sozinha no Google Agenda.</h3>
-              <p class="stage-desc">Consulta horários livres e confirma direto no WhatsApp.</p>
-            </div>
-            <div class="stage-demo-box">
-              <div class="demo-mini-q"><strong>Cliente:</strong> Tem horário quinta à tarde?</div>
-              <div class="demo-mini-a"><strong>ALM AI:</strong> Qui 14h30 ou 16h. Qual prefere?</div>
-              <div class="demo-cal-slots">
-                <div class="cal-day-box"><strong>TER · 10h</strong><span>Ocupado</span></div>
-                <div class="cal-day-box stamped">
-                  <strong>QUI · 14h30</strong>
-                  <span class="cal-tag">Google Agenda ✓</span>
-                  <div style="font-size:9px;margin-top:2px;">Carla M.</div>
+              <h3 class="stage-title">Consulta horários livres e marca direto no Google Agenda.</h3>
+              <p class="stage-desc">Chega de trocar dez mensagens para achar um horário que dê certo para os dois lados. A ALM AI <strong>lê sua Google Agenda ao vivo</strong>, oferece apenas horários realmente disponíveis e já cria o compromisso confirmado com o nome do cliente.</p>
+              <div class="stage-highlights">
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico" aria-hidden="true">✓</span>
+                  <div><strong>Zero choque de horário:</strong> só oferece o que está realmente livre na sua agenda.</div>
                 </div>
-                <div class="cal-day-box"><strong>SEX · 16h</strong><span>Livre</span></div>
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico orange" aria-hidden="true">✦</span>
+                  <div><strong>Reserva confirmada na hora:</strong> grava no Google Agenda sem você abrir o celular.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wa-sim-card" data-sim-card="agenda">
+              <div class="wa-sim-header">
+                <div class="wa-sim-contact">
+                  <div class="wa-avatar" aria-hidden="true">CM</div>
+                  <div class="wa-contact-meta">
+                    <div class="wa-contact-name">Carla Mendes · Agendamento</div>
+                    <div class="wa-contact-status" id="sim-status-agenda">Google Agenda · ao vivo</div>
+                  </div>
+                </div>
+                <div class="wa-sim-header-right">
+                  <button type="button" class="wa-reset-btn" data-sim-reset="agenda" aria-label="Voltar ao início da conversa">↺ Início</button>
+                </div>
+              </div>
+
+              <div class="wa-sim-widget">
+                <div class="demo-cal-slots" id="sim-agenda-slots">
+                  <div class="cal-day-box"><strong>QUI · 10h00</strong><span>Ocupado</span></div>
+                  <div class="cal-day-box is-free"><strong>QUI · 14h30</strong><span>Livre · Google</span></div>
+                  <div class="cal-day-box is-free"><strong>QUI · 16h00</strong><span>Livre · Google</span></div>
+                </div>
+              </div>
+
+              <div class="wa-sim-feed" id="sim-feed-agenda" aria-live="polite">
+                <div class="wa-msg-in">
+                  Oi! Queria agendar uma avaliação com vocês, tem algum horário livre na quinta à tarde?
+                  <div class="wa-msg-meta"><span>10:22</span></div>
+                </div>
+                <div class="wa-action-chip blue">✦ Google Agenda consultada ao vivo</div>
+                <div class="wa-msg-out">
+                  <div class="wa-msg-sender">ALM AI · Agendamento</div>
+                  Oi, Carla! Que bom falar com você. Dei uma olhada na nossa agenda de quinta-feira e tenho dois horários livres à tarde: às 14h30 e às 16h00. Qual deles encaixa melhor na sua rotina?
+                  <div class="wa-msg-meta"><span>10:22</span><span class="wa-ticks" aria-hidden="true">✓✓</span></div>
+                </div>
+              </div>
+
+              <div class="wa-prompt-bar">
+                <div class="wa-prompt-label">
+                  <span>Testar próxima mensagem</span>
+                  <span class="accent">Toque para simular ↓</span>
+                </div>
+                <div class="wa-prompt-list">
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="agenda" data-sim-prompt="quinta"><span>Quinta às 14h30</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="agenda" data-sim-prompt="sexta"><span>Tem sexta de manhã?</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="agenda" data-sim-prompt="remarcar"><span>E se precisar remarcar?</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- ABA 3 · Kanban -->
+          <!-- ABA 03 · Kanban -->
           <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
-            <div>
+            <div class="stage-copy-col">
               <div class="stage-kicker"><span class="live-dot" aria-hidden="true"></span>03 // FUNIL KANBAN · 8 ETAPAS</div>
-              <h3 class="stage-title">Seu WhatsApp vira funil visual.</h3>
-              <p class="stage-desc">Organiza cada lead em 8 etapas com memória ativa.</p>
+              <h3 class="stage-title">Cada conversa vira um card organizado no seu funil.</h3>
+              <p class="stage-desc">Em vez de tentar adivinhar quem está quente no meio de dezenas de chats, a ALM AI <strong>move cada cliente automaticamente entre até 8 etapas do funil</strong>. Além disso, guarda a <strong>memória ativa</strong> do pedido para ninguém precisar repetir tudo outra vez.</p>
+              <div class="stage-highlights">
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico" aria-hidden="true">✓</span>
+                  <div><strong>Visão clara de vendas:</strong> veja quem pediu orçamento, quem agendou e quem pagou.</div>
+                </div>
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico orange" aria-hidden="true">✦</span>
+                  <div><strong>Memória por cliente:</strong> o agente lembra o histórico exato quando o lead volta.</div>
+                </div>
+              </div>
             </div>
-            <div class="stage-demo-box">
-              <div class="kanban-live-grid" id="stage-kanban-board">
-                <div class="kb-col" data-kb-col="0">
-                  <div class="kb-col-head"><span>Orçamento</span><span class="kb-count" id="kb-count-0">03</span></div>
-                  <div id="kb-body-0">
-                    <div class="kb-card"><strong>Ana P.</strong><span>Catálogo</span></div>
+
+            <div class="wa-sim-card" data-sim-card="kanban">
+              <div class="wa-sim-header">
+                <div class="wa-sim-contact">
+                  <div class="wa-avatar" aria-hidden="true">LR</div>
+                  <div class="wa-contact-meta">
+                    <div class="wa-contact-name">Lucas Ribeiro · Pedido #104</div>
+                    <div class="wa-contact-status" id="sim-status-kanban">CRM Kanban · memória ativa</div>
                   </div>
                 </div>
-                <div class="kb-col" data-kb-col="1">
-                  <div class="kb-col-head"><span>Agendado</span><span class="kb-count" id="kb-count-1">04</span></div>
-                  <div id="kb-body-1">
-                    <div class="kb-card is-blue"><strong>Carla M.</strong><span>Qui 14h30</span></div>
+                <div class="wa-sim-header-right">
+                  <button type="button" class="wa-reset-btn" data-sim-reset="kanban" aria-label="Voltar ao início da conversa">↺ Início</button>
+                </div>
+              </div>
+
+              <div class="wa-sim-widget">
+                <div class="kanban-live-grid" id="stage-kanban-board">
+                  <div class="kb-col is-target" data-kb-col="0">
+                    <div class="kb-col-head"><span>Orçamento</span><span class="kb-count" id="kb-count-0">04</span></div>
+                    <div id="kb-body-0">
+                      <div class="kb-card is-orange"><strong>Lucas R.</strong><span>Pedido #104</span></div>
+                    </div>
+                  </div>
+                  <div class="kb-col" data-kb-col="1">
+                    <div class="kb-col-head"><span>Agendado</span><span class="kb-count" id="kb-count-1">03</span></div>
+                    <div id="kb-body-1">
+                      <div class="kb-card"><strong>Carla M.</strong><span>Qui 14h30</span></div>
+                    </div>
+                  </div>
+                  <div class="kb-col" data-kb-col="2">
+                    <div class="kb-col-head"><span>Fechado</span><span class="kb-count" id="kb-count-2">04</span></div>
+                    <div id="kb-body-2">
+                      <div class="kb-card"><strong>Rafael T.</strong><span>Pix R$ 620</span></div>
+                    </div>
                   </div>
                 </div>
-                <div class="kb-col is-target" data-kb-col="2">
-                  <div class="kb-col-head"><span>Fechado</span><span class="kb-count" id="kb-count-2">05</span></div>
-                  <div id="kb-body-2">
-                    <div class="kb-card is-pix just-moved"><strong>Lucas R.</strong><span>Pix R$ 380</span></div>
-                  </div>
+              </div>
+
+              <div class="wa-sim-feed" id="sim-feed-kanban" aria-live="polite">
+                <div class="wa-msg-in">
+                  Oi! Tô revendo aquela proposta da semana passada, ainda dá pra gente avançar?
+                  <div class="wa-msg-meta"><span>15:08</span></div>
+                </div>
+                <div class="wa-action-chip blue">✦ Memória do cliente carregada · Pedido #104</div>
+                <div class="wa-msg-out">
+                  <div class="wa-msg-sender">ALM AI · Comercial</div>
+                  Oi, Lucas! Lembro sim do seu pedido da semana passada, era o pacote completo com entrega para o dia 20, certo? Quer que eu já te mande o orçamento atualizado, prefere agendar uma conversa rápida ou já quer fechar hoje?
+                  <div class="wa-msg-meta"><span>15:08</span><span class="wa-ticks" aria-hidden="true">✓✓</span></div>
+                </div>
+              </div>
+
+              <div class="wa-prompt-bar">
+                <div class="wa-prompt-label">
+                  <span>Testar próxima mensagem</span>
+                  <span class="accent">Move o card Lucas R. ↓</span>
+                </div>
+                <div class="wa-prompt-list">
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="kanban" data-sim-prompt="orcamento"><span>Mandar orçamento</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="kanban" data-sim-prompt="agenda"><span>Confirmar agenda</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="kanban" data-sim-prompt="fechar"><span>Fechar pedido</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ABA 4 · Follow-up -->
+          <!-- ABA 04 · Follow-up -->
           <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
-            <div>
+            <div class="stage-copy-col">
               <div class="stage-kicker"><span class="live-dot orange" aria-hidden="true"></span>04 // FOLLOW-UP AUTOMÁTICO</div>
-              <h3 class="stage-title">Resgata quem disse "vou pensar".</h3>
-              <p class="stage-desc">Chama de volta quem esfriou, puxando o assunto certo.</p>
+              <h3 class="stage-title">Resgata vendas que iam morrer no "vou pensar".</h3>
+              <p class="stage-desc">A maior parte das vendas não se perde porque o cliente disse "não", mas porque ele se distraiu no meio do dia. A ALM AI acompanha quem parou de responder e <strong>retoma no tempo certo puxando o assunto exato</strong>, com naturalidade e zero cara de cobrança chata.</p>
+              <div class="stage-highlights">
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico" aria-hidden="true">✓</span>
+                  <div><strong>Retomada com contexto real:</strong> cita exatamente o orçamento ou dúvida anterior.</div>
+                </div>
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico orange" aria-hidden="true">✦</span>
+                  <div><strong>Dinheiro que voltaria pro zero:</strong> transforma silêncio de 48h em Pix confirmado.</div>
+                </div>
+              </div>
             </div>
-            <div class="stage-demo-box">
-              <div class="fu-timeline">
-                <div class="fu-step">Dia 0 · Orçamento</div>
-                <div class="fu-step active">48h parado · Retomada</div>
-                <div class="fu-step">Venda recuperada</div>
+
+            <div class="wa-sim-card" data-sim-card="followup">
+              <div class="wa-sim-header">
+                <div class="wa-sim-contact">
+                  <div class="wa-avatar orange" aria-hidden="true">RT</div>
+                  <div class="wa-contact-meta">
+                    <div class="wa-contact-name">Rafael Torres · Orçamento R$ 620</div>
+                    <div class="wa-contact-status" id="sim-status-followup">Retomada automática · 48h</div>
+                  </div>
+                </div>
+                <div class="wa-sim-header-right">
+                  <button type="button" class="wa-reset-btn" data-sim-reset="followup" aria-label="Voltar ao início da conversa">↺ Início</button>
+                </div>
               </div>
-              <div class="fu-msg-card">
-                <span class="mono" style="font-size:9px;color:var(--laranja);display:block;margin-bottom:4px;">ALM AI · RETOMADA 48H</span>
-                "Oi Rafael, viu o orçamento de terça?"
+
+              <div class="wa-sim-widget">
+                <div class="fu-timeline" id="sim-fu-timeline">
+                  <div class="fu-step">Terça · R$ 620 enviado</div>
+                  <div class="fu-step">48h sem resposta</div>
+                  <div class="fu-step active">Retomada ALM AI</div>
+                </div>
               </div>
-              <div class="fu-pix-toast">
-                <span>✓ Pix R$ 620 confirmado</span>
-                <span>FECHADO ↗</span>
+
+              <div class="wa-sim-feed" id="sim-feed-followup" aria-live="polite">
+                <div class="wa-action-chip orange">✦ Retomada disparada após 48h de silêncio</div>
+                <div class="wa-msg-out">
+                  <div class="wa-msg-sender">ALM AI · Follow-up 48h</div>
+                  Oi, Rafael! Tudo bem por aí? Passando rapidinho só pra saber se você conseguiu ver aquele orçamento de terça. Se tiver ficado qualquer dúvida sobre prazo ou forma de pagamento, tô por aqui pra te ajudar.
+                  <div class="wa-msg-meta"><span>11:05</span><span class="wa-ticks" aria-hidden="true">✓✓</span></div>
+                </div>
+              </div>
+
+              <div class="wa-prompt-bar">
+                <div class="wa-prompt-label">
+                  <span>Testar próxima mensagem</span>
+                  <span class="accent">Toque para simular ↓</span>
+                </div>
+                <div class="wa-prompt-list">
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="followup" data-sim-prompt="responder"><span>Simular resposta do cliente</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="followup" data-sim-prompt="sexta"><span>Pedir pra chamar sexta</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="followup" data-sim-prompt="parcelar"><span>Dúvida sobre parcelamento</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- ABA 5 · Simulador & Pausa -->
+          <!-- ABA 05 · Simulador & Pausa -->
           <div class="tab-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
-            <div id="simulador">
+            <div class="stage-copy-col" id="simulador">
               <div class="stage-kicker"><span class="live-dot orange" aria-hidden="true"></span>05 // SIMULADOR &amp; PAUSA</div>
-              <h3 class="stage-title">Teste antes. Assuma em 1 clique.</h3>
-              <p class="stage-desc">Teste no simulador antes do QR Code. Assuma em 1 clique.</p>
-            </div>
-            <div class="stage-demo-box">
-              <div class="sim-box">
-                <div class="sim-label"><span class="live-dot orange" aria-hidden="true"></span>Simulador Sandbox</div>
-                <div class="sim-q"><strong>Pergunta difícil:</strong> Faz 40% off no Pix?</div>
-                <div class="sim-a"><strong>ALM AI:</strong> No Pix consigo 5%. Chamo o responsável?</div>
-              </div>
-              <div class="pause-row">
-                <div class="inbox-state-pill" id="inbox-state-pill">
-                  <span class="live-dot orange" id="inbox-state-dot" aria-hidden="true"></span>
-                  <span id="inbox-state-text">VOCÊ ASSUMIU</span>
+              <h3 class="stage-title">Teste antes no simulador. Assuma em 1 clique quando quiser.</h3>
+              <p class="stage-desc">Você nunca coloca a IA no ar no escuro. Antes de escanear o QR Code do seu WhatsApp, você testa perguntas difíceis no <strong>Simulador Sandbox</strong> e ajusta cada regra. Depois de ligada, basta <strong>1 clique para pausar a IA</strong> em qualquer conversa e assumir com todo o histórico pronto.</p>
+              <div class="stage-highlights">
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico" aria-hidden="true">✓</span>
+                  <div><strong>Regras respeitadas à risca:</strong> ela não inventa desconto nem foge da sua política.</div>
                 </div>
-                <button type="button" class="pause-switch" id="pause-ia-btn" aria-pressed="true" data-track-label="stage_pause_ia_toggle">
-                  <span id="pause-btn-label">Pausar IA (1 clique)</span>
-                  <span class="toggle-pill" aria-hidden="true"></span>
-                </button>
+                <div class="stage-hl-item">
+                  <span class="stage-hl-ico orange" aria-hidden="true">✦</span>
+                  <div><strong>Controle humano imediato:</strong> pause em 1 clique para casos VIP ou negociações especiais.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wa-sim-card" data-sim-card="simulador_pausa">
+              <div class="wa-sim-header">
+                <div class="wa-sim-contact">
+                  <div class="wa-avatar orange" aria-hidden="true">SB</div>
+                  <div class="wa-contact-meta">
+                    <div class="wa-contact-name">Simulador Sandbox · Regras</div>
+                    <div class="wa-contact-status" id="sim-status-simulador_pausa">Status: IA ATIVA · teste seguro</div>
+                  </div>
+                </div>
+                <div class="wa-sim-header-right">
+                  <button type="button" class="wa-reset-btn" data-sim-reset="simulador_pausa" aria-label="Voltar ao início da conversa">↺ Início</button>
+                </div>
+              </div>
+
+              <div class="wa-sim-widget">
+                <div class="pause-row">
+                  <div class="inbox-state-pill ai-running" id="inbox-state-pill">
+                    <span class="live-dot" id="inbox-state-dot" aria-hidden="true"></span>
+                    <span id="inbox-state-text">IA ATIVA</span>
+                  </div>
+                  <button type="button" class="pause-switch ai-running" id="pause-ia-btn" aria-pressed="false" data-track-label="stage_pause_ia_toggle">
+                    <span id="pause-btn-label">Pausar IA (1 clique)</span>
+                    <span class="toggle-pill" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="wa-sim-feed" id="sim-feed-simulador_pausa" aria-live="polite">
+                <div class="wa-msg-in">
+                  Oi, vocês entregam no domingo?
+                  <div class="wa-msg-meta"><span>19:40</span></div>
+                </div>
+                <div class="wa-msg-out">
+                  <div class="wa-msg-sender">ALM AI · Sandbox</div>
+                  Oi! Aos domingos nossa logística não faz entregas, mas consigo agendar certinho pra segunda de manhã ou deixar separado pra retirada no sábado até 14h. Qual fica melhor pra você?
+                  <div class="wa-msg-meta"><span>19:40</span><span class="wa-ticks" aria-hidden="true">✓✓</span></div>
+                </div>
+              </div>
+
+              <div class="wa-prompt-bar">
+                <div class="wa-prompt-label">
+                  <span>Testar cenário difícil</span>
+                  <span class="accent">Toque para testar ↓</span>
+                </div>
+                <div class="wa-prompt-list">
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="simulador_pausa" data-sim-prompt="desconto"><span>Pedir 40% de desconto</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="simulador_pausa" data-sim-prompt="noite"><span>Chamar às 23h</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                  <button type="button" class="wa-prompt-btn" data-sim-tab="simulador_pausa" data-sim-prompt="vip"><span>Caso VIP → Pausar IA</span><span class="wa-prompt-arrow" aria-hidden="true">↗</span></button>
+                </div>
               </div>
             </div>
           </div>
@@ -2822,37 +3393,38 @@
         <div class="scenes-head reveal">
           <div>
             <div class="eyebrow-clean">++ 04 · Na prática</div>
-            <h2 class="sec-h2 display">Três momentos em que ela se paga.</h2>
+            <h2 class="sec-h2 display">Três momentos em que a ALM AI se paga sozinha.</h2>
+            <p class="sec-sub">Situações reais que acontecem toda semana em qualquer negócio que atende pelo WhatsApp.</p>
           </div>
-          <a href="#planos" class="btn-hero-primary scenes-cta-desk" style="height:46px;padding:0 20px;font-size:13.5px;" data-track-label="scenes_cta_planos">Quero no meu WhatsApp →</a>
+          <a href="#planos" class="btn-hero-primary scenes-cta-desk" style="height:46px;padding:0 20px;font-size:13.5px;" data-track-label="scenes_cta_planos">Quero isso rodando no meu WhatsApp →</a>
         </div>
 
         <div class="scenes-track reveal" id="scenes-track">
           <article class="scene-card is-active-snap" data-scene-idx="0">
             <div>
-              <span class="scene-time">Cena 1 · Fim de semana</span>
-              <h3>Sábado, 22h15</h3>
-              <p>Cliente manda foto; IA informa preço e envia Pix.</p>
+              <span class="scene-time">Sábado, 22h15</span>
+              <h3>Sem perder venda no jantar</h3>
+              <p>O cliente manda a foto de um produto querendo saber o preço enquanto você descansa com a família. A ALM AI <strong style="color:var(--tinta);">identifica a foto em segundos</strong>, responde com simpatia, tira as dúvidas e já envia o Pix para o pedido cair pago antes de você encostar no celular.</p>
             </div>
-            <div class="scene-flow">FOTO LIDA → PREÇO → PIX</div>
+            <div class="scene-flow">Foto recebida → Preço e opções → Pix confirmado</div>
           </article>
 
           <article class="scene-card" data-scene-idx="1">
             <div>
-              <span class="scene-time">Cena 2 · Agenda cheia</span>
-              <h3>Você em reunião</h3>
-              <p>IA consulta sua agenda e confirma o horário.</p>
+              <span class="scene-time">Você em reunião</span>
+              <h3>Agenda cheia sem interrupção</h3>
+              <p>Chega uma mensagem perguntando se há horário livre na semana enquanto você está focado em um cliente ou no trânsito. Sem te interromper, a ALM AI <strong style="color:var(--tinta);">consulta sua Google Agenda ao vivo</strong>, sugere os horários certos e confirma a reserva direto na conversa.</p>
             </div>
-            <div class="scene-flow">GOOGLE AGENDA → HORÁRIO CONFIRMADO</div>
+            <div class="scene-flow">Pedido de horário → Agenda consultada → Reserva confirmada</div>
           </article>
 
           <article class="scene-card" data-scene-idx="2">
             <div>
-              <span class="scene-time">Cena 3 · Recuperação</span>
-              <h3>Orçamento parado</h3>
-              <p>IA retoma em 48h; você pausa em 1 clique e fecha.</p>
+              <span class="scene-time">Orçamento parado</span>
+              <h3>Dinheiro que não esfria mais</h3>
+              <p>Aquele cliente que disse "vou ver com calma e te aviso" quase sempre some no meio de dezenas de conversas. A ALM AI <strong style="color:var(--tinta);">faz o follow-up no tempo certo</strong> lembrando exatamente o que ele pediu e, se surgir uma negociação especial, você pausa em 1 clique e assume pronto para fechar.</p>
             </div>
-            <div class="scene-flow orange">RETOMADA 48H → PAUSA 1 CLIQUE</div>
+            <div class="scene-flow orange">48h parado → Retomada natural → Fechamento ou pausa em 1 clique</div>
           </article>
         </div>
 
@@ -2863,12 +3435,12 @@
         </div>
 
         <div class="scenes-cta-mobile">
-          <a href="#planos" class="btn-hero-primary" data-track-label="scenes_cta_planos_mobile">Quero no meu WhatsApp →</a>
+          <a href="#planos" class="btn-hero-primary" data-track-label="scenes_cta_planos_mobile">Quero isso rodando no meu WhatsApp →</a>
         </div>
       </div>
     </section>
 
-    <!-- ================= BLOCO 5 · HUB ALMEIDA / A MESA (COMPACTO · PERENE) ================= -->
+    <!-- ================= BLOCO 5 · HUB ALMEIDA / A MESA (PERENE) ================= -->
     <section class="mesa-section" id="hub-almeida">
       <div class="container">
         <div class="mesa-grid">
@@ -2878,13 +3450,13 @@
           </div>
 
           <div class="mesa-copy reveal">
-            <div class="eyebrow-clean">++ 05 · Hub Almeida</div>
-            <h2 class="sec-h2 display">Tecnologia de gigante. Nome de família na porta.</h2>
-            <p>Sem letra miúda nem fidelidade: sistema pronto na hora para devolver seu tempo.</p>
+            <div class="eyebrow-clean">++ 05 · Hub Almeida · A Mesa</div>
+            <h2 class="sec-h2 display">Tecnologia de empresa grande. Nome de família na porta.</h2>
+            <p>A ALM AI nasceu dentro da <strong style="color:var(--tinta);">Hub Almeida</strong> com um princípio claro: <strong style="color:var(--tinta);">IA trabalha, gente decide.</strong> A gente cria tecnologia prática para donos de negócios reais que cansaram de viver de plantão no WhatsApp ou de pagar por ferramentas cheias de letra miúda. Você ativa em minutos, testa no simulador antes de conectar seu número e mantém o controle total do seu atendimento.</p>
             <div class="mesa-chips">
-              <span class="mesa-chip">✦ Acesso na hora</span>
-              <span class="mesa-chip">✦ Garantia 7 dias</span>
-              <span class="mesa-chip">✦ Cancela 1 clique</span>
+              <span class="mesa-chip">✦ Ativação 100% imediata</span>
+              <span class="mesa-chip">✦ Garantia total de 7 dias</span>
+              <span class="mesa-chip">✦ Cancela em 1 clique</span>
             </div>
             <div class="mesa-sign">
               <svg width="24" height="24" viewBox="0 0 112 112" aria-hidden="true">
@@ -2894,8 +3466,8 @@
                 </g>
               </svg>
               <div>
-                <div class="mono" style="font-size:10.5px;font-weight:700;">ALM AI ++ BY HUB ALMEIDA</div>
-                <div class="mono" style="font-size:9px;color:var(--tinta-soft);">SONHE ✦ CONSTRUA ✦ ESCALE</div>
+                <div class="mono" style="font-size:10.5px;font-weight:700;">HUB ALMEIDA · SOFTWARE, TECNOLOGIA E IA PRÁTICA</div>
+                <div class="mono" style="font-size:9px;color:var(--tinta-soft);">PARA NEGÓCIOS REAIS · SONHE ✦ CONSTRUA ✦ ESCALE</div>
               </div>
             </div>
           </div>
@@ -2908,9 +3480,9 @@
       <div class="container">
         <!-- CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 -->
         <div class="plans-head reveal">
-          <div class="eyebrow-clean">++ 06 · Planos</div>
-          <h2 class="sec-h2 display">Ative hoje. Entre em 2027 no automático.</h2>
-          <p class="sec-sub">Pix ou cartão na hora, simulador liberado e 7 dias de garantia.</p>
+          <div class="eyebrow-clean">++ 06 · Planos e valores</div>
+          <h2 class="sec-h2 display">Ative hoje. Entre em 2027 com seu WhatsApp vendendo.</h2>
+          <p class="sec-sub">Acesso imediato no Pix ou cartão, simulador liberado na hora e 7 dias de garantia total.</p>
         </div>
 
         <!-- Seletor de ciclo (Mensal / Trimestral -16% / Anual -33%) -->
@@ -2931,24 +3503,26 @@
           </div>
         </div>
 
-        <!-- Value Stack Compacto (6 itens: aberto em chips no desktop, acordeão fechado no mobile) -->
+        <!-- Value Stack Claro (7 itens: aberto no desktop, acordeão fechado no mobile) -->
         <div class="vs-wrap reveal" id="value-stack-wrap">
           <button type="button" class="vs-toggle" id="value-stack-toggle" aria-expanded="false" aria-controls="value-stack-panel">
             <span class="vs-toggle-left">
               <span class="vs-check" aria-hidden="true">✓</span>
-              <span>6 recursos liberados em todos os planos</span>
+              <span>7 recursos liberados em todos os planos</span>
             </span>
             <span class="vs-toggle-arrow" aria-hidden="true">Ver ▾</span>
           </button>
+          <div class="vs-desk-head">✦ Incluso em todos os planos (7 recursos completos)</div>
           <div class="vs-panel" id="value-stack-panel">
             <div class="vs-panel-inner">
               <div class="vs-grid">
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><span>WhatsApp 24h no seu tom</span></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><span>Lê fotos e envia mídia</span></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><span>Agenda no Google Calendar</span></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><span>Funil Kanban + memória</span></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><span>Follow-up automático</span></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><span>Simulador + pausa 1 clique</span></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Atendimento 24h no seu tom:</strong> responde como parte da sua equipe, sem cara de robô.</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Leitura de fotos e envio de mídia:</strong> entende imagens recebidas e envia catálogos e PDFs.</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Agendamento na Google Agenda:</strong> consulta horários reais e confirma direto no WhatsApp.</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>CRM Kanban de 8 etapas:</strong> organiza cada lead do primeiro "oi" até o pagamento.</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Memória ativa por cliente:</strong> lembra o que cada pessoa já pediu sem repetir perguntas.</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Follow-up automático:</strong> retoma orçamentos parados para recuperar vendas esfriadas.</div></div>
+                <div class="vs-chip is-wide"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Simulador Sandbox + pausa em 1 clique:</strong> teste antes de ligar e assuma qualquer chat na hora.</div></div>
               </div>
             </div>
           </div>
@@ -2963,7 +3537,7 @@
                 <h3 class="plan-name display">Essencial</h3>
                 <span class="plan-badge hot">Mais escolhido</span>
               </div>
-              <p class="plan-desc">Seu comercial no WhatsApp rodando sozinho.</p>
+              <p class="plan-desc">Ideal para autônomos, clínicas, lojas e negócios que querem <strong style="color:var(--tinta);">1 WhatsApp atendendo, agendando e vendendo 24h</strong> sem deixar nenhum cliente esperando.</p>
               <div class="plan-price-wrap">
                 <div class="plan-price-line">
                   <span class="plan-currency">R$</span>
@@ -2973,9 +3547,9 @@
                 <div class="plan-subnote" data-subnote-for="essencial">Trim. R$ 247 (R$ 82/mês) · Anual R$ 797 (R$ 66/mês)</div>
               </div>
               <ul class="plan-list">
-                <li><span class="ck" aria-hidden="true">✓</span><span>1 WhatsApp conectado</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span>1 agente de IA completo</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span>Cancela em 1 clique</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>1 número de WhatsApp</strong> conectado direto pelo QR Code</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>1 agente de IA completo</strong> com leitura de fotos, agenda, Kanban e follow-up</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Acesso imediato</strong> no Pix ou cartão, sem fidelidade e cancelamento em 1 clique</span></li>
               </ul>
             </div>
             <a href="https://almai.hubalmeida.com.br/checkout?plan=essencial&amp;cycle=monthly" class="plan-cta primary" data-signup-cta data-checkout-link="essencial" data-plan-key="essencial" data-cycle="monthly" data-cta-location="plan_essencial">Começar no Essencial →</a>
@@ -2988,7 +3562,7 @@
                 <h3 class="plan-name display">Pro</h3>
                 <span class="plan-badge soft">Para equipes</span>
               </div>
-              <p class="plan-desc">Mais canais, equipe dividida e voz natural.</p>
+              <p class="plan-desc">Para negócios com mais movimento ou frentes separadas (comercial, agendamento e suporte) que precisam de <strong style="color:var(--tinta);">mais números, mais agentes e envio de voz natural</strong>.</p>
               <div class="plan-price-wrap">
                 <div class="plan-price-line">
                   <span class="plan-currency">R$</span>
@@ -2998,9 +3572,9 @@
                 <div class="plan-subnote" data-subnote-for="pro">Trim. R$ 497 (R$ 165/mês) · Anual R$ 1.597 (R$ 133/mês)</div>
               </div>
               <ul class="plan-list">
-                <li><span class="ck" aria-hidden="true">✓</span><span>Até 2 números e 3 agentes</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span>Capacidade ampliada</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span>Envia áudios com voz natural</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 2 números de WhatsApp e 3 agentes de IA</strong> divididos por função</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Capacidade ampliada</strong> para maior volume diário de conversas e follow-ups</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Envio de áudios com voz natural</strong> para deixar o atendimento ainda mais próximo</span></li>
               </ul>
             </div>
             <a href="https://almai.hubalmeida.com.br/checkout?plan=pro&amp;cycle=monthly" class="plan-cta ink" data-signup-cta data-checkout-link="pro" data-plan-key="pro" data-cycle="monthly" data-cta-location="plan_pro">Ativar plano Pro →</a>
@@ -3013,7 +3587,7 @@
                 <h3 class="plan-name display">Escala</h3>
                 <span class="plan-badge dark">Alto volume</span>
               </div>
-              <p class="plan-desc">Operação robusta com webhooks e gestão.</p>
+              <p class="plan-desc">Para operações robustas, múltiplas unidades ou times comerciais que precisam de <strong style="color:var(--papel);">volume máximo, gestão centralizada e integração por webhooks</strong>.</p>
               <div class="plan-price-wrap">
                 <div class="plan-price-line">
                   <span class="plan-currency">R$</span>
@@ -3023,9 +3597,9 @@
                 <div class="plan-subnote" data-subnote-for="escala">Trim. R$ 997 (R$ 332/mês) · Anual R$ 3.197 (R$ 266/mês)</div>
               </div>
               <ul class="plan-list">
-                <li><span class="ck" aria-hidden="true">✓</span><span>Até 5 números e 10 agentes</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span>Voz natural e volume máximo</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span>Agente Gestor + webhooks</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 5 números de WhatsApp e 10 agentes de IA</strong> rodando em paralelo</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Volume máximo + envio de áudios</strong> com voz natural em toda a operação</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Agente Gestor + webhooks</strong> para integrar pedidos e dados ao seu sistema</span></li>
               </ul>
             </div>
             <a href="https://almai.hubalmeida.com.br/checkout?plan=escala&amp;cycle=monthly" class="plan-cta paper" data-signup-cta data-checkout-link="escala" data-plan-key="escala" data-cycle="monthly" data-cta-location="plan_escala">Escolher plano Escala →</a>
@@ -3039,80 +3613,92 @@
             <span>DIAS</span>
           </div>
           <div>
-            <h3>Garantia total de 7 dias.</h3>
-            <p>Teste no simulador e conecte sem risco. Não curtiu em 7 dias? Devolvemos 100%.</p>
+            <h3>Teste sem risco com garantia total de 7 dias.</h3>
+            <p>Ative hoje, configure com as regras da sua empresa e teste à vontade no simulador e no seu WhatsApp. Se em até 7 dias você sentir que não fez sentido para a sua rotina, devolvemos <strong style="color:var(--tinta);">100% do valor pago</strong>, sem burocracia.</p>
           </div>
           <span class="guarantee-pill">✦ 100% de volta · Sem fidelidade</span>
         </div>
       </div>
     </section>
 
-    <!-- ================= BLOCO 7 · FAQ (5 PERGUNTAS) ================= -->
+    <!-- ================= BLOCO 7 · FAQ (6 PERGUNTAS COMPLETAS) ================= -->
     <section class="faq-section" id="duvidas">
       <div class="container">
         <div class="faq-wrap reveal">
           <div>
-            <div class="eyebrow-clean">++ 07 · Dúvidas</div>
-            <h2 class="sec-h2 display">Direto ao ponto antes de começar.</h2>
+            <div class="eyebrow-clean">++ 07 · Dúvidas frequentes</div>
+            <h2 class="sec-h2 display">Tudo esclarecido antes de você ativar.</h2>
           </div>
 
           <div class="faq-list" id="faq-accordion">
             <div class="faq-item" data-faq-id="faq_1">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Tem teste grátis?</span>
+                <span>Tem teste grátis antes de assinar?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel-wrap">
                 <div class="faq-panel-inner">
-                  <p>Não. Acesso completo na hora e 7 dias de garantia para pedir 100% de volta.</p>
+                  <p>Não trabalhamos com teste grátis. Ao escolher seu plano no Pix ou cartão, você recebe <strong>acesso completo na hora</strong>, incluindo o Simulador Sandbox para testar tudo antes de conectar seu número, protegido pela <strong>garantia total de 7 dias</strong> para pedir 100% de reembolso se não curtir.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item" data-faq-id="faq_2">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Quanto tempo para começar?</span>
+                <span>Quanto tempo leva para começar a usar depois do pagamento?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel-wrap">
                 <div class="faq-panel-inner">
-                  <p>Imediato. Confirmou Pix ou cartão, o painel abre na hora para simular e conectar.</p>
+                  <p>É <strong>100% automático e imediato</strong>. Assim que o Pix ou cartão confirma, o painel abre na hora para você colocar os dados do seu negócio, simular conversas reais e conectar seu WhatsApp pelo QR Code em poucos minutos, sem esperar ativação manual.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item" data-faq-id="faq_3">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Parece robô de "digite 1"?</span>
+                <span>O atendimento vai parecer aqueles robôs de "digite 1"?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel-wrap">
                 <div class="faq-panel-inner">
-                  <p>Não. Usa seu tom e regras, aprovado por você no simulador antes de ligar.</p>
+                  <p>De jeito nenhum. A ALM AI conversa em português natural, segue o jeito da sua marca falar, lê fotos de produtos e lembra o histórico de cada cliente. Você ainda testa e aprova as respostas no simulador antes de colocar o agente para falar com clientes reais.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item" data-faq-id="faq_4">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Posso assumir a conversa?</span>
+                <span>Se eu quiser assumir uma conversa no meio, como funciona?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel-wrap">
                 <div class="faq-panel-inner">
-                  <p>Sim. Um clique pausa a IA e você entra no mesmo WhatsApp com histórico.</p>
+                  <p>Você mantém o controle o tempo todo. Com <strong>1 clique</strong> você pausa a IA em qualquer conversa específica e continua o atendimento no mesmo WhatsApp, já vendo todo o histórico e o resumo do que o cliente pediu na tela.</p>
                 </div>
               </div>
             </div>
 
             <div class="faq-item" data-faq-id="faq_5">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Tem fidelidade ou multa?</span>
+                <span>A ALM AI funciona para o meu tipo de negócio?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel-wrap">
                 <div class="faq-panel-inner">
-                  <p>Zero. Cancele em 1 clique direto no painel, quando quiser.</p>
+                  <p>Funciona para qualquer empresa que orça, vende ou agenda pelo WhatsApp, como lojas, clínicas, escritórios, estética, oficinas e serviços consultivos. Você cadastra seus preços, horários e regras comerciais e o agente atende sob medida para a sua operação.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item" data-faq-id="faq_6">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Existe fidelidade, multa ou burocracia para cancelar?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel-wrap">
+                <div class="faq-panel-inner">
+                  <p>Zero fidelidade e zero pegadinha. Se quiser cancelar em qualquer momento, você resolve em <strong>1 clique direto dentro do painel</strong>, sem precisar mandar mensagem pedindo favor nem passar por fila de retenção.</p>
                 </div>
               </div>
             </div>
@@ -3129,11 +3715,11 @@
       <div class="closing-card reveal">
         <div class="closing-copy">
           <div class="mono" style="font-size:10px;color:var(--laranja);font-weight:700;margin-bottom:8px;">++ FIM DE ANO EM PAZ · 2027 NO AUTOMÁTICO</div>
-          <h2 class="display">Feche o ano em paz. Comece 2027 vendendo.</h2>
-          <p>Pix ou cartão na hora e 7 dias de garantia total.</p>
+          <h2 class="display">Feche o ano em paz. Comece 2027 vendendo no automático.</h2>
+          <p>Ative em minutos no Pix ou cartão, teste no simulador antes de ligar e conte com 7 dias de garantia.</p>
         </div>
         <div class="closing-cta-col">
-          <a href="#planos" class="btn-hero-primary" data-cta="closing-primary" data-track-label="closing_cta_planos">Ativar minha ALM AI →</a>
+          <a href="#planos" class="btn-hero-primary" data-cta="closing-primary" data-track-label="closing_cta_planos">Ativar minha ALM AI agora →</a>
           <div class="closing-trust">Pix ou cartão na hora · Garantia 7 dias · Cancela 1 clique</div>
         </div>
         <svg class="closing-stripes" viewBox="0 0 320 220" fill="none" aria-hidden="true">

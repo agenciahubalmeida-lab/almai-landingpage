@@ -7,8 +7,16 @@
   const CHECKOUT_BASE = LP_CONFIG.checkoutBaseUrl || 'https://almai.hubalmeida.com.br/checkout';
   const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   /* ============================================================================
-   * 1. HERO PUSH REAL COMPACTO (4 NOTIFICAÇÕES REAIS · COPY V7 + SVGs MIGUEL)
+   * 1. HERO PUSH REAL COMPACTO (4 NOTIFICAÇÕES REAIS · COPY V7.5 + SVGs MIGUEL)
    * ========================================================================== */
   const heroPushEvents = [
     {
@@ -17,7 +25,7 @@
       progressColor: '#00D1B2',
       header: 'Banco · agora',
       title: 'Pix recebido: R$ 380,00',
-      detail: 'Lucas Ribeiro · via ALM AI',
+      detail: 'Lucas Ribeiro · fechado pela ALM AI',
       iconSvg:
         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
           '<path d="M12 3.2L15.6 6.8L12 10.4L8.4 6.8L12 3.2Z" stroke="#00D1B2" stroke-width="1.8" stroke-linejoin="round"/>' +
@@ -25,15 +33,15 @@
           '<path d="M6.8 8.4L10.4 12L6.8 15.6L3.2 12L6.8 8.4Z" fill="#00D1B2"/>' +
           '<path d="M17.2 8.4L20.8 12L17.2 15.6L13.6 12L17.2 8.4Z" fill="#00D1B2"/>' +
         '</svg>',
-      rightHtml: '<span class="push-pill-pix">+ R$ 380</span>'
+      rightHtml: '<span class="push-pill-pix">+ R$ 380,00</span>'
     },
     {
       id: 'calendar',
       iconClass: 'ev-cal',
       progressColor: '#1F4FD8',
       header: 'Google Agenda · 1m',
-      title: 'Reunião confirmada · Qui 14h30',
-      detail: 'Carla Mendes · via WhatsApp',
+      title: 'Horário confirmado · Qui 14h30',
+      detail: 'Carla Mendes · agendado no WhatsApp',
       iconSvg:
         '<svg width="40" height="40" viewBox="0 0 40 40" fill="none">' +
           '<rect width="40" height="11" fill="#1F4FD8"/>' +
@@ -55,8 +63,8 @@
       iconClass: 'ev-wpp',
       progressColor: '#25D366',
       header: 'WhatsApp · 2m',
-      title: 'Foto respondida em 4s',
-      detail: 'Ana Paula · preço e catálogo',
+      title: 'Foto lida e respondida em 4s',
+      detail: 'Ana Paula · valor e opções enviados',
       iconSvg:
         '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
           '<path d="M12 3C7.03 3 3 6.84 3 11.58C3 13.28 3.53 14.87 4.44 16.2L3.5 20.5L8 19.56C9.22 20.14 10.58 20.46 12 20.46C16.97 20.46 21 16.62 21 11.88C21 7.14 16.97 3 12 3Z" fill="#FFFFFF"/>' +
@@ -79,7 +87,7 @@
       progressColor: '#F26A1B',
       header: 'ALM AI · 48h',
       title: 'Pix recuperado: R$ 620,00',
-      detail: 'Rafael Torres · follow-up automático',
+      detail: 'Rafael Torres · retomada automática',
       iconSvg:
         '<svg width="24" height="24" viewBox="0 0 112 112" fill="none">' +
           '<g transform="translate(6 6)">' +
@@ -87,7 +95,7 @@
             '<path d="m50 80 13-26 13 26z" fill="#F26A1B"/>' +
           '</g>' +
         '</svg>',
-      rightHtml: '<span class="push-pill-hub">+ R$ 620 <span class="hub-arrow">↗</span></span>'
+      rightHtml: '<span class="push-pill-hub">+ R$ 620,00 <span class="hub-arrow">↗</span></span>'
     }
   ];
 
@@ -207,7 +215,7 @@
   });
 
   /* ============================================================================
-   * 3. BLOCO 3 · PALCO ÚNICO DE 5 ABAS INTERATIVAS + KANBAN + PAUSA 1 CLIQUE
+   * 3. BLOCO 3 · PALCO DE 5 ABAS + 5 MINI-SIMULAÇÕES INTERATIVAS DE WHATSAPP
    * ========================================================================== */
   const tabMeta = [
     { key: 'chat_foto', label: 'Chat & Foto' },
@@ -227,7 +235,6 @@
   const tabsWrapEl = document.getElementById('showcase-tabs-wrap');
 
   let activeTabIdx = 0;
-  let stageInView = false;
 
   function activateTab(idx, isUserAction) {
     const safeIdx = ((idx % tabMeta.length) + tabMeta.length) % tabMeta.length;
@@ -262,7 +269,6 @@
   if (stagePrevBtn) stagePrevBtn.addEventListener('click', () => activateTab(activeTabIdx - 1, true));
   if (stageNextBtn) stageNextBtn.addEventListener('click', () => activateTab(activeTabIdx + 1, true));
 
-  // Máscara lateral direita nas abas mobile (some ao chegar ao fim)
   if (tabsBarEl && tabsWrapEl) {
     const updateTabsMask = () => {
       const atEnd = tabsBarEl.scrollLeft + tabsBarEl.clientWidth >= tabsBarEl.scrollWidth - 8;
@@ -272,7 +278,6 @@
     updateTabsMask();
   }
 
-  // Swipe horizontal no palco mobile
   if (showcaseStageEl) {
     let touchStartX = 0;
     let touchStartY = 0;
@@ -285,62 +290,96 @@
       if (!e.changedTouches || !e.changedTouches[0]) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
         activateTab(dx < 0 ? activeTabIdx + 1 : activeTabIdx - 1, true);
       }
     }, { passive: true });
-
-    if ('IntersectionObserver' in window) {
-      const stageIO = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          stageInView = entry.isIntersecting;
-        });
-      }, { threshold: 0.15 });
-      stageIO.observe(showcaseStageEl);
-    }
   }
 
-  // Abrir aba 5 se âncora #simulador for acessada
   if (window.location.hash === '#simulador') {
     activateTab(4, false);
   }
 
-  // Micro-demo Aba 3: Kanban (cicla somente quando Aba 3 ativa e visível)
-  const kbStates = [
-    {
+  /* ---- Helpers de Widgets das 5 Mini-Simulações ---- */
+  const PIX_DIAMOND_SVG =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+      '<path d="M12 3.2L15.6 6.8L12 10.4L8.4 6.8L12 3.2Z" stroke="#00D1B2" stroke-width="1.9" stroke-linejoin="round"/>' +
+      '<path d="M12 13.6L15.6 17.2L12 20.8L8.4 17.2L12 13.6Z" stroke="#00D1B2" stroke-width="1.9" stroke-linejoin="round"/>' +
+      '<path d="M6.8 8.4L10.4 12L6.8 15.6L3.2 12L6.8 8.4Z" fill="#00D1B2"/>' +
+      '<path d="M17.2 8.4L20.8 12L17.2 15.6L13.6 12L17.2 8.4Z" fill="#00D1B2"/>' +
+    '</svg>';
+
+  // Aba 2: Agenda widget
+  const agendaSlotsEl = document.getElementById('sim-agenda-slots');
+  function renderAgendaWidget(mode) {
+    if (!agendaSlotsEl) return;
+    if (mode === 'quinta') {
+      agendaSlotsEl.innerHTML =
+        '<div class="cal-day-box"><strong>QUI · 10h00</strong><span>Ocupado</span></div>' +
+        '<div class="cal-day-box stamped"><strong>QUI · 14h30</strong><span class="cal-tag">Google Calendar ✓</span><span>Carla Mendes</span></div>' +
+        '<div class="cal-day-box is-free"><strong>QUI · 16h00</strong><span>Livre</span></div>';
+    } else if (mode === 'sexta') {
+      agendaSlotsEl.innerHTML =
+        '<div class="cal-day-box is-free stamped"><strong>SEX · 09h30</strong><span class="cal-tag">Livre ✓</span><span>Manhã</span></div>' +
+        '<div class="cal-day-box is-free stamped"><strong>SEX · 11h00</strong><span class="cal-tag">Livre ✓</span><span>Manhã</span></div>' +
+        '<div class="cal-day-box"><strong>SEX · 14h00</strong><span>Ocupado</span></div>';
+    } else if (mode === 'remarcar') {
+      agendaSlotsEl.innerHTML =
+        '<div class="cal-day-box stamped"><strong>QUI · 14h30</strong><span class="cal-tag">Remarcação ativa ✓</span><span>1 msg no WhatsApp</span></div>' +
+        '<div class="cal-day-box is-free"><strong>SEX · 09h30</strong><span>Backup livre</span></div>' +
+        '<div class="cal-day-box is-free"><strong>SEX · 11h00</strong><span>Backup livre</span></div>';
+    } else {
+      agendaSlotsEl.innerHTML =
+        '<div class="cal-day-box"><strong>QUI · 10h00</strong><span>Ocupado</span></div>' +
+        '<div class="cal-day-box is-free"><strong>QUI · 14h30</strong><span>Livre · Google</span></div>' +
+        '<div class="cal-day-box is-free"><strong>QUI · 16h00</strong><span>Livre · Google</span></div>';
+    }
+  }
+
+  // Aba 3: Kanban widget
+  const kbBoard = document.getElementById('stage-kanban-board');
+  const kanbanPresets = {
+    initial: {
       counts: ['04', '03', '04'],
       targetCol: 0,
       cols: [
-        '<div class="kb-card just-moved"><strong>Ana P.</strong><span>Catálogo</span></div>',
-        '<div class="kb-card is-blue"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
+        '<div class="kb-card is-orange"><strong>Lucas R.</strong><span>Pedido #104</span></div>',
+        '<div class="kb-card"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
         '<div class="kb-card"><strong>Rafael T.</strong><span>Pix R$ 620</span></div>'
       ]
     },
-    {
+    orcamento: {
+      counts: ['04', '03', '04'],
+      targetCol: 0,
+      cols: [
+        '<div class="kb-card is-orange just-moved"><strong>Lucas R.</strong><span>Proposta enviada</span></div>',
+        '<div class="kb-card"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
+        '<div class="kb-card"><strong>Rafael T.</strong><span>Pix R$ 620</span></div>'
+      ]
+    },
+    agenda: {
       counts: ['03', '04', '04'],
       targetCol: 1,
       cols: [
         '<div class="kb-card"><strong>Ana P.</strong><span>Catálogo</span></div>',
-        '<div class="kb-card is-blue just-moved"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
-        '<div class="kb-card"><strong>Lucas R.</strong><span>Pix R$ 380</span></div>'
+        '<div class="kb-card is-blue just-moved"><strong>Lucas R.</strong><span>Amanhã 10h</span></div>',
+        '<div class="kb-card"><strong>Rafael T.</strong><span>Pix R$ 620</span></div>'
       ]
     },
-    {
-      counts: ['03', '04', '05'],
+    fechar: {
+      counts: ['03', '03', '05'],
       targetCol: 2,
       cols: [
         '<div class="kb-card"><strong>Ana P.</strong><span>Catálogo</span></div>',
-        '<div class="kb-card is-blue"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
-        '<div class="kb-card is-pix just-moved"><strong>Lucas R.</strong><span>Pix R$ 380</span></div>'
+        '<div class="kb-card"><strong>Carla M.</strong><span>Qui 14h30</span></div>',
+        '<div class="kb-card is-pix just-moved"><strong>Lucas R.</strong><span>Pix R$ 380 ✓</span></div>'
       ]
     }
-  ];
+  };
 
-  const kbBoard = document.getElementById('stage-kanban-board');
-  let kbIdx = 2;
-  function renderKanban(i) {
+  function renderKanbanPreset(key) {
     if (!kbBoard) return;
-    const st = kbStates[i];
+    const st = kanbanPresets[key] || kanbanPresets.initial;
     for (let c = 0; c < 3; c++) {
       const cnt = document.getElementById('kb-count-' + c);
       const body = document.getElementById('kb-body-' + c);
@@ -350,37 +389,62 @@
       if (colEl) colEl.classList.toggle('is-target', c === st.targetCol);
     }
   }
-  if (kbBoard) {
-    renderKanban(kbIdx);
-    if (!REDUCED_MOTION) {
-      setInterval(() => {
-        if (document.visibilityState !== 'visible' || !stageInView || activeTabIdx !== 2) return;
-        kbIdx = (kbIdx + 1) % kbStates.length;
-        renderKanban(kbIdx);
-      }, 3000);
+
+  // Aba 4: Follow-up timeline widget
+  const fuTimelineEl = document.getElementById('sim-fu-timeline');
+  function renderFollowupTimeline(mode) {
+    if (!fuTimelineEl) return;
+    if (mode === 'responder') {
+      fuTimelineEl.innerHTML =
+        '<div class="fu-step">Terça · R$ 620 enviado</div>' +
+        '<div class="fu-step">Retomada 48h ✓</div>' +
+        '<div class="fu-step done">Pix recuperado ✓</div>';
+    } else if (mode === 'sexta') {
+      fuTimelineEl.innerHTML =
+        '<div class="fu-step">Terça · R$ 620 enviado</div>' +
+        '<div class="fu-step">Retomada 48h ✓</div>' +
+        '<div class="fu-step active">Nova retomada · Sex 09h00 ✓</div>';
+    } else if (mode === 'parcelar') {
+      fuTimelineEl.innerHTML =
+        '<div class="fu-step">Terça · R$ 620 enviado</div>' +
+        '<div class="fu-step done">Lead reaquecido ✓</div>' +
+        '<div class="fu-step active">Em fechamento</div>';
+    } else {
+      fuTimelineEl.innerHTML =
+        '<div class="fu-step">Terça · R$ 620 enviado</div>' +
+        '<div class="fu-step">48h sem resposta</div>' +
+        '<div class="fu-step active">Retomada ALM AI</div>';
     }
   }
 
-  // Micro-demo Aba 5: Toggle Interativo "Pausar IA (1 clique)"
+  // Aba 5: Toggle Interativo "Pausar IA (1 clique)"
   const pauseBtn = document.getElementById('pause-ia-btn');
   const pauseLabel = document.getElementById('pause-btn-label');
   const inboxPill = document.getElementById('inbox-state-pill');
   const inboxDot = document.getElementById('inbox-state-dot');
   const inboxText = document.getElementById('inbox-state-text');
-  let isPaused = true;
+  const simStatus5 = document.getElementById('sim-status-simulador_pausa');
+  let isPaused = false;
 
   function updatePauseUI(paused) {
-    isPaused = paused;
+    isPaused = Boolean(paused);
     if (!pauseBtn) return;
-    pauseBtn.classList.toggle('ai-running', !paused);
-    pauseBtn.setAttribute('aria-pressed', String(paused));
-    if (inboxPill) inboxPill.classList.toggle('ai-running', !paused);
-    if (inboxDot) inboxDot.classList.toggle('orange', paused);
-    if (pauseLabel) pauseLabel.textContent = paused ? 'Pausar IA (1 clique)' : 'IA ativa · Pausar';
-    if (inboxText) inboxText.textContent = paused ? 'VOCÊ ASSUMIU' : 'IA ATIVA';
+    pauseBtn.classList.toggle('ai-running', !isPaused);
+    pauseBtn.setAttribute('aria-pressed', String(isPaused));
+    if (inboxPill) inboxPill.classList.toggle('ai-running', !isPaused);
+    if (inboxDot) inboxDot.classList.toggle('orange', isPaused);
+    if (pauseLabel) pauseLabel.textContent = isPaused ? 'Reativar IA (1 clique)' : 'Pausar IA (1 clique)';
+    if (inboxText) inboxText.textContent = isPaused ? 'VOCÊ ASSUMIU' : 'IA ATIVA';
+    if (simStatus5) {
+      simStatus5.textContent = isPaused
+        ? 'IA pausada nesta conversa · Você assumiu'
+        : 'Status: IA ATIVA · teste seguro';
+      simStatus5.classList.toggle('is-paused', isPaused);
+    }
   }
 
   if (pauseBtn) {
+    updatePauseUI(false);
     pauseBtn.addEventListener('click', () => {
       updatePauseUI(!isPaused);
       if (window.ALMTracking) {
@@ -388,6 +452,347 @@
       }
     });
   }
+
+  /* ---- Catálogo Completo das 5 Mini-Simulações (Copy exata Dudu V7.5) ---- */
+  const simScenarios = {
+    chat_foto: {
+      defaultStatus: 'WhatsApp · ALM AI online',
+      senderLabel: 'ALM AI · Atendimento',
+      resetWidget: function () {},
+      prompts: {
+        cor: {
+          label: 'Tem outra cor?',
+          userMsg: 'Tem em outra cor? Tipo preto ou off-white?',
+          userTime: '21:15',
+          aiMsg: 'Temos sim! Além da caramelo, chegou reposição hoje no preto fosco e no off-white, todas com envio imediato. Qual dessas combina mais com o que você tá procurando?',
+          aiTime: '21:15',
+          stateClass: 'is-green',
+          stateText: 'Catálogo consultado · 3 cores em estoque ✓',
+          stateRight: 'ESTOQUE'
+        },
+        prazo: {
+          label: 'Qual o prazo?',
+          userMsg: 'Se eu fechar hoje, chega em quanto tempo aqui em Campinas?',
+          userTime: '21:16',
+          aiMsg: 'Para Campinas, fechando hoje a gente posta já no próximo envio pelos Correios e chega em 2 a 3 dias úteis, com código de rastreio aqui no WhatsApp. Se me passar seu CEP, já confirmo o frete certinho pra você.',
+          aiTime: '21:16',
+          stateClass: 'is-blue',
+          stateText: 'Cálculo de entrega via Correios pronto ✓',
+          stateRight: '2-3 DIAS'
+        },
+        pix: {
+          label: 'Quero pagar no Pix',
+          userMsg: 'Fechou, vou ficar com a caramelo no Pix mesmo!',
+          userTime: '21:17',
+          aiMsg: 'Perfeito, Ana! Já separei a Tote Caramelo pra você e gerei seu Pix de R$ 380,00 logo aqui embaixo. Assim que o pagamento confirmar, eu mesma já te mando o comprovante e deixo o envio encaminhado.',
+          aiTime: '21:17',
+          stateClass: 'is-pix',
+          stateIcon: PIX_DIAMOND_SVG,
+          stateText: 'Pix gerado · R$ 380,00 · Bolsa Tote Caramelo ✓',
+          stateRight: 'PIX ATIVO'
+        }
+      }
+    },
+    agenda: {
+      defaultStatus: 'Google Agenda · ao vivo',
+      senderLabel: 'ALM AI · Agendamento',
+      resetWidget: function () { renderAgendaWidget('initial'); },
+      prompts: {
+        quinta: {
+          label: 'Quinta às 14h30',
+          userMsg: 'Quinta às 14h30 fica ótimo pra mim!',
+          userTime: '10:23',
+          aiMsg: 'Combinado, Carla! Já deixei quinta-feira às 14h30 reservado no seu nome na nossa agenda e mandei os detalhes certinhos do endereço. Na véspera eu passo aqui só pra confirmar com você, beleza?',
+          aiTime: '10:23',
+          stateClass: 'is-green',
+          stateText: 'Qui 14h30 · Carla Mendes · Google Calendar ✓',
+          stateRight: 'CONFIRMADO',
+          onAnswer: function () { renderAgendaWidget('quinta'); }
+        },
+        sexta: {
+          label: 'Tem sexta de manhã?',
+          userMsg: 'Pensando melhor, quinta vai ficar corrido. Tem na sexta de manhã?',
+          userTime: '10:24',
+          aiMsg: 'Sem problema nenhum! Na sexta pela manhã tenho horários livres às 09h30 e às 11h00. Se um desses ficar mais tranquilo pra você, me diz qual prefere que eu já deixo reservado agora.',
+          aiTime: '10:24',
+          stateClass: 'is-blue',
+          stateText: 'Agenda atualizada para Sexta · 09h30 e 11h00 livres ✓',
+          stateRight: 'SEXTA',
+          onAnswer: function () { renderAgendaWidget('sexta'); }
+        },
+        remarcar: {
+          label: 'E se precisar remarcar?',
+          userMsg: 'Se acontecer algum imprevisto, consigo remarcar por aqui mesmo?',
+          userTime: '10:25',
+          aiMsg: 'Consegue sim, super tranquilo! É só me chamar aqui no WhatsApp que eu olho os próximos horários disponíveis na hora e troco sua reserva sem nenhuma burocracia.',
+          aiTime: '10:25',
+          stateClass: 'is-green',
+          stateText: 'Remarcação automática ativa ✓',
+          stateRight: 'SEM BUROCRACIA',
+          onAnswer: function () { renderAgendaWidget('remarcar'); }
+        }
+      }
+    },
+    kanban: {
+      defaultStatus: 'CRM Kanban · memória ativa',
+      senderLabel: 'ALM AI · Comercial',
+      resetWidget: function () { renderKanbanPreset('initial'); },
+      prompts: {
+        orcamento: {
+          label: 'Mandar orçamento',
+          userMsg: 'Pode me mandar o orçamento atualizado aqui mesmo pra eu olhar.',
+          userTime: '15:09',
+          aiMsg: 'Prontinho, Lucas! Enviei o arquivo atualizado com o valor à vista no Pix e a opção parcelada em 3x. Dá uma olhada com calma e me fala o que achou, já deixei sua proposta separada por aqui.',
+          aiTime: '15:09',
+          stateClass: 'is-orange',
+          stateText: 'Card "Lucas R." em [Orçamento] · tag "Proposta enviada"',
+          stateRight: 'KANBAN',
+          onAnswer: function () { renderKanbanPreset('orcamento'); }
+        },
+        agenda: {
+          label: 'Confirmar agenda',
+          userMsg: 'Gostei! Vamos alinhar amanhã às 10h rapidinho antes de bater o martelo?',
+          userTime: '15:10',
+          aiMsg: 'Fechado! Já reservei amanhã às 10h00 na nossa agenda com todo o resumo do seu pedido anexado, assim a conversa vai direto ao ponto e você não precisa explicar tudo de novo.',
+          aiTime: '15:10',
+          stateClass: 'is-blue',
+          stateText: 'Card "Lucas R." movido para [Agendado] · tag "Amanhã 10h"',
+          stateRight: 'AGENDADO',
+          onAnswer: function () { renderKanbanPreset('agenda'); }
+        },
+        fechar: {
+          label: 'Fechar pedido',
+          userMsg: 'Nem precisa da reunião, já decidi fechar no Pix agora mesmo.',
+          userTime: '15:11',
+          aiMsg: 'Aí sim, Lucas! Fico feliz demais. Já gerei seu link Pix de R$ 380,00 aqui embaixo e marquei seu pedido como fechado. Assim que confirmar, nossa equipe já recebe tudo organizado pra iniciar.',
+          aiTime: '15:11',
+          stateClass: 'is-pix',
+          stateIcon: PIX_DIAMOND_SVG,
+          stateText: 'Card "Lucas R." movido para [Fechado] · Pix R$ 380 ✓',
+          stateRight: 'FECHADO ✓',
+          onAnswer: function () { renderKanbanPreset('fechar'); }
+        }
+      }
+    },
+    followup: {
+      defaultStatus: 'Retomada automática · 48h',
+      senderLabel: 'ALM AI · Follow-up',
+      resetWidget: function () { renderFollowupTimeline('initial'); },
+      prompts: {
+        responder: {
+          label: 'Simular resposta do cliente',
+          userMsg: 'Opa! Correria pura aqui, acabei esquecendo. Ainda tá valendo aquele valor no Pix?',
+          userTime: '11:08',
+          aiMsg: 'Imagina, sei bem como é essa correria! Tá valendo sim, mantive os R$ 620,00 com a condição do Pix reservados pra você. Já tô mandando o link aqui embaixo pra facilitar e a gente já deixar tudo certo, beleza?',
+          aiTime: '11:08',
+          stateClass: 'is-green',
+          stateIcon: PIX_DIAMOND_SVG,
+          stateText: 'Pix recuperado · + R$ 620,00 ✓',
+          stateRight: 'RECUPERADO ↗',
+          onAnswer: function () { renderFollowupTimeline('responder'); }
+        },
+        sexta: {
+          label: 'Pedir pra chamar sexta',
+          userMsg: 'Agora tô no meio da rua, consegue me chamar na sexta de manhã?',
+          userTime: '11:09',
+          aiMsg: 'Combinado, Rafael! Pode deixar comigo que na sexta-feira às 9h eu te dou um alô rapidinho por aqui, sem te atrapalhar agora. Bom trabalho aí!',
+          aiTime: '11:09',
+          stateClass: 'is-blue',
+          stateText: 'Nova retomada agendada · Sex 09h00 ✓',
+          stateRight: 'AGENDADO',
+          onAnswer: function () { renderFollowupTimeline('sexta'); }
+        },
+        parcelar: {
+          label: 'Dúvida sobre parcelamento',
+          userMsg: 'Fiquei só na dúvida se vocês parcelam no cartão sem juros.',
+          userTime: '11:10',
+          aiMsg: 'Parcelamos sim! Você pode fazer em até 3x sem juros no cartão ou garantir o valor de R$ 620,00 à vista no Pix. Qual dessas opções fica mais confortável pra você hoje?',
+          aiTime: '11:10',
+          stateClass: 'is-green',
+          stateText: 'Objeção respondida · Lead reaquecido ✓',
+          stateRight: 'REAQUECIDO',
+          onAnswer: function () { renderFollowupTimeline('parcelar'); }
+        }
+      }
+    },
+    simulador_pausa: {
+      defaultStatus: 'Status: IA ATIVA · teste seguro',
+      senderLabel: 'ALM AI · Sandbox',
+      resetWidget: function () { updatePauseUI(false); },
+      prompts: {
+        desconto: {
+          label: 'Pedir 40% de desconto',
+          userMsg: 'Se eu pagar hoje no Pix, você consegue fazer 40% de desconto?',
+          userTime: '19:41',
+          aiMsg: 'Adoraria conseguir esse desconto pra você, mas nossa margem máxima já tá aplicada: consigo te fazer 5% no Pix ou 3x sem juros no cartão. Se for um pedido em quantidade maior, posso chamar o responsável aqui pra avaliar com você.',
+          aiTime: '19:41',
+          stateClass: 'is-green',
+          stateText: 'Regra comercial respeitada · Margem protegida ✓',
+          stateRight: 'REGRA OK',
+          onAnswer: function () { updatePauseUI(false); }
+        },
+        noite: {
+          label: 'Chamar às 23h',
+          userMsg: 'Oi, desculpa mandar mensagem essa hora! Tem alguém aí às 23h?',
+          userTime: '23:02',
+          aiMsg: 'Sem problema nenhum, por aqui a gente te atende a qualquer hora! Pode me contar o que você precisa que eu já te passo valores, opções ou deixo seu horário reservado pra amanhã cedinho.',
+          aiTime: '23:02',
+          stateClass: 'is-blue',
+          stateText: 'Atendimento 24h ativo · Nenhum lead perdido ✓',
+          stateRight: '24H ATIVO',
+          onAnswer: function () { updatePauseUI(false); }
+        },
+        vip: {
+          label: 'Caso VIP → Pausar IA',
+          userMsg: 'Quero fechar um pedido corporativo pra 15 unidades, preciso falar direto com o dono.',
+          userTime: '19:43',
+          aiMsg: 'Perfeito! Pra um projeto desse porte, vou passar sua conversa agora mesmo pro nosso responsável, já com tudo o que você me contou resumido na tela. Em instantes ele continua com você por aqui.',
+          aiTime: '19:43',
+          stateClass: 'is-orange',
+          stateText: 'VOCÊ ASSUMIU · IA pausada nesta conversa · Histórico na tela',
+          stateRight: 'PAUSADA',
+          onAnswer: function () { updatePauseUI(true); }
+        }
+      }
+    }
+  };
+
+  // Salva o HTML inicial de cada feed para permitir reset limpo
+  const initialFeeds = {};
+  const typingTimers = {};
+  Object.keys(simScenarios).forEach((tabKey) => {
+    const feed = document.getElementById('sim-feed-' + tabKey);
+    if (feed) initialFeeds[tabKey] = feed.innerHTML;
+  });
+
+  function runMiniSimulation(tabKey, promptKey, btnEl) {
+    const scenario = simScenarios[tabKey];
+    if (!scenario || !scenario.prompts || !scenario.prompts[promptKey]) return;
+    const item = scenario.prompts[promptKey];
+    const feedEl = document.getElementById('sim-feed-' + tabKey);
+    const statusEl = document.getElementById('sim-status-' + tabKey);
+    const cardEl = document.querySelector('[data-sim-card="' + tabKey + '"]');
+    if (!feedEl) return;
+
+    if (typingTimers[tabKey]) {
+      clearTimeout(typingTimers[tabKey]);
+      typingTimers[tabKey] = null;
+    }
+
+    // Atualiza estado visual dos botões de prompt desta aba
+    if (cardEl) {
+      cardEl.querySelectorAll('.wa-prompt-btn').forEach((b) => {
+        b.classList.remove('is-active');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active', 'is-tested');
+        const arrow = btnEl.querySelector('.wa-prompt-arrow');
+        if (arrow) arrow.textContent = '✓';
+      }
+      const resetBtn = cardEl.querySelector('[data-sim-reset]');
+      if (resetBtn) resetBtn.classList.add('is-visible');
+    }
+
+    // Tracking Mini Clarity + Meta Pixel (SimulatorStart + sim_prompt)
+    if (window.ALMTracking) {
+      window.ALMTracking.trackSimPrompt(tabKey, promptKey, item.label);
+    }
+
+    const userBubbleHtml =
+      '<div class="wa-msg-in">' +
+        escapeHtml(item.userMsg) +
+        '<div class="wa-msg-meta"><span>' + escapeHtml(item.userTime) + '</span></div>' +
+      '</div>';
+
+    const typingHtml =
+      '<div class="wa-typing-bubble" data-sim-typing="true">' +
+        '<span>ALM AI digitando</span>' +
+        '<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '</div>';
+
+    const replyHtml =
+      '<div class="wa-msg-out">' +
+        '<div class="wa-msg-sender">' + escapeHtml(scenario.senderLabel) + '</div>' +
+        escapeHtml(item.aiMsg) +
+        '<div class="wa-msg-meta"><span>' + escapeHtml(item.aiTime) + '</span><span class="wa-ticks" aria-hidden="true">✓✓</span></div>' +
+      '</div>';
+
+    const stateCardHtml =
+      '<div class="wa-state-card ' + escapeHtml(item.stateClass || 'is-green') + '" data-sim-state="' + escapeHtml(promptKey) + '">' +
+        '<span class="wa-state-left">' +
+          (item.stateIcon || '<span>✦</span>') +
+          '<span>' + escapeHtml(item.stateText) + '</span>' +
+        '</span>' +
+        '<span>' + escapeHtml(item.stateRight || 'OK') + '</span>' +
+      '</div>';
+
+    if (REDUCED_MOTION) {
+      feedEl.innerHTML = userBubbleHtml + replyHtml + stateCardHtml;
+      if (statusEl) {
+        statusEl.textContent = scenario.defaultStatus;
+        statusEl.classList.remove('is-paused');
+      }
+      if (typeof item.onAnswer === 'function') item.onAnswer();
+      if (window.ALMTracking) window.ALMTracking.trackSimComplete(tabKey, promptKey);
+      return;
+    }
+
+    // Fase 1: cliente envia + ALM AI digitando... (~400ms)
+    feedEl.innerHTML = userBubbleHtml + typingHtml;
+    if (statusEl) {
+      statusEl.textContent = 'ALM AI digitando...';
+      statusEl.classList.remove('is-paused');
+    }
+
+    typingTimers[tabKey] = setTimeout(() => {
+      typingTimers[tabKey] = null;
+      feedEl.innerHTML = userBubbleHtml + replyHtml + stateCardHtml;
+      if (statusEl) {
+        statusEl.textContent = scenario.defaultStatus;
+        statusEl.classList.remove('is-paused');
+      }
+      if (typeof item.onAnswer === 'function') item.onAnswer();
+      if (window.ALMTracking) window.ALMTracking.trackSimComplete(tabKey, promptKey);
+    }, 400);
+  }
+
+  function resetMiniSimulation(tabKey) {
+    const scenario = simScenarios[tabKey];
+    const feedEl = document.getElementById('sim-feed-' + tabKey);
+    const statusEl = document.getElementById('sim-status-' + tabKey);
+    const cardEl = document.querySelector('[data-sim-card="' + tabKey + '"]');
+    if (typingTimers[tabKey]) {
+      clearTimeout(typingTimers[tabKey]);
+      typingTimers[tabKey] = null;
+    }
+    if (feedEl && initialFeeds[tabKey]) feedEl.innerHTML = initialFeeds[tabKey];
+    if (statusEl && scenario) {
+      statusEl.textContent = scenario.defaultStatus;
+      statusEl.classList.remove('is-paused');
+    }
+    if (scenario && typeof scenario.resetWidget === 'function') scenario.resetWidget();
+    if (cardEl) {
+      cardEl.querySelectorAll('.wa-prompt-btn').forEach((b) => {
+        b.classList.remove('is-active');
+      });
+      const resetBtn = cardEl.querySelector('[data-sim-reset]');
+      if (resetBtn) resetBtn.classList.remove('is-visible');
+    }
+  }
+
+  document.querySelectorAll('.wa-prompt-btn[data-sim-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tabKey = btn.getAttribute('data-sim-tab');
+      const promptKey = btn.getAttribute('data-sim-prompt');
+      runMiniSimulation(tabKey, promptKey, btn);
+    });
+  });
+
+  document.querySelectorAll('[data-sim-reset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      resetMiniSimulation(btn.getAttribute('data-sim-reset'));
+    });
+  });
 
   /* ============================================================================
    * 4. BLOCO 4 · CARROSSEL SCROLL-SNAP NAS 3 CENAS (MOBILE)
@@ -501,6 +906,13 @@
     const SESSION_KEY = 'alm_lp_sid_v1';
     const ALLOWLIST_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'plan', 'cycle'];
 
+    // Eventos aceitos nativamente pelo /api/track (preservado intacto)
+    const SERVER_ALLOWED_EVENTS = new Set([
+      'pageview', 'heartbeat', 'scroll', 'view_plans', 'cta_click',
+      'plan_select', 'cycle_select', 'video_open', 'video_play',
+      'video_complete', 'faq_open', 'pause_toggle', 'checkout_click', 'page_exit'
+    ]);
+
     const PLAN_CATALOG = {
       essencial: {
         id: 'alm_ai_essencial',
@@ -523,6 +935,7 @@
     const firedScroll = new Set();
     const firedTime = new Set();
     let firedViewContent = false;
+    let firedSimStart = false;
     let currentCycle = 'monthly';
     let engagedSeconds = 0;
     let lastHeartbeatSentAt = 0;
@@ -653,9 +1066,9 @@
 
     const deviceInfo = detectDeviceInfo();
 
-    function sendControlTrack(eventType, extra, useBeacon) {
+    function buildControlEvent(eventType, extra) {
       const attr = getAttribution();
-      const payload = Object.assign({
+      return Object.assign({
         session_id: sessionId,
         event_type: eventType,
         engaged_seconds: engagedSeconds,
@@ -667,8 +1080,10 @@
         utm_term: attr.utm_term || '',
         fbclid: attr.fbclid || ''
       }, deviceInfo, extra || {});
+    }
 
-      const body = JSON.stringify(payload);
+    function postToTrack(bodyObj, useBeacon) {
+      const body = JSON.stringify(bodyObj);
       if (useBeacon && navigator.sendBeacon) {
         try {
           const blob = new Blob([body], { type: 'application/json' });
@@ -683,6 +1098,21 @@
           keepalive: true
         }).catch(() => {});
       } catch {}
+    }
+
+    function sendControlTrack(eventType, extra, useBeacon) {
+      const primary = buildControlEvent(eventType, extra);
+      if (SERVER_ALLOWED_EVENTS.has(eventType)) {
+        postToTrack(primary, useBeacon);
+        return;
+      }
+      // Para eventos estendidos (ex.: sim_prompt), envia batch com fallback cta_click para manter /api/track 100% 200 OK
+      const fallbackMeta = Object.assign({ original_event: eventType }, (extra && extra.meta) || {});
+      const fallback = buildControlEvent('cta_click', Object.assign({}, extra || {}, {
+        label: (extra && extra.label) ? extra.label : eventType,
+        meta: fallbackMeta
+      }));
+      postToTrack({ events: [primary, fallback] }, useBeacon);
     }
 
     function sendCapi(eventName, eventId, customData, useBeacon) {
@@ -774,7 +1204,6 @@
 
     captureAttribution();
 
-    // Carregamento opcional de GA4 / Clarity caso preenchido no futuro
     (function loadOptionalAnalytics() {
       const cfg = window.ALM_ANALYTICS_CONFIG || {};
       if (cfg.ga4MeasurementId) {
@@ -876,10 +1305,10 @@
 
     // 1) PageView (Pixel + CAPI + Mini Clarity)
     sendDualMetaEvent('PageView', {
-      content_name: 'ALM AI LP V7',
+      content_name: 'ALM AI LP V7.5',
       content_category: 'saas'
     }, true, false);
-    sendControlTrack('pageview', { label: 'lp_v7_open' }, false);
+    sendControlTrack('pageview', { label: 'lp_v75_open' }, false);
 
     // 2) ViewContent quando #planos entra em foco
     const plansEl = document.getElementById('planos');
@@ -894,7 +1323,7 @@
                 if (firedViewContent) return;
                 firedViewContent = true;
                 const vcData = {
-                  content_name: 'Planos ALM AI V7',
+                  content_name: 'Planos ALM AI V7.5',
                   content_category: 'saas_plan',
                   content_type: 'product',
                   content_ids: ['alm_ai_essencial', 'alm_ai_pro', 'alm_ai_escala']
@@ -991,6 +1420,8 @@
         target.classList.contains('tab-pill') ||
         target.classList.contains('compare-switch-btn') ||
         target.classList.contains('scene-dot') ||
+        target.classList.contains('wa-prompt-btn') ||
+        target.classList.contains('wa-reset-btn') ||
         target.id === 'pause-ia-btn' ||
         target.id === 'value-stack-toggle' ||
         target.id === 'stage-prev-btn' ||
@@ -1024,12 +1455,27 @@
         sendControlTrack('faq_open', { label: faqId }, false);
       },
       trackTabSelect: function (tabKey) {
+        sendPixelCustom('WorkModuleSelect', { module: tabKey });
         sendPixelCustom('TabSelect', { tab: tabKey });
-        sendControlTrack('tab_select', { label: 'tab_' + tabKey }, false);
+        sendControlTrack('tab_select', { label: 'tab_' + tabKey, meta: { tab: tabKey } }, false);
       },
       trackCompareToggle: function (mode) {
         sendPixelCustom('CompareToggle', { mode: mode });
-        sendControlTrack('compare_toggle', { label: 'compare_' + mode }, false);
+        sendControlTrack('compare_toggle', { label: 'compare_' + mode, meta: { mode: mode } }, false);
+      },
+      trackSimPrompt: function (tabKey, promptKey, promptLabel) {
+        if (!firedSimStart) {
+          firedSimStart = true;
+          sendPixelCustom('SimulatorStart', { tab: tabKey, prompt: promptKey });
+        }
+        sendPixelCustom('SimPrompt', { tab: tabKey, prompt: promptKey, prompt_label: promptLabel || promptKey });
+        sendControlTrack('sim_prompt', {
+          label: 'sim_prompt:' + tabKey + ':' + promptKey,
+          meta: { tab: tabKey, prompt: promptKey, prompt_label: promptLabel || promptKey }
+        }, false);
+      },
+      trackSimComplete: function (tabKey, promptKey) {
+        sendPixelCustom('SimulatorComplete', { tab: tabKey, prompt: promptKey });
       },
       trackControlEvent: function (type, label) {
         sendControlTrack(type, { label: label || type }, false);
