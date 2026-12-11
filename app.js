@@ -1,827 +1,909 @@
 (function () {
-      document.documentElement.classList.add('js-ready');
+  'use strict';
 
-      /* 1. SCROLL REVEAL SUAVE */
-      const revealEls = document.querySelectorAll('[data-reveal]');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach((el) => io.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-      }
+  document.documentElement.classList.add('js-ready');
 
-      /* 2. ANIMAÇÃO AO VIVO DO WHATSAPP NO HERO */
-      const heroChatBody = document.getElementById('heroChatBody');
-      const heroPhoneStatus = document.getElementById('heroPhoneStatus');
-      const heroMascotStatus = document.getElementById('heroMascotStatus');
-      const heroReplayBtn = document.getElementById('heroReplayBtn');
-      let heroTimers = [];
+  const LP_CONFIG = window.ALM_LP_CONFIG || {};
+  const CHECKOUT_BASE = LP_CONFIG.checkoutBaseUrl || 'https://almai.hubalmeida.com.br/checkout';
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const heroScript = [
-        { type: 'client', text: 'Oi! Queria entender como funciona pra 2 unidades. Terça de manhã?', time: '22:14', delay: 400 },
-        { type: 'typing', delay: 1100 },
-        { type: 'agent', text: 'Atendemos sim! Na terça tenho 9h e 10h30. Qual fica melhor pra você?', time: '22:14', delay: 2150 },
-        { type: 'client', text: '10h30, meu sócio entra junto.', time: '22:15', delay: 3400 },
-        { type: 'typing', delay: 4050 },
-        { type: 'agent', text: 'Combinado! Reunião marcada pra terça às 10h30.', time: '22:15', delay: 5000 },
-        { type: 'event', text: '📅 GOOGLE CALENDAR · TERÇA 10H30 CONFIRMADA', delay: 5650 }
-      ];
+  /* ============================================================================
+   * 1. ANIMAÇÃO CONTÍNUA DAS 4 NOTIFICAÇÕES DO HERO (COPY V6 OFICIAL DUDU)
+   * ========================================================================== */
+  const heroEvents = [
+    {
+      status: 'ALM AI · AGENDAMENTO AO VIVO',
+      tag: 'Google Calendar · Agora',
+      tagClass: '',
+      title: 'Reunião marcada · Carla Mendes',
+      body: 'Mandou foto no WhatsApp. IA respondeu em 4s e confirmou Qui 14h30 na agenda.',
+      isPixBox: false,
+      pillMain: 'Google Calendar · Qui 14h30 ✓',
+      pillDot: '',
+      pillSecK: 'KANBAN',
+      pillSecV: '+1 Agendado',
+      histBadge: 'AGENDA ✓',
+      histClass: 'cal',
+      histText: '<strong>Reunião marcada · Carla Mendes</strong> · Qui 14h30',
+      histTime: '21:47'
+    },
+    {
+      status: 'ALM AI · PIX & VENDA FECHADA',
+      tag: 'Pix recebido · +R$ 380,00',
+      tagClass: 'pix',
+      title: 'Venda fechada · Lucas R.',
+      body: 'Pagou pelo link enviado pela ALM AI. Movido para "Fechado" no Kanban.',
+      isPixBox: true,
+      pillMain: 'Pix recebido · +R$ 380,00 ✓',
+      pillDot: 'green',
+      pillSecK: 'KANBAN',
+      pillSecV: 'Movido p/ Fechado',
+      histBadge: 'PIX +R$ 380',
+      histClass: '',
+      histText: '<strong>Venda fechada · Lucas R.</strong> · Movido p/ Fechado',
+      histTime: '21:49'
+    },
+    {
+      status: 'ALM AI · RETOMADA 48H CONVERTIDA',
+      tag: 'Follow-up 48h · +R$ 620,00',
+      tagClass: 'followup',
+      title: 'Orçamento recuperado · Rafael T.',
+      body: 'IA retomou conversa parada há 2 dias. Cliente fechou no Pix na hora.',
+      isPixBox: true,
+      pillMain: 'Follow-up 48h · +R$ 620,00 ✓',
+      pillDot: 'orange',
+      pillSecK: 'RETOMADA',
+      pillSecV: 'Pix na hora',
+      histBadge: '48H +R$ 620',
+      histClass: 'fu',
+      histText: '<strong>Orçamento recuperado · Rafael T.</strong> · Pix na hora',
+      histTime: '21:52'
+    },
+    /* CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 -> tag: 'Fora do expediente · 22h15', body: 'Chamou à noite fora do horário. IA tirou dúvidas e reservou Sex 10h00.' */
+    {
+      status: 'ALM AI · ATENDIMENTO NO RECESSO',
+      tag: 'Recesso · 22h15',
+      tagClass: 'recesso',
+      title: 'Agenda confirmada · Marina Costa',
+      body: 'Chamou no recesso de fim de ano. IA tirou dúvidas e reservou Sex 10h00.',
+      isPixBox: false,
+      pillMain: 'Reservado · Sex 10h00 + Resumo ✓',
+      pillDot: '',
+      pillSecK: 'RECESSO',
+      pillSecV: '24h no ar',
+      histBadge: '22H15 ✓',
+      histClass: 'cal',
+      histText: '<strong>Agenda confirmada · Marina Costa</strong> · Sex 10h00',
+      histTime: '22:15'
+    }
+  ];
 
-      function clearHeroTimers() {
-        heroTimers.forEach(clearTimeout);
-        heroTimers = [];
-      }
+  let currentHeroIdx = 0;
+  let heroTimer = null;
 
-      function removeTyping(container) {
-        const old = container.querySelector('.wa-typing');
-        if (old) old.remove();
-      }
+  const cardEl = document.getElementById('hero-active-card');
+  const progEl = document.getElementById('hero-progress-bar');
+  const statusEl = document.getElementById('hero-status-label');
+  const notifBoxEl = document.getElementById('hero-notif-box');
+  const tagPillEl = document.getElementById('hero-tag-pill');
+  const stepCounterEl = document.getElementById('hero-step-counter');
+  const titleEl = document.getElementById('hero-notif-title');
+  const bodyEl = document.getElementById('hero-notif-body');
+  const pillMainEl = document.getElementById('hero-pill-main');
+  const pillMainTextEl = document.getElementById('hero-pill-main-text');
+  const pillDotEl = document.getElementById('hero-pill-dot');
+  const pillSecEl = document.getElementById('hero-pill-sec');
+  const pillSecKEl = document.getElementById('hero-pill-sec-k');
+  const pillSecVEl = document.getElementById('hero-pill-sec-v');
+  const historyStackEl = document.getElementById('hero-history-stack');
+  const stepDots = document.querySelectorAll('#hero-step-dots .gc-step-dot');
 
-      function appendBubble(container, item) {
-        removeTyping(container);
-        if (item.type === 'typing') {
-          const el = document.createElement('div');
-          el.className = 'wa-typing';
-          el.setAttribute('aria-label', 'Agente digitando');
-          el.innerHTML = '<span></span><span></span><span></span>';
-          container.appendChild(el);
-        } else if (item.type === 'event') {
-          const el = document.createElement('div');
-          el.className = 'wa-event-toast';
-          el.textContent = item.text;
-          container.appendChild(el);
-        } else {
-          const el = document.createElement('div');
-          el.className = 'wa-msg ' + item.type;
-          const checks = item.type === 'agent' || item.type === 'human' ? '<span class="wa-checks">✓✓</span>' : '';
-          el.innerHTML = '<div>' + item.text + '</div><div class="wa-msg-meta"><span>' + item.time + '</span>' + checks + '</div>';
-          container.appendChild(el);
-        }
-        container.scrollTop = container.scrollHeight;
-      }
+  function renderHeroEvent(idx, animate) {
+    if (!cardEl) return;
+    const ev = heroEvents[idx];
+    const next1 = heroEvents[(idx + heroEvents.length - 1) % heroEvents.length];
+    const next2 = heroEvents[(idx + heroEvents.length - 2) % heroEvents.length];
 
-      function playHeroSimulation() {
-        clearHeroTimers();
-        heroChatBody.innerHTML = '';
-        heroPhoneStatus.textContent = '● online agora';
-        heroMascotStatus.textContent = '● Plantão ativo';
+    statusEl.textContent = ev.status;
+    tagPillEl.textContent = ev.tag;
+    tagPillEl.className = 'notif-tag-pill' + (ev.tagClass ? ' ' + ev.tagClass : '');
+    stepCounterEl.textContent = '0' + (idx + 1) + '/04';
+    titleEl.textContent = ev.title;
+    bodyEl.textContent = ev.body;
+    notifBoxEl.className = 'notif-main-box' + (ev.isPixBox ? ' is-pix' : '');
 
-        heroScript.forEach((step) => {
-          const t = setTimeout(() => {
-            if (step.type === 'typing') {
-              heroPhoneStatus.textContent = '● digitando...';
-              heroMascotStatus.textContent = '● Respondendo...';
-            } else if (step.type === 'agent') {
-              heroPhoneStatus.textContent = '● online agora';
-              heroMascotStatus.textContent = '● Plantão ativo';
-            } else if (step.type === 'event') {
-              heroMascotStatus.textContent = '✓ Agenda confirmada';
-            }
-            appendBubble(heroChatBody, step);
-          }, step.delay);
-          heroTimers.push(t);
-        });
-      }
+    pillMainTextEl.textContent = ev.pillMain;
+    pillDotEl.className = 'pill-dot' + (ev.pillDot ? ' ' + ev.pillDot : '');
+    pillSecKEl.textContent = ev.pillSecK;
+    pillSecVEl.textContent = ev.pillSecV;
 
-      heroReplayBtn.addEventListener('click', playHeroSimulation);
-      playHeroSimulation();
+    stepDots.forEach((d, i) => d.classList.toggle('active', i === idx));
 
-      /* 3. SIMULAÇÃO INTERATIVA (MOMENTO 2 · 3 CENÁRIOS + RESPOSTA CLICÁVEL) */
-      const scenarios = {
-        agenda: {
-          mascot: '#mascot-agenda',
-          name: 'Agente de Agenda',
-          shift: 'SÁBADO · 22H',
-          badge: 'CRACHÁ · AGENDA',
-          title: 'Bate o ponto sábado à noite',
-          desc: 'Consulta horários livres no Google Calendar e confirma sem esperar segunda.',
-          syncIdlePill: 'PRONTO',
-          syncIdleTitle: 'Google Calendar conectado',
-          syncIdleDetail: 'Clique na resposta do cliente abaixo pra ver o horário ser confirmado.',
-          syncDonePill: 'CONFIRMADO',
-          syncDoneTitle: 'Terça 10h30 salva no Google Calendar',
-          syncDoneDetail: 'CRM atualizado: 2 unidades + participação do sócio registradas pro seu time.',
-          initial: [
-            { type: 'client', text: 'Oi! Vocês atendem empresa com duas unidades? Queria falar terça de manhã.', time: '22:14' },
-            { type: 'agent', text: 'Atendemos, sim! Na terça tenho 9h e 10h30 livres. Qual fica melhor?', time: '22:14', tags: ['↑ SUA AGENDA'] }
-          ],
-          promptLabel: 'Responder como cliente: “10h30, meu sócio entra junto” →',
-          replyClient: { type: 'client', text: '10h30, meu sócio vai participar também.', time: '22:15' },
-          replyAgent: { type: 'agent', text: 'Combinado! Reunião confirmada pra terça às 10h30.', time: '22:15', tags: ['↑ SEU JEITO DE FALAR'] },
-          eventText: '📅 EVENTO CRIADO · GOOGLE CALENDAR · TERÇA 10H30'
-        },
-        venda: {
-          mascot: '#mascot-vendas',
-          name: 'Agente de Vendas',
-          shift: 'DOMINGO · 19H',
-          badge: 'CRACHÁ · VENDAS',
-          title: 'Informa preço e manda o link',
-          desc: 'Passa suas condições cadastradas e envia o link de inscrição na hora.',
-          syncIdlePill: 'CATÁLOGO ATIVO',
-          syncIdleTitle: 'Catálogo e link de compra prontos',
-          syncIdleDetail: 'Clique pra pedir o link de compra e ver a resposta imediata.',
-          syncDonePill: 'LINK ENVIADO',
-          syncDoneTitle: 'Checkout enviado no WhatsApp',
-          syncDoneDetail: 'O link oficial foi enviado na conversa e o atendimento ficou registrado no painel.',
-          initial: [
-            { type: 'client', text: 'Oi! Quanto tá o curso de Excel? Dá pra dividir em 3 vezes?', time: '19:08' },
-            { type: 'agent', text: 'O curso fica R$ 297. No cartão, dá pra dividir em 3x de R$ 99. Quer o link?', time: '19:08', tags: ['↑ SEU PREÇO', '↑ SUAS CONDIÇÕES'] }
-          ],
-          promptLabel: 'Responder como cliente: “Quero o link, por favor” →',
-          replyClient: { type: 'client', text: 'Quero, por favor!', time: '19:09' },
-          replyAgent: { type: 'agent', text: 'Claro! Aqui está o link da inscrição. Qualquer dúvida fico por aqui.', time: '19:09', tags: ['↑ LINK OFICIAL'] },
-          eventText: '⚡ LINK DE COMPRA ENVIADO · REGISTRADO NO CRM'
-        },
-        retomada: {
-          mascot: '#mascot-retomada',
-          name: 'Agente de Retomada',
-          shift: 'FOLLOWUP · +24H',
-          badge: 'CRACHÁ · RETOMADA',
-          title: 'Volta atrás de quem sumiu',
-          desc: 'Retoma no prazo configurado e chama sua equipe quando entra negociação especial.',
-          syncIdlePill: 'RETORNO ATIVO',
-          syncIdleTitle: 'Acompanhando proposta aberta',
-          syncIdleDetail: 'Clique abaixo pra testar um pedido de desconto fora da regra.',
-          syncDonePill: 'IA PAUSADA · EQUIPE',
-          syncDoneTitle: 'Sua equipe assumiu em 1 clique',
-          syncDoneDetail: 'Histórico completo aberto na caixa de entrada, respondendo no mesmo WhatsApp.',
-          initial: [
-            { type: 'agent', text: 'Oi! Conseguiram ver a proposta pras duas unidades? Se ficou dúvida sobre a implantação, te ajudo por aqui.', time: '10:00', tags: ['↑ RETORNO AUTOMÁTICO'] }
-          ],
-          promptLabel: 'Responder como cliente: “Se fechar as duas, revê o valor?” →',
-          replyClient: { type: 'client', text: 'Vimos sim. Se fechar as duas, consegue rever o valor?', time: '10:04' },
-          replyAgent: { type: 'human', text: 'Oi! Aqui é da equipe comercial. Vi seu pedido pras duas unidades e já estou conferindo a condição especial.', time: '10:06', tags: ['↑ EQUIPE ASSUMIU'] },
-          eventText: '✋ IA PAUSADA EM 1 CLIQUE · CONVERSA NA CAIXA DE ENTRADA'
-        }
-      };
+    historyStackEl.innerHTML =
+      '<div class="history-toast ' + (animate ? 'entering' : '') + '">' +
+        '<div class="history-toast-left">' +
+          '<span class="history-badge ' + next1.histClass + '">' + next1.histBadge + '</span>' +
+          '<span>' + next1.histText + '</span>' +
+        '</div>' +
+        '<span class="mono" style="font-size:9px;opacity:0.65;">' + next1.histTime + '</span>' +
+      '</div>' +
+      '<div class="history-toast older">' +
+        '<div class="history-toast-left">' +
+          '<span class="history-badge ' + next2.histClass + '">' + next2.histBadge + '</span>' +
+          '<span>' + next2.histText + '</span>' +
+        '</div>' +
+        '<span class="mono" style="font-size:9px;opacity:0.65;">' + next2.histTime + '</span>' +
+      '</div>';
 
-      const simChatWindow = document.getElementById('simChatWindow');
-      const simPromptArea = document.getElementById('simPromptArea');
-      const simTopAvatar = document.getElementById('simTopAvatar');
-      const simTopName = document.getElementById('simTopName');
-      const simTopStatus = document.getElementById('simTopStatus');
-      const simTopShift = document.getElementById('simTopShift');
-      const simSideMascot = document.getElementById('simSideMascot');
-      const simRoleBadge = document.getElementById('simRoleBadge');
-      const simRoleTitle = document.getElementById('simRoleTitle');
-      const simRoleDesc = document.getElementById('simRoleDesc');
-      const simSyncPill = document.getElementById('simSyncPill');
-      const simSyncTitle = document.getElementById('simSyncTitle');
-      const simSyncDetail = document.getElementById('simSyncDetail');
-      const simResetBtn = document.getElementById('simResetBtn');
-      const simTabs = document.querySelectorAll('.sim-tab');
+    if (animate && !REDUCED_MOTION) {
+      cardEl.classList.remove('is-entering');
+      pillMainEl.classList.remove('pop');
+      pillSecEl.classList.remove('pop');
+      progEl.classList.remove('running');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('is-entering');
+      pillMainEl.classList.add('pop');
+      pillSecEl.classList.add('pop');
+      progEl.classList.add('running');
+    } else if (progEl) {
+      progEl.style.transform = 'scaleX(0.45)';
+    }
+  }
 
-      let activeScenarioKey = 'agenda';
-      let simTimers = [];
+  function startHeroLoop() {
+    if (REDUCED_MOTION) return;
+    if (heroTimer) clearInterval(heroTimer);
+    heroTimer = setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      currentHeroIdx = (currentHeroIdx + 1) % heroEvents.length;
+      renderHeroEvent(currentHeroIdx, true);
+    }, 2600);
+  }
 
-      function clearSimTimers() {
-        simTimers.forEach(clearTimeout);
-        simTimers = [];
-      }
-
-      function appendSimTags(tags) {
-        if (!tags || !tags.length) return;
-        const row = document.createElement('div');
-        row.className = 'sim-callout-row';
-        tags.forEach((t) => {
-          const span = document.createElement('span');
-          span.className = 'sim-callout-tag';
-          span.textContent = t;
-          row.appendChild(span);
-        });
-        simChatWindow.appendChild(row);
-        simChatWindow.scrollTop = simChatWindow.scrollHeight;
-      }
-
-      function renderScenario(key) {
-        clearSimTimers();
-        activeScenarioKey = key;
-        const sc = scenarios[key];
-
-        simTabs.forEach((tab) => {
-          const isMatch = tab.dataset.scenario === key;
-          tab.classList.toggle('is-active', isMatch);
-          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-        });
-
-        simTopAvatar.innerHTML = '<use href="' + sc.mascot + '"/>';
-        simSideMascot.innerHTML = '<use href="' + sc.mascot + '"/>';
-        simTopName.textContent = sc.name;
-        simTopStatus.textContent = '● ativo no WhatsApp';
-        simTopShift.textContent = sc.shift;
-        simRoleBadge.textContent = sc.badge;
-        simRoleTitle.textContent = sc.title;
-        simRoleDesc.textContent = sc.desc;
-
-        simSyncPill.textContent = sc.syncIdlePill;
-        simSyncTitle.textContent = sc.syncIdleTitle;
-        simSyncDetail.textContent = sc.syncIdleDetail;
-
-        simChatWindow.innerHTML = '';
-        sc.initial.forEach((msg) => {
-          appendBubble(simChatWindow, msg);
-          appendSimTags(msg.tags);
-        });
-
-        simPromptArea.innerHTML = '';
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sim-quick-reply';
-        btn.textContent = sc.promptLabel;
-        btn.addEventListener('click', () => triggerInteractiveStep(sc, btn));
-        simPromptArea.appendChild(btn);
-      }
-
-      function triggerInteractiveStep(sc, triggerBtn) {
-        triggerBtn.disabled = true;
-        triggerBtn.style.opacity = '0.5';
-        if (window.ALMTracking) window.ALMTracking.trackSimStart(activeScenarioKey);
-        appendBubble(simChatWindow, sc.replyClient);
-
-        const t1 = setTimeout(() => {
-          simTopStatus.textContent = '● digitando...';
-          appendBubble(simChatWindow, { type: 'typing' });
-        }, 380);
-
-        const t2 = setTimeout(() => {
-          simTopStatus.textContent = '● online agora';
-          appendBubble(simChatWindow, sc.replyAgent);
-          appendSimTags(sc.replyAgent.tags);
-        }, 1250);
-
-        const t3 = setTimeout(() => {
-          appendBubble(simChatWindow, { type: 'event', text: sc.eventText });
-          simSyncPill.textContent = sc.syncDonePill;
-          simSyncTitle.textContent = sc.syncDoneTitle;
-          simSyncDetail.textContent = sc.syncDoneDetail;
-          simPromptArea.innerHTML = '<span class="mono-label" style="font-size:10.5px;color:var(--blue);">✓ CENA CONCLUÍDA · TESTE OUTRO TURNO ACIMA</span>';
-          if (window.ALMTracking) window.ALMTracking.trackSimComplete(activeScenarioKey);
-        }, 1800);
-
-        simTimers.push(t1, t2, t3);
-      }
-
-      simTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          renderScenario(tab.dataset.scenario);
-          if (window.ALMTracking) window.ALMTracking.trackSimStart(tab.dataset.scenario);
-        });
+  if (cardEl) {
+    renderHeroEvent(currentHeroIdx, !REDUCED_MOTION);
+    startHeroLoop();
+    stepDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        currentHeroIdx = parseInt(dot.getAttribute('data-step'), 10) || 0;
+        renderHeroEvent(currentHeroIdx, true);
+        startHeroLoop();
       });
-      simResetBtn.addEventListener('click', () => renderScenario(activeScenarioKey));
-      renderScenario('agenda');
+    });
+  }
 
-      /* 4. MICRO MÓDULOS INTERATIVOS (MOMENTO 3) */
-      const qaSamples = [
-        { q: '“Quanto custa e atende SP?”', a: '“Sai R$ 297 em até 3x. Atendemos toda SP!”' },
-        { q: '“Vocês funcionam sábado?”', a: '“Atendimento 24h por aqui. Quer ver horários?”' },
-        { q: '“Qual o prazo de entrega?”', a: '“Envio em até 24h após a confirmação!”' }
-      ];
-      let qaIdx = 0;
-      const microQaQ = document.getElementById('microQaQ');
-      const microQaA = document.getElementById('microQaA');
+  /* ============================================================================
+   * 2. BENTO KANBAN COM TRANSIÇÃO SUAVE DE COLUNA
+   * ========================================================================== */
+  const kbStates = [
+    {
+      counts: ['04', '03', '04'],
+      targetCol: 0,
+      cols: [
+        '<div class="kb-item just-moved" style="border-color:rgba(31,79,216,0.4);"><strong>Lucas R.</strong><br><span style="color:var(--azul);font-weight:700;font-size:10px;">Link Pix enviado · R$ 380</span></div>' +
+        '<div class="kb-item"><strong>Carla M.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Foto lida · R$ 380</span></div>',
+        '<div class="kb-item blue"><strong>Marina C.</strong><br><span style="opacity:0.88;font-size:10px;">Sex 10:00 · Sync</span></div>',
+        '<div class="kb-item"><strong>Rafael T.</strong><br><span style="color:var(--laranja);font-weight:700;font-size:10px;">Pix R$ 620 ✓</span></div>'
+      ]
+    },
+    {
+      counts: ['03', '04', '04'],
+      targetCol: 1,
+      cols: [
+        '<div class="kb-item"><strong>Lucas R.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Aguardando Pix</span></div>',
+        '<div class="kb-item blue just-moved"><strong>Carla M.</strong><br><span style="opacity:0.92;font-size:10px;">Qui 14:30 · Calendar ✓</span></div>' +
+        '<div class="kb-item"><strong>Marina C.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Sex 10:00 · Sync</span></div>',
+        '<div class="kb-item"><strong>Rafael T.</strong><br><span style="color:var(--laranja);font-weight:700;font-size:10px;">Pix R$ 620 ✓</span></div>'
+      ]
+    },
+    {
+      counts: ['02', '04', '05'],
+      targetCol: 2,
+      cols: [
+        '<div class="kb-item"><strong>Novo lead</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Catálogo enviado</span></div>',
+        '<div class="kb-item blue"><strong>Carla M.</strong><br><span style="opacity:0.92;font-size:10px;">Qui 14:30 · Calendar ✓</span></div>',
+        '<div class="kb-item closed-pix just-moved"><strong>Lucas R.</strong><br><span style="color:var(--verde-vivo);font-weight:700;font-size:10px;">Pix R$ 380 ✓ Fechado</span></div>' +
+        '<div class="kb-item"><strong>Rafael T.</strong><br><span style="color:var(--tinta-soft);font-size:10px;">Pix R$ 620 ✓</span></div>'
+      ]
+    }
+  ];
+
+  let kbIdx = 2;
+  const kbBoard = document.getElementById('bento-kanban-board');
+  function renderKanban(i) {
+    if (!kbBoard) return;
+    const st = kbStates[i];
+    for (let c = 0; c < 3; c++) {
+      const cnt = document.getElementById('kb-count-' + c);
+      const body = document.getElementById('kb-body-' + c);
+      const colEl = kbBoard.querySelector('[data-kb-col="' + c + '"]');
+      if (cnt) cnt.textContent = st.counts[c];
+      if (body) body.innerHTML = st.cols[c];
+      if (colEl) colEl.classList.toggle('is-target', c === st.targetCol);
+    }
+  }
+  if (kbBoard) {
+    renderKanban(kbIdx);
+    if (!REDUCED_MOTION) {
       setInterval(() => {
-        qaIdx = (qaIdx + 1) % qaSamples.length;
-        microQaQ.textContent = qaSamples[qaIdx].q;
-        microQaA.textContent = qaSamples[qaIdx].a;
-      }, 3600);
+        if (document.visibilityState !== 'visible') return;
+        kbIdx = (kbIdx + 1) % kbStates.length;
+        renderKanban(kbIdx);
+      }, 3200);
+    }
+  }
 
-      const slotBtns = document.querySelectorAll('.slot-btn');
-      const microCalConfirm = document.getElementById('microCalConfirm');
-      slotBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          slotBtns.forEach((b) => b.classList.remove('is-picked'));
-          btn.classList.add('is-picked');
-          microCalConfirm.textContent = '✓ REUNIÃO CONFIRMADA · TERÇA ' + btn.dataset.slot;
-          if (window.ALMTracking) window.ALMTracking.trackWorkModule('calendar_slot_' + btn.dataset.slot.replace(':', ''));
-        });
+  /* ============================================================================
+   * 3. TOGGLE INTERATIVO "PAUSAR IA (1 CLIQUE)"
+   * ========================================================================== */
+  const pauseBtn = document.getElementById('pause-ia-btn');
+  const pauseLabel = document.getElementById('pause-btn-label');
+  const inboxPill = document.getElementById('inbox-state-pill');
+  const inboxDot = document.getElementById('inbox-state-dot');
+  const inboxText = document.getElementById('inbox-state-text');
+  const inboxDesc = document.getElementById('inbox-state-desc');
+  let isPaused = true;
+  let userClickedPause = false;
+
+  function updatePauseUI(paused) {
+    isPaused = paused;
+    if (!pauseBtn) return;
+    pauseBtn.classList.toggle('ai-running', !paused);
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    inboxPill.classList.toggle('ai-running', !paused);
+    inboxDot.classList.toggle('orange', paused);
+    if (paused) {
+      pauseLabel.textContent = 'Pausar IA (1 clique)';
+      inboxText.textContent = 'PAUSA ATIVA · VOCÊ ASSUMIU';
+      inboxDesc.textContent = 'Um clique pausa a IA e você entra no mesmo WhatsApp com o histórico inteiro aberto.';
+    } else {
+      pauseLabel.textContent = 'IA ativa · Pausar em 1 clique';
+      inboxText.textContent = 'IA ATIVA · RESPONDENDO AGORA';
+      inboxDesc.textContent = 'Qualificando orçamento e mantendo a memória do cliente em tempo real.';
+    }
+  }
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      userClickedPause = true;
+      updatePauseUI(!isPaused);
+      if (window.ALMTracking) {
+        window.ALMTracking.trackControlEvent('pause_toggle', isPaused ? 'paused_human' : 'ai_running');
+      }
+    });
+    if (!REDUCED_MOTION) {
+      setInterval(() => {
+        if (!userClickedPause && document.visibilityState === 'visible') updatePauseUI(!isPaused);
+      }, 4200);
+    }
+  }
+
+  /* ============================================================================
+   * 4. MODAL PLAYER DE DEMONSTRAÇÃO (PRONTO PARA VÍDEO DE 1 MIN DO LUISINHO)
+   * ========================================================================== */
+  const videoModal = document.getElementById('video-demo-modal');
+  const openVideoBtn = document.getElementById('open-video-demo-btn');
+  const closeVideoBtn = document.getElementById('close-video-demo-btn');
+  const videoModalStage = document.getElementById('video-modal-stage');
+  const videoModalCta = document.getElementById('video-modal-cta');
+  let mountedVideoEl = null;
+
+  function openVideoModal() {
+    if (!videoModal) return;
+    videoModal.hidden = false;
+    videoModal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+
+    if (LP_CONFIG.demoVideoUrl && !mountedVideoEl && videoModalStage) {
+      const video = document.createElement('video');
+      video.src = LP_CONFIG.demoVideoUrl;
+      if (LP_CONFIG.demoVideoPoster) video.poster = LP_CONFIG.demoVideoPoster;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.addEventListener('play', () => {
+        if (window.ALMTracking) window.ALMTracking.trackControlEvent('video_play', 'demo_1min');
+      });
+      video.addEventListener('ended', () => {
+        if (window.ALMTracking) window.ALMTracking.trackControlEvent('video_complete', 'demo_1min');
+      });
+      videoModalStage.innerHTML = '';
+      videoModalStage.appendChild(video);
+      mountedVideoEl = video;
+      video.play().catch(() => {});
+    } else if (mountedVideoEl) {
+      mountedVideoEl.play().catch(() => {});
+    }
+
+    if (window.ALMTracking) {
+      window.ALMTracking.trackVideoOpen();
+    }
+  }
+
+  function closeVideoModal() {
+    if (!videoModal) return;
+    videoModal.classList.remove('is-open');
+    videoModal.hidden = true;
+    document.body.style.overflow = '';
+    if (mountedVideoEl) {
+      try { mountedVideoEl.pause(); } catch {}
+    }
+  }
+
+  if (openVideoBtn) openVideoBtn.addEventListener('click', openVideoModal);
+  if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeVideoModal);
+  if (videoModalCta) videoModalCta.addEventListener('click', closeVideoModal);
+  if (videoModal) {
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoModal && videoModal.classList.contains('is-open')) {
+      closeVideoModal();
+    }
+  });
+
+  /* ============================================================================
+   * 5. REVEAL SUAVE DE SEÇÕES
+   * ========================================================================== */
+  const reveals = document.querySelectorAll('.reveal');
+  if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ============================================================================
+   * 6. FAQ ACORDEÃO INTERATIVO
+   * ========================================================================== */
+  const faqItems = document.querySelectorAll('#faq-accordion .faq-item');
+  faqItems.forEach((item, idx) => {
+    const btn = item.querySelector('.faq-trigger');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      faqItems.forEach((other) => {
+        other.classList.remove('open');
+        const ob = other.querySelector('.faq-trigger');
+        if (ob) ob.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        const faqId = item.getAttribute('data-faq-id') || ('faq_' + (idx + 1));
+        if (window.ALMTracking) window.ALMTracking.trackFaqOpen(faqId);
+      }
+    });
+  });
+
+  /* ============================================================================
+   * 7. TRACKING UNIFICADO: META PIXEL (4396005223955499) + CAPI (/api/meta-capi)
+   *    + MINI CLARITY PRÓPRIO (/api/track) + NOVA GRADE DE PLANOS + UTMs 90D
+   * ========================================================================== */
+  (function initTrackingAndPricing() {
+    const ATTR_FIRST_KEY = 'alm_attr_first_v1';
+    const ATTR_LAST_KEY = 'alm_attr_last_v1';
+    const ATTR_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+    const SESSION_KEY = 'alm_lp_sid_v1';
+    const ALLOWLIST_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'plan', 'cycle'];
+
+    const PLAN_CATALOG = {
+      essencial: {
+        id: 'alm_ai_essencial',
+        name: 'ALM AI Essencial',
+        prices: { monthly: 97, quarterly: 247, annual: 797 }
+      },
+      pro: {
+        id: 'alm_ai_pro',
+        name: 'ALM AI Pro',
+        prices: { monthly: 197, quarterly: 497, annual: 1597 }
+      },
+      escala: {
+        id: 'alm_ai_escala',
+        name: 'ALM AI Escala',
+        prices: { monthly: 397, quarterly: 997, annual: 3197 }
+      }
+    };
+
+    const firedFaq = new Set();
+    const firedScroll = new Set();
+    const firedTime = new Set();
+    let firedViewContent = false;
+    let currentCycle = 'monthly';
+    let engagedSeconds = 0;
+    let lastHeartbeatSentAt = 0;
+    let maxScrollPct = 0;
+    let exitFlushed = false;
+
+    function genId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return 'alm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
+    }
+
+    function readCookie(name) {
+      try {
+        const match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]).trim() : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function writeCookie(name, value, days) {
+      try {
+        const maxAge = days * 24 * 60 * 60;
+        document.cookie = name + '=' + encodeURIComponent(value) + '; max-age=' + maxAge + '; path=/; SameSite=Lax';
+      } catch {}
+    }
+
+    function safeStorageGet(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.expiresAt || Date.now() > parsed.expiresAt) {
+          window.localStorage.removeItem(key);
+          return null;
+        }
+        return parsed.data || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, data) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify({ expiresAt: Date.now() + ATTR_TTL_MS, data: data }));
+      } catch {}
+    }
+
+    let sessionId = '';
+    try {
+      sessionId = window.sessionStorage.getItem(SESSION_KEY) || '';
+      if (!sessionId) {
+        sessionId = genId();
+        window.sessionStorage.setItem(SESSION_KEY, sessionId);
+      }
+    } catch {
+      sessionId = genId();
+    }
+
+    function captureAttribution() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const fresh = {};
+      ALLOWLIST_PARAMS.forEach((k) => {
+        const v = urlParams.get(k);
+        if (v && v.trim()) fresh[k] = v.trim().slice(0, 120);
       });
 
-      /* 5. PAINEL DE SEGUNDA INTERATIVO (MOMENTO 4) */
-      const leadsData = {
-        camila: {
-          mascot: '#mascot-agenda',
-          name: 'Camila · 2 unidades',
-          channel: 'ATENDIDO SÁBADO 22H14 · WHATSAPP',
-          action: 'Informou condições e confirmou terça 10h30 no Google Calendar.',
-          context: 'São duas unidades e o sócio entra junto na apresentação.',
-          paused: false
-        },
-        rafael: {
-          mascot: '#mascot-vendas',
-          name: 'Rafael · Curso Excel',
-          channel: 'ATENDIDO DOMINGO 19H08 · WHATSAPP',
-          action: 'Passou o valor de R$ 297 em 3x e enviou o link oficial.',
-          context: 'Link de compra enviado e atendimento registrado no funil do CRM.',
-          paused: false
-        },
-        marcos: {
-          mascot: '#mascot-retomada',
-          name: 'Marcos · Proposta',
-          channel: 'RETOMADO HOJE 08H12 · WHATSAPP',
-          action: 'Retomou proposta aberta e sinalizou pedido de desconto fora da regra.',
-          context: 'Pronto pra sua equipe assumir a negociação com o histórico na tela.',
-          paused: true
+      if (fresh.fbclid && !readCookie('_fbc')) {
+        const synthesizedFbc = 'fb.1.' + Date.now() + '.' + fresh.fbclid;
+        writeCookie('_fbc', synthesizedFbc, 90);
+      }
+
+      if (Object.keys(fresh).length > 0) {
+        if (!safeStorageGet(ATTR_FIRST_KEY)) {
+          safeStorageSet(ATTR_FIRST_KEY, fresh);
         }
+        const prevLast = safeStorageGet(ATTR_LAST_KEY) || {};
+        safeStorageSet(ATTR_LAST_KEY, Object.assign({}, prevLast, fresh));
+      }
+    }
+
+    function getAttribution() {
+      const first = safeStorageGet(ATTR_FIRST_KEY) || {};
+      const last = safeStorageGet(ATTR_LAST_KEY) || {};
+      return Object.assign({}, first, last);
+    }
+
+    function detectDeviceInfo() {
+      const ua = navigator.userAgent || '';
+      const w = window.innerWidth || 0;
+      const h = window.innerHeight || 0;
+      let deviceType = 'desktop';
+      if (/Mobi|Android|iPhone|iPod/i.test(ua) || w <= 720) deviceType = 'mobile';
+      else if (/iPad|Tablet/i.test(ua) || w <= 1024) deviceType = 'tablet';
+
+      let osName = 'Outro';
+      if (/iPhone|iPad|iPod/i.test(ua)) osName = 'iOS';
+      else if (/Android/i.test(ua)) osName = 'Android';
+      else if (/Windows/i.test(ua)) osName = 'Windows';
+      else if (/Mac OS X/i.test(ua)) osName = 'macOS';
+      else if (/Linux/i.test(ua)) osName = 'Linux';
+
+      let browserName = 'Outro';
+      if (/Instagram/i.test(ua)) browserName = 'Instagram In-App';
+      else if (/FBAN|FBAV/i.test(ua)) browserName = 'Facebook In-App';
+      else if (/Edg/i.test(ua)) browserName = 'Edge';
+      else if (/Chrome|CriOS/i.test(ua)) browserName = 'Chrome';
+      else if (/Safari/i.test(ua)) browserName = 'Safari';
+      else if (/Firefox/i.test(ua)) browserName = 'Firefox';
+
+      let refHost = '';
+      try {
+        if (document.referrer) refHost = new URL(document.referrer).hostname.slice(0, 120);
+      } catch {}
+
+      return {
+        device_type: deviceType,
+        os_name: osName,
+        browser_name: browserName,
+        viewport_w: w,
+        viewport_h: h,
+        landing_path: (window.location.pathname || '/').slice(0, 120),
+        referrer_host: refHost
       };
+    }
 
-      const leadItems = document.querySelectorAll('.lead-item');
-      const panelMascot = document.getElementById('panelMascot');
-      const panelLeadName = document.getElementById('panelLeadName');
-      const panelLeadChannel = document.getElementById('panelLeadChannel');
-      const panelLeadAction = document.getElementById('panelLeadAction');
-      const panelLeadContext = document.getElementById('panelLeadContext');
-      const panelAiToggle = document.getElementById('panelAiToggle');
-      const panelStatusBanner = document.getElementById('panelStatusBanner');
+    const deviceInfo = detectDeviceInfo();
 
-      let currentLeadKey = 'camila';
+    function sendControlTrack(eventType, extra, useBeacon) {
+      const attr = getAttribution();
+      const payload = Object.assign({
+        session_id: sessionId,
+        event_type: eventType,
+        engaged_seconds: engagedSeconds,
+        max_scroll_pct: maxScrollPct,
+        utm_source: attr.utm_source || '',
+        utm_medium: attr.utm_medium || '',
+        utm_campaign: attr.utm_campaign || '',
+        utm_content: attr.utm_content || '',
+        utm_term: attr.utm_term || '',
+        fbclid: attr.fbclid || ''
+      }, deviceInfo, extra || {});
 
-      function updatePanelToggleUI() {
-        const paused = leadsData[currentLeadKey].paused;
-        panelAiToggle.classList.toggle('is-paused', paused);
-        panelAiToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        panelAiToggle.textContent = paused ? '✋ IA PAUSADA · RETOMAR AGENTE' : '● IA ATIVA · PAUSAR EM 1 CLIQUE';
-        panelStatusBanner.innerHTML = paused
-          ? '<span>👤 <strong>Sua equipe assumiu.</strong> A IA fica em silêncio nesta conversa até você reativar.</span>'
-          : '<span>🤖 <strong>Agente ativo dentro das suas regras.</strong> Clique em pausar pra assumir no mesmo WhatsApp.</span>';
-      }
-
-      function selectLead(key) {
-        currentLeadKey = key;
-        const d = leadsData[key];
-        leadItems.forEach((btn) => btn.classList.toggle('is-selected', btn.dataset.lead === key));
-        panelMascot.innerHTML = '<use href="' + d.mascot + '"/>';
-        panelLeadName.textContent = d.name;
-        panelLeadChannel.textContent = d.channel;
-        panelLeadAction.textContent = d.action;
-        panelLeadContext.textContent = d.context;
-        updatePanelToggleUI();
-      }
-
-      leadItems.forEach((btn) => btn.addEventListener('click', () => {
-        selectLead(btn.dataset.lead);
-        if (window.ALMTracking) window.ALMTracking.trackWorkModule('panel_lead_' + btn.dataset.lead);
-      }));
-      panelAiToggle.addEventListener('click', () => {
-        leadsData[currentLeadKey].paused = !leadsData[currentLeadKey].paused;
-        updatePanelToggleUI();
-        if (window.ALMTracking) window.ALMTracking.trackWorkModule('panel_ai_toggle');
-      });
-      selectLead('camila');
-
-      /* 6. ACORDEÃO DE DÚVIDAS */
-      document.querySelectorAll('.faq-trigger').forEach((trigger, idx) => {
-        trigger.addEventListener('click', () => {
-          const item = trigger.closest('.faq-item');
-          const wasOpen = item.classList.contains('is-open');
-          document.querySelectorAll('.faq-item').forEach((i) => {
-            i.classList.remove('is-open');
-            i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-          });
-          if (!wasOpen) {
-            item.classList.add('is-open');
-            trigger.setAttribute('aria-expanded', 'true');
-            if (window.ALMTracking) window.ALMTracking.trackFaqOpen('faq_' + (idx + 1));
-          }
-        });
-      });
-
-      /* 7. TRACKEAMENTO AVANÇADO META PIXEL (4396005223955499) + CAPI + ATRIBUIÇÃO CROSS DOMAIN */
-      (function initMetaTracking() {
-        const ATTR_FIRST_KEY = 'alm_attr_first_v1';
-        const ATTR_LAST_KEY = 'alm_attr_last_v1';
-        const ATTR_TTL_MS = 90 * 24 * 60 * 60 * 1000;
-        const ALLOWLIST_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'plan'];
-        const PLAN_META = {
-          mensal: { id: 'alm_ai_mensal', name: 'ALM AI Mensal', monthlyPrice: 97.00 },
-          trimestral: { id: 'alm_ai_trimestral', name: 'ALM AI Trimestral', monthlyPrice: 247.00 },
-          anual: { id: 'alm_ai_anual', name: 'ALM AI Anual', monthlyPrice: 797.00 }
-        };
-
-        const firedSimStart = new Set();
-        const firedSimComplete = new Set();
-        const firedFaq = new Set();
-        const firedWorkModules = new Set();
-        let firedViewContent = false;
-
-        function genEventId() {
-          if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-            return window.crypto.randomUUID();
-          }
-          return 'alm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
-        }
-
-        function readCookie(name) {
-          try {
-            const match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
-            return match ? decodeURIComponent(match[1]).trim() : '';
-          } catch {
-            return '';
-          }
-        }
-
-        function writeCookie(name, value, maxAgeSec) {
-          try {
-            const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-            document.cookie = name + '=' + encodeURIComponent(value) + '; Path=/; Max-Age=' + maxAgeSec + '; SameSite=Lax' + secure;
-          } catch {
-            /* cookie blocked */
-          }
-        }
-
-        function safeStorageGet(key) {
-          try {
-            const raw = window.localStorage.getItem(key);
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            if (!parsed || !parsed.expiresAt || Date.now() > parsed.expiresAt) {
-              window.localStorage.removeItem(key);
-              return null;
-            }
-            return parsed.data || null;
-          } catch {
-            return null;
-          }
-        }
-
-        function safeStorageSet(key, data) {
-          try {
-            window.localStorage.setItem(key, JSON.stringify({ expiresAt: Date.now() + ATTR_TTL_MS, data: data }));
-          } catch {
-            /* storage blocked */
-          }
-        }
-
-        function captureAttribution() {
-          const urlParams = new URLSearchParams(window.location.search);
-          const fresh = {};
-          ALLOWLIST_PARAMS.forEach((k) => {
-            const v = urlParams.get(k);
-            if (v && v.trim()) fresh[k] = v.trim().slice(0, 120);
-          });
-
-          const existingCookieFbc = readCookie('_fbc');
-          if (fresh.fbclid) {
-            if (existingCookieFbc && existingCookieFbc.endsWith('.' + fresh.fbclid)) {
-              fresh.fbc = existingCookieFbc;
-            } else {
-              fresh.fbc = 'fb.1.' + Date.now() + '.' + fresh.fbclid;
-              writeCookie('_fbc', fresh.fbc, 7776000);
-            }
-          } else if (existingCookieFbc && existingCookieFbc.startsWith('fb.')) {
-            fresh.fbc = existingCookieFbc;
-          }
-
-          if (Object.keys(fresh).length > 0) {
-            if (!safeStorageGet(ATTR_FIRST_KEY)) {
-              safeStorageSet(ATTR_FIRST_KEY, fresh);
-            }
-            const prevLast = safeStorageGet(ATTR_LAST_KEY) || {};
-            safeStorageSet(ATTR_LAST_KEY, Object.assign({}, prevLast, fresh));
-          }
-
-          const merged = getAttributionParams();
-          if (merged.fbc && !readCookie('_fbc') && merged.fbc.startsWith('fb.')) {
-            writeCookie('_fbc', merged.fbc, 7776000);
-          }
-        }
-
-        function getAttributionParams() {
-          const first = safeStorageGet(ATTR_FIRST_KEY) || {};
-          const last = safeStorageGet(ATTR_LAST_KEY) || {};
-          return Object.assign({}, first, last);
-        }
-
-        function getEffectiveFbc() {
-          const cookieFbc = readCookie('_fbc');
-          if (cookieFbc && cookieFbc.startsWith('fb.')) return cookieFbc;
-          const attr = getAttributionParams();
-          if (attr.fbc && attr.fbc.startsWith('fb.')) {
-            writeCookie('_fbc', attr.fbc, 7776000);
-            return attr.fbc;
-          }
-          if (attr.fbclid) {
-            const created = 'fb.1.' + Date.now() + '.' + attr.fbclid;
-            const prevLast = safeStorageGet(ATTR_LAST_KEY) || {};
-            safeStorageSet(ATTR_LAST_KEY, Object.assign({}, prevLast, { fbc: created }));
-            writeCookie('_fbc', created, 7776000);
-            return created;
-          }
-          return '';
-        }
-
-        function withUtmParams(baseData) {
-          const attr = getAttributionParams();
-          const out = Object.assign({}, baseData || {});
-          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
-            if (attr[k]) out[k] = attr[k];
-          });
-          return out;
-        }
-
-        function sendCapi(eventName, eventId, customData, useBeacon) {
-          const fbp = readCookie('_fbp');
-          const fbc = getEffectiveFbc();
-          const payload = {
-            event_name: eventName,
-            event_id: eventId,
-            event_source_url: window.location.href,
-            custom_data: customData || {}
-          };
-          if (fbp) payload.fbp = fbp;
-          if (fbc) payload.fbc = fbc;
-          if (sessionId) payload.alm_sid = sessionId;
-
-          const body = JSON.stringify(payload);
-          if (useBeacon && navigator.sendBeacon) {
-            try {
-              const blob = new Blob([body], { type: 'application/json' });
-              if (navigator.sendBeacon('/api/meta-capi', blob)) return;
-            } catch {
-              /* fallback to fetch */
-            }
-          }
-          try {
-            fetch('/api/meta-capi', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: body,
-              keepalive: true
-            }).catch(() => {});
-          } catch {
-            /* non-blocking */
-          }
-        }
-
-        function sendDualEvent(eventName, customData, isStandard, useBeacon) {
-          const eventId = genEventId();
-          const enriched = withUtmParams(customData);
-          if (typeof window.fbq === 'function') {
-            try {
-              window.fbq(isStandard ? 'track' : 'trackCustom', eventName, enriched, { eventID: eventId });
-            } catch {
-              /* ignore */
-            }
-          }
-          sendCapi(eventName, eventId, enriched, !!useBeacon);
-          return eventId;
-        }
-
-        function sendPixelCustom(eventName, customData) {
-          if (typeof window.fbq === 'function') {
-            try {
-              window.fbq('trackCustom', eventName, customData || {});
-            } catch {
-              /* ignore */
-            }
-          }
-          sendAnalyticsEvent(eventName, customData);
-        }
-
-        function sendAnalyticsEvent(eventName, params) {
-          if (typeof window.gtag === 'function') {
-            try {
-              window.gtag('event', eventName, params || {});
-            } catch {
-              /* ignore */
-            }
-          }
-          if (typeof window.clarity === 'function') {
-            try {
-              window.clarity('event', eventName);
-            } catch {
-              /* ignore */
-            }
-          }
-        }
-
-        // Carregamento automático opcional de GA4 e Microsoft Clarity quando configurados
-        (function loadOptionalAnalytics() {
-          const cfg = window.ALM_ANALYTICS_CONFIG || {};
-          if (cfg.ga4MeasurementId) {
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function () { window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
-            window.gtag('config', cfg.ga4MeasurementId, { send_page_view: true });
-            const gs = document.createElement('script');
-            gs.async = true;
-            gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4MeasurementId);
-            document.head.appendChild(gs);
-          }
-          if (cfg.clarityProjectId) {
-            (function (c, l, a, r, i, t, y) {
-              c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-              t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-              y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-            })(window, document, 'clarity', 'script', cfg.clarityProjectId);
-          }
-        })();
-
-        // ID anônimo de sessão da LP para correlacionar visita -> signup -> checkout no app
-        const SESSION_KEY = 'alm_lp_sid_v1';
-        let sessionId = '';
+      const body = JSON.stringify(payload);
+      if (useBeacon && navigator.sendBeacon) {
         try {
-          sessionId = window.sessionStorage.getItem(SESSION_KEY) || '';
-          if (!sessionId) {
-            sessionId = genEventId();
-            window.sessionStorage.setItem(SESSION_KEY, sessionId);
-          }
-        } catch {
-          sessionId = genEventId();
-        }
+          const blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/track', blob)) return;
+        } catch {}
+      }
+      try {
+        fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+    }
 
-        function decorateSignupUrl(rawHref, planKey) {
-          try {
-            const url = new URL(rawHref);
-            if (url.hostname !== 'almai.hubalmeida.com.br') return rawHref;
-            const attr = getAttributionParams();
-            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach((k) => {
-              if (attr[k]) url.searchParams.set(k, attr[k]);
-            });
-            const fbp = readCookie('_fbp');
-            const fbc = getEffectiveFbc();
-            if (fbp) url.searchParams.set('fbp', fbp);
-            if (fbc) url.searchParams.set('fbc', fbc);
-            if (sessionId) url.searchParams.set('alm_sid', sessionId);
-            if (planKey && PLAN_META[planKey]) {
-              url.searchParams.set('plan', planKey);
-            }
-            return url.toString();
-          } catch {
-            return rawHref;
-          }
-        }
+    function sendCapi(eventName, eventId, customData, useBeacon) {
+      const fbp = readCookie('_fbp');
+      const fbc = readCookie('_fbc');
+      const attr = getAttribution();
+      const mergedCustom = Object.assign({}, customData || {});
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+        if (attr[k] && !mergedCustom[k]) mergedCustom[k] = attr[k];
+      });
 
-        captureAttribution();
+      const payload = {
+        event_name: eventName,
+        event_id: eventId,
+        event_source_url: window.location.href,
+        alm_sid: sessionId,
+        custom_data: mergedCustom
+      };
+      if (fbp) payload.fbp = fbp;
+      if (fbc) payload.fbc = fbc;
 
-        // 1) PageView deduplicado (Pixel + CAPI, mesmo event_id)
-        sendDualEvent('PageView', {
-          content_name: 'ALM AI LP v3',
-          content_category: 'saas'
-        }, true, false);
+      const body = JSON.stringify(payload);
+      if (useBeacon && navigator.sendBeacon) {
+        try {
+          const blob = new Blob([body], { type: 'application/json' });
+          if (navigator.sendBeacon('/api/meta-capi', blob)) return;
+        } catch {}
+      }
+      try {
+        fetch('/api/meta-capi', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+    }
 
-        // 2) ViewContent quando #planos entra na viewport (mobile-safe: threshold 5% + fallback de rolagem)
-        function triggerViewContentOnce() {
-          if (firedViewContent) return;
-          firedViewContent = true;
-          const vcData = {
-            content_name: 'Planos ALM AI',
-            content_category: 'saas_plan',
-            content_type: 'product',
-            content_ids: ['alm_ai_mensal', 'alm_ai_trimestral', 'alm_ai_anual']
-          };
-          sendDualEvent('ViewContent', vcData, true, false);
-          sendAnalyticsEvent('view_plans', vcData);
-        }
+    function sendDualMetaEvent(eventName, customData, isStandard, useBeacon) {
+      const eventId = genId();
+      if (typeof window.fbq === 'function') {
+        try {
+          window.fbq(isStandard ? 'track' : 'trackCustom', eventName, customData || {}, { eventID: eventId });
+        } catch {}
+      }
+      sendCapi(eventName, eventId, customData, !!useBeacon);
+      return eventId;
+    }
 
-        const plansEl = document.getElementById('planos');
-        if (plansEl) {
-          let viewTimer = null;
-          if ('IntersectionObserver' in window) {
-            const plansObserver = new IntersectionObserver((entries) => {
-              entries.forEach((entry) => {
-                if (firedViewContent) return;
-                if (entry.isIntersecting) {
-                  if (!viewTimer) {
-                    viewTimer = setTimeout(() => {
-                      triggerViewContentOnce();
-                      plansObserver.disconnect();
-                    }, 800);
-                  }
-                } else if (viewTimer) {
-                  clearTimeout(viewTimer);
-                  viewTimer = null;
-                }
-              });
-            }, { threshold: [0.05, 0.15] });
-            plansObserver.observe(plansEl);
-          }
-          const checkPlansFallback = () => {
-            if (firedViewContent) return;
-            const rect = plansEl.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15) {
-              triggerViewContentOnce();
-            }
-          };
-          window.addEventListener('scroll', checkPlansFallback, { passive: true });
-        }
+    function sendPixelCustom(eventName, customData) {
+      if (typeof window.fbq === 'function') {
+        try { window.fbq('trackCustom', eventName, customData || {}); } catch {}
+      }
+      if (typeof window.gtag === 'function') {
+        try { window.gtag('event', eventName, customData || {}); } catch {}
+      }
+      if (typeof window.clarity === 'function') {
+        try { window.clarity('event', eventName); } catch {}
+      }
+    }
 
-        // 3) SignupStart (custom) + decoração cross-domain de UTMs/fbclid/fbp/fbc/plan/alm_sid
-        document.querySelectorAll('[data-signup-cta]').forEach((cta) => {
-          const planKey = cta.dataset.plan || 'mensal';
-          const ctaLocation = cta.dataset.ctaLocation || 'unknown';
-          const refreshHref = () => {
-            cta.href = decorateSignupUrl(cta.href, planKey);
-          };
-          refreshHref();
-          cta.addEventListener('pointerdown', refreshHref, { passive: true });
-          cta.addEventListener('touchstart', refreshHref, { passive: true });
-
-          cta.addEventListener('click', () => {
-            refreshHref();
-            const planInfo = PLAN_META[planKey] || PLAN_META.mensal;
-            const signupData = {
-              plan: planKey,
-              content_name: planInfo.name,
-              content_ids: [planInfo.id],
-              content_type: 'product',
-              content_category: 'saas_subscription',
-              plan_monthly_price: planInfo.monthlyPrice,
-              cta_location: ctaLocation
-            };
-            sendDualEvent('SignupStart', signupData, false, true);
-            sendAnalyticsEvent('signup_start', signupData);
-          });
+    function buildCheckoutUrl(planKey, cycleKey) {
+      try {
+        const url = new URL(CHECKOUT_BASE);
+        url.searchParams.set('plan', planKey);
+        url.searchParams.set('cycle', cycleKey);
+        const attr = getAttribution();
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach((k) => {
+          if (attr[k]) url.searchParams.set(k, attr[k]);
         });
+        const fbp = readCookie('_fbp');
+        const fbc = readCookie('_fbc');
+        if (fbp) url.searchParams.set('fbp', fbp);
+        if (fbc) url.searchParams.set('fbc', fbc);
+        if (sessionId) url.searchParams.set('alm_sid', sessionId);
+        return url.toString();
+      } catch {
+        return CHECKOUT_BASE + '?plan=' + encodeURIComponent(planKey) + '&cycle=' + encodeURIComponent(cycleKey);
+      }
+    }
 
-        // 4) Tempo ativo na página (só conta aba visível: 15s, 30s, 60s, 120s + resumo na saída)
-        const TIME_MILESTONES = [15, 30, 60, 120];
-        const firedTimeMilestones = new Set();
-        let engagedSeconds = 0;
-        let maxScrollPct = 0;
-        let exitSent = false;
+    function refreshAllCheckoutLinks(cycle) {
+      document.querySelectorAll('[data-checkout-link]').forEach((link) => {
+        const plan = link.getAttribute('data-plan-key') || 'essencial';
+        link.setAttribute('data-cycle', cycle);
+        link.setAttribute('href', buildCheckoutUrl(plan, cycle));
+      });
+    }
 
-        setInterval(() => {
-          if (document.visibilityState !== 'visible') return;
-          engagedSeconds += 1;
-          TIME_MILESTONES.forEach((sec) => {
-            if (engagedSeconds >= sec && !firedTimeMilestones.has(sec)) {
-              firedTimeMilestones.add(sec);
-              sendPixelCustom('TimeOnPage', { seconds: sec });
-            }
-          });
-        }, 1000);
+    captureAttribution();
 
-        // 5) Profundidade de rolagem (25%, 50%, 75%, 100%)
-        const SCROLL_MILESTONES = [25, 50, 75, 100];
-        const firedScrollMilestones = new Set();
-        function checkScrollDepth() {
-          const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-          const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
-          if (pct > maxScrollPct) maxScrollPct = pct;
-          SCROLL_MILESTONES.forEach((m) => {
-            if (pct >= m && !firedScrollMilestones.has(m)) {
-              firedScrollMilestones.add(m);
-              sendPixelCustom('ScrollDepth', { percent: m });
-            }
-          });
-        }
-        window.addEventListener('scroll', checkScrollDepth, { passive: true });
-
-        // 6) Rastreamento universal de cliques em botões e links da LP
-        document.addEventListener('click', (ev) => {
-          const target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
-          if (!target || target.hasAttribute('data-signup-cta')) return;
-          const label = (target.dataset.ctaLocation || target.dataset.scenario || target.dataset.slot || target.dataset.lead || target.id || target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
-          const href = target.tagName === 'A' ? (target.getAttribute('href') || '').slice(0, 120) : '';
-          sendPixelCustom('ButtonClick', {
-            button_label: label || 'button',
-            button_tag: target.tagName.toLowerCase(),
-            button_target: href || 'ui_action'
-          });
-        }, { passive: true });
-
-        // 7) Resumo de sessão ao sair (tempo ativo total + rolagem máxima)
-        function sendExitSummary() {
-          if (exitSent || engagedSeconds < 2) return;
-          exitSent = true;
-          sendAnalyticsEvent('lp_session_summary', {
-            engaged_seconds: engagedSeconds,
-            max_scroll_pct: maxScrollPct
-          });
-        }
-        window.addEventListener('pagehide', sendExitSummary);
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'hidden') sendExitSummary();
-        });
-
-        window.ALMTracking = {
-          trackSimStart: function (scenario) {
-            if (!scenario || firedSimStart.has(scenario)) return;
-            firedSimStart.add(scenario);
-            sendPixelCustom('SimulatorStart', { scenario: scenario });
-          },
-          trackSimComplete: function (scenario) {
-            if (!scenario || firedSimComplete.has(scenario)) return;
-            firedSimComplete.add(scenario);
-            sendPixelCustom('SimulatorComplete', { scenario: scenario });
-          },
-          trackFaqOpen: function (faqId) {
-            if (!faqId || firedFaq.has(faqId)) return;
-            firedFaq.add(faqId);
-            sendPixelCustom('FAQOpen', { faq_id: faqId });
-          },
-          trackWorkModule: function (moduleId) {
-            if (!moduleId || firedWorkModules.has(moduleId)) return;
-            firedWorkModules.add(moduleId);
-            sendPixelCustom('WorkModuleSelect', { module_id: moduleId });
-          }
-        };
-      })();
+    // Carregamento opcional de GA4 / Clarity caso o usuário também preencha no futuro
+    (function loadOptionalAnalytics() {
+      const cfg = window.ALM_ANALYTICS_CONFIG || {};
+      if (cfg.ga4MeasurementId) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', cfg.ga4MeasurementId, { send_page_view: true });
+        const gs = document.createElement('script');
+        gs.async = true;
+        gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4MeasurementId);
+        document.head.appendChild(gs);
+      }
+      if (cfg.clarityProjectId) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', cfg.clarityProjectId);
+      }
     })();
+
+    // Seletor de ciclo dos planos (Mensal / Trimestral / Anual)
+    const billingBtns = document.querySelectorAll('.billing-btn');
+    const plansGridEl = document.querySelector('.plans-grid');
+    const periodMap = { monthly: '/mês', quarterly: '/trimestre', annual: '/ano' };
+    const subnoteMap = {
+      essencial: {
+        monthly: 'Trim. R$ 247 (R$ 82/mês) · Anual R$ 797 (R$ 66/mês)',
+        quarterly: 'Equivalente a R$ 82/mês · economize ~15%',
+        annual: 'Equivalente a R$ 66/mês · economize ~32%'
+      },
+      pro: {
+        monthly: 'Trim. R$ 497 (R$ 165/mês) · Anual R$ 1.597 (R$ 133/mês)',
+        quarterly: 'Equivalente a R$ 165/mês · economize ~16%',
+        annual: 'Equivalente a R$ 133/mês · economize ~32%'
+      },
+      escala: {
+        monthly: 'Trim. R$ 997 (R$ 332/mês) · Anual R$ 3.197 (R$ 266/mês)',
+        quarterly: 'Equivalente a R$ 332/mês · economize ~16%',
+        annual: 'Equivalente a R$ 266/mês · economize ~33%'
+      }
+    };
+
+    function applyBillingCycle(cycle, isUserClick) {
+      if (!periodMap[cycle]) return;
+      currentCycle = cycle;
+      billingBtns.forEach((b) => {
+        const active = b.getAttribute('data-cycle') === cycle;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (plansGridEl) plansGridEl.setAttribute('data-active-cycle', cycle);
+
+      document.querySelectorAll('.plan-amount').forEach((amt) => {
+        const plan = amt.getAttribute('data-plan');
+        const nextPrice = amt.getAttribute('data-' + cycle);
+        if (isUserClick) {
+          amt.style.opacity = '0.35';
+          setTimeout(() => {
+            amt.textContent = nextPrice;
+            amt.style.opacity = '1';
+          }, 110);
+        } else {
+          amt.textContent = nextPrice;
+        }
+        const per = document.querySelector('[data-period-for="' + plan + '"]');
+        const sub = document.querySelector('[data-subnote-for="' + plan + '"]');
+        if (per) per.textContent = periodMap[cycle];
+        if (sub && subnoteMap[plan]) sub.textContent = subnoteMap[plan][cycle];
+      });
+
+      refreshAllCheckoutLinks(cycle);
+      if (isUserClick) {
+        sendPixelCustom('CycleSelect', { cycle: cycle });
+        sendControlTrack('cycle_select', { label: 'cycle_' + cycle, billing_cycle: cycle }, false);
+      }
+    }
+
+    billingBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyBillingCycle(btn.getAttribute('data-cycle'), true);
+      });
+    });
+
+    const initialAttr = getAttribution();
+    if (initialAttr.cycle && periodMap[initialAttr.cycle]) {
+      applyBillingCycle(initialAttr.cycle, false);
+    } else {
+      refreshAllCheckoutLinks(currentCycle);
+    }
+
+    // 1) PageView (Pixel + CAPI + Mini Clarity)
+    sendDualMetaEvent('PageView', {
+      content_name: 'ALM AI LP V6',
+      content_category: 'saas'
+    }, true, false);
+    sendControlTrack('pageview', { label: 'lp_v6_open' }, false);
+
+    // 2) ViewContent quando #planos entra em foco (mobile-safe threshold 0.25)
+    const plansEl = document.getElementById('planos');
+    if (plansEl && 'IntersectionObserver' in window) {
+      let viewTimer = null;
+      const plansObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (firedViewContent) return;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+            if (!viewTimer) {
+              viewTimer = setTimeout(() => {
+                if (firedViewContent) return;
+                firedViewContent = true;
+                const vcData = {
+                  content_name: 'Planos ALM AI V6',
+                  content_category: 'saas_plan',
+                  content_type: 'product',
+                  content_ids: ['alm_ai_essencial', 'alm_ai_pro', 'alm_ai_escala']
+                };
+                sendDualMetaEvent('ViewContent', vcData, true, false);
+                sendControlTrack('view_plans', { label: 'section_planos', billing_cycle: currentCycle }, false);
+                plansObserver.disconnect();
+              }, 800);
+            }
+          } else if (viewTimer) {
+            clearTimeout(viewTimer);
+            viewTimer = null;
+          }
+        });
+      }, { threshold: [0.25] });
+      plansObserver.observe(plansEl);
+    }
+
+    // 3) Cliques nos CTAs de Checkout (Planos)
+    document.querySelectorAll('[data-signup-cta]').forEach((cta) => {
+      const planKey = cta.getAttribute('data-plan-key') || 'essencial';
+      const ctaLocation = cta.getAttribute('data-cta-location') || 'plan_card';
+      const refresh = () => {
+        cta.setAttribute('href', buildCheckoutUrl(planKey, currentCycle));
+      };
+      cta.addEventListener('pointerdown', refresh, { passive: true });
+      cta.addEventListener('touchstart', refresh, { passive: true });
+      cta.addEventListener('click', () => {
+        refresh();
+        const planInfo = PLAN_CATALOG[planKey] || PLAN_CATALOG.essencial;
+        const price = planInfo.prices[currentCycle] || planInfo.prices.monthly;
+        const signupData = {
+          plan: planKey,
+          cycle: currentCycle,
+          content_name: planInfo.name,
+          content_ids: [planInfo.id],
+          content_type: 'product',
+          content_category: 'saas_subscription',
+          plan_monthly_price: price,
+          cta_location: ctaLocation
+        };
+        sendDualMetaEvent('SignupStart', signupData, false, true);
+        sendControlTrack('checkout_click', {
+          label: ctaLocation + '_' + currentCycle,
+          plan_code: planKey,
+          billing_cycle: currentCycle,
+          target_url: cta.getAttribute('href') || ''
+        }, true);
+      });
+    });
+
+    // 4) Tempo real de permanência (heartbeat a cada 10s ativo + pagehide/visibilitychange)
+    const TIME_MILESTONES = [15, 30, 60, 120];
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      engagedSeconds += 1;
+      TIME_MILESTONES.forEach((sec) => {
+        if (engagedSeconds >= sec && !firedTime.has(sec)) {
+          firedTime.add(sec);
+          sendPixelCustom('TimeOnPage', { seconds: sec });
+        }
+      });
+      if (engagedSeconds - lastHeartbeatSentAt >= 10) {
+        lastHeartbeatSentAt = engagedSeconds;
+        sendControlTrack('heartbeat', { label: 'engaged_' + engagedSeconds + 's' }, false);
+      }
+    }, 1000);
+
+    // 5) Profundidade de scroll (25%, 50%, 75%, 100%)
+    const SCROLL_MILESTONES = [25, 50, 75, 100];
+    function checkScrollDepth() {
+      const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
+      if (pct > maxScrollPct) maxScrollPct = pct;
+      SCROLL_MILESTONES.forEach((m) => {
+        if (pct >= m && !firedScroll.has(m)) {
+          firedScroll.add(m);
+          sendPixelCustom('ScrollDepth', { percent: m });
+          sendControlTrack('scroll', { label: 'scroll_' + m, scroll_pct: m }, false);
+        }
+      });
+    }
+    window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+    // 6) Rastreamento de cliques gerais em CTAs e botões da LP
+    document.addEventListener('click', (ev) => {
+      const target = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+      if (!target || target.hasAttribute('data-signup-cta') || target.classList.contains('billing-btn') || target.classList.contains('faq-trigger') || target.id === 'pause-ia-btn' || target.id === 'open-video-demo-btn' || target.id === 'close-video-demo-btn' || target.classList.contains('gc-step-dot')) return;
+      const label = (target.getAttribute('data-track-label') || target.getAttribute('data-cta') || target.id || target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 64);
+      const href = target.tagName === 'A' ? (target.getAttribute('href') || '').slice(0, 140) : '';
+      if (!label) return;
+      sendPixelCustom('ButtonClick', { button_label: label, button_target: href || 'ui_action' });
+      sendControlTrack('cta_click', { label: label, target_url: href }, false);
+    }, { passive: true });
+
+    // 7) Flush final na saída (visibilitychange + pagehide)
+    function flushExit() {
+      if (exitFlushed) return;
+      exitFlushed = true;
+      sendControlTrack('page_exit', { label: 'exit_' + engagedSeconds + 's_' + maxScrollPct + 'pct' }, true);
+    }
+    window.addEventListener('pagehide', flushExit);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        sendControlTrack('heartbeat', { label: 'hidden_' + engagedSeconds + 's' }, true);
+      }
+    });
+
+    window.ALMTracking = {
+      trackFaqOpen: function (faqId) {
+        if (!faqId || firedFaq.has(faqId)) return;
+        firedFaq.add(faqId);
+        sendPixelCustom('FAQOpen', { faq_id: faqId });
+        sendControlTrack('faq_open', { label: faqId }, false);
+      },
+      trackVideoOpen: function () {
+        sendPixelCustom('VideoDemoOpen', { video: 'demo_1min' });
+        sendControlTrack('video_open', { label: 'demo_1min' }, false);
+      },
+      trackControlEvent: function (type, label) {
+        sendControlTrack(type, { label: label || type }, false);
+      }
+    };
+  })();
+})();

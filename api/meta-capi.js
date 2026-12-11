@@ -15,7 +15,9 @@ const ALLOWED_EVENTS = new Set([
   'SimulatorStart',
   'SimulatorComplete',
   'FAQOpen',
-  'WorkModuleSelect'
+  'WorkModuleSelect',
+  'VideoDemoOpen',
+  'CycleSelect'
 ]);
 
 const ALLOWED_CUSTOM_KEYS = new Set([
@@ -26,11 +28,13 @@ const ALLOWED_CUSTOM_KEYS = new Set([
   'currency',
   'value',
   'plan',
+  'cycle',
   'plan_monthly_price',
   'cta_location',
   'scenario',
   'faq_id',
   'module_id',
+  'video',
   'utm_source',
   'utm_medium',
   'utm_campaign',
@@ -77,7 +81,6 @@ function sanitizeUrl(rawUrl) {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return undefined;
-    // Strip potential PII keys if accidentally present
     for (const key of ['email', 'em', 'phone', 'ph', 'token', 'access_token']) {
       parsed.searchParams.delete(key);
     }
@@ -179,7 +182,7 @@ module.exports = async function handler(req, res) {
   const almSid = sanitizeString(body.alm_sid, 120);
   const customData = sanitizeCustomData(body.custom_data);
 
-  // Enforce semantic rule: SignupStart never sends conversion revenue value
+  // Regra semântica: SignupStart nunca envia valor monetário de conversão
   if (eventName === 'SignupStart' && customData && 'value' in customData) {
     delete customData.value;
     delete customData.currency;
