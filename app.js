@@ -236,6 +236,17 @@
 
   let activeTabIdx = 0;
 
+  function centerTabButton(btn) {
+    if (!tabsBarEl || !btn) return;
+    try {
+      const targetLeft = Math.max(0, btn.offsetLeft - (tabsBarEl.clientWidth - btn.offsetWidth) / 2);
+      tabsBarEl.scrollTo({
+        left: targetLeft,
+        behavior: REDUCED_MOTION ? 'auto' : 'smooth'
+      });
+    } catch {}
+  }
+
   function activateTab(idx, isUserAction) {
     const safeIdx = ((idx % tabMeta.length) + tabMeta.length) % tabMeta.length;
     activeTabIdx = safeIdx;
@@ -243,14 +254,14 @@
       const active = i === safeIdx;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
-      if (active && isUserAction && btn.scrollIntoView) {
-        try {
-          btn.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-        } catch {}
+      if (active && isUserAction) {
+        centerTabButton(btn);
       }
     });
     tabPanels.forEach((panel, i) => {
-      panel.classList.toggle('active', i === safeIdx);
+      const active = i === safeIdx;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
     });
     if (stageCounterEl) {
       stageCounterEl.textContent = (safeIdx + 1) + ' / ' + tabMeta.length + ' · ' + tabMeta[safeIdx].label;
@@ -260,12 +271,26 @@
     }
   }
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.getAttribute('data-tab-idx'), 10) || 0;
-      activateTab(idx, true);
-    });
+  // Sincroniza estado inicial hidden/active dos painéis
+  tabPanels.forEach((panel, i) => {
+    panel.hidden = i !== activeTabIdx;
   });
+
+  if (tabsBarEl) {
+    tabsBarEl.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('.tab-pill') : null;
+      if (!btn) return;
+      const idx = parseInt(btn.getAttribute('data-tab-idx'), 10);
+      if (!Number.isNaN(idx)) activateTab(idx, true);
+    });
+  } else {
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-tab-idx'), 10) || 0;
+        activateTab(idx, true);
+      });
+    });
+  }
   if (stagePrevBtn) stagePrevBtn.addEventListener('click', () => activateTab(activeTabIdx - 1, true));
   if (stageNextBtn) stageNextBtn.addEventListener('click', () => activateTab(activeTabIdx + 1, true));
 
@@ -275,22 +300,25 @@
       tabsWrapEl.classList.toggle('has-right-fade', !atEnd);
     };
     tabsBarEl.addEventListener('scroll', updateTabsMask, { passive: true });
+    window.addEventListener('resize', updateTabsMask, { passive: true });
     updateTabsMask();
   }
 
   if (showcaseStageEl) {
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchStartedOnControl = false;
     showcaseStageEl.addEventListener('touchstart', (e) => {
       if (!e.touches || !e.touches[0]) return;
+      touchStartedOnControl = !!(e.target && e.target.closest && e.target.closest('button, a, input, select, textarea'));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
     showcaseStageEl.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
+      if (touchStartedOnControl || !e.changedTouches || !e.changedTouches[0]) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
         activateTab(dx < 0 ? activeTabIdx + 1 : activeTabIdx - 1, true);
       }
     }, { passive: true });
@@ -780,19 +808,21 @@
     }
   }
 
-  document.querySelectorAll('.wa-prompt-btn[data-sim-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tabKey = btn.getAttribute('data-sim-tab');
-      const promptKey = btn.getAttribute('data-sim-prompt');
-      runMiniSimulation(tabKey, promptKey, btn);
+  if (showcaseStageEl) {
+    showcaseStageEl.addEventListener('click', (e) => {
+      const promptBtn = e.target && e.target.closest ? e.target.closest('.wa-prompt-btn[data-sim-tab]') : null;
+      if (promptBtn) {
+        const tabKey = promptBtn.getAttribute('data-sim-tab');
+        const promptKey = promptBtn.getAttribute('data-sim-prompt');
+        runMiniSimulation(tabKey, promptKey, promptBtn);
+        return;
+      }
+      const resetBtn = e.target && e.target.closest ? e.target.closest('[data-sim-reset]') : null;
+      if (resetBtn) {
+        resetMiniSimulation(resetBtn.getAttribute('data-sim-reset'));
+      }
     });
-  });
-
-  document.querySelectorAll('[data-sim-reset]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      resetMiniSimulation(btn.getAttribute('data-sim-reset'));
-    });
-  });
+  }
 
   /* ============================================================================
    * 4. BLOCO 4 · CARROSSEL SCROLL-SNAP NAS 3 CENAS (MOBILE)
@@ -1225,7 +1255,7 @@
       }
     })();
 
-    // Seletor de ciclo dos planos com Price Slot Flip
+    // Seletor de ciclo dos planos blindado contra race condition no Price Flip
     const billingSwitchEl = document.getElementById('billing-switch');
     const billingBtns = document.querySelectorAll('.billing-btn');
     const plansGridEl = document.querySelector('.plans-grid');
@@ -1233,24 +1263,26 @@
     const periodMap = { monthly: '/mês', quarterly: '/trimestre', annual: '/ano' };
     const subnoteMap = {
       essencial: {
-        monthly: 'Trim. R$ 247 (R$ 82/mês) · Anual R$ 797 (R$ 66/mês)',
-        quarterly: 'Equivalente a R$ 82/mês · economize ~16%',
-        annual: 'Equivalente a R$ 66/mês · economize ~33%'
+        monthly: 'Cobrança mensal de R$ 97 · sem fidelidade',
+        quarterly: 'Cobrança trimestral · equivale a R$ 82/mês (-16%)',
+        annual: 'Cobrança anual · equivale a R$ 66/mês (-33%)'
       },
       pro: {
-        monthly: 'Trim. R$ 497 (R$ 165/mês) · Anual R$ 1.597 (R$ 133/mês)',
-        quarterly: 'Equivalente a R$ 165/mês · economize ~16%',
-        annual: 'Equivalente a R$ 133/mês · economize ~33%'
+        monthly: 'Cobrança mensal de R$ 197 · sem fidelidade',
+        quarterly: 'Cobrança trimestral · equivale a R$ 165/mês (-16%)',
+        annual: 'Cobrança anual · equivale a R$ 133/mês (-33%)'
       },
       escala: {
-        monthly: 'Trim. R$ 997 (R$ 332/mês) · Anual R$ 3.197 (R$ 266/mês)',
-        quarterly: 'Equivalente a R$ 332/mês · economize ~16%',
-        annual: 'Equivalente a R$ 266/mês · economize ~33%'
+        monthly: 'Cobrança mensal de R$ 397 · sem fidelidade',
+        quarterly: 'Cobrança trimestral · equivale a R$ 332/mês (-16%)',
+        annual: 'Cobrança anual · equivale a R$ 266/mês (-33%)'
       }
     };
+    const priceFlipTimers = {};
 
     function applyBillingCycle(cycle, isUserClick) {
       if (!periodMap[cycle]) return;
+      const cycleChanged = currentCycle !== cycle;
       currentCycle = cycle;
       if (billingSwitchEl) {
         billingSwitchEl.setAttribute('data-active-index', cycleIndexMap[cycle] || '0');
@@ -1265,22 +1297,39 @@
       document.querySelectorAll('.plan-amount').forEach((amt) => {
         const plan = amt.getAttribute('data-plan');
         const nextPrice = amt.getAttribute('data-' + cycle);
-        if (isUserClick && !REDUCED_MOTION) {
+        const per = document.querySelector('[data-period-for="' + plan + '"]');
+        const sub = document.querySelector('[data-subnote-for="' + plan + '"]');
+
+        if (priceFlipTimers[plan]) {
+          clearTimeout(priceFlipTimers[plan]);
+          priceFlipTimers[plan] = null;
+        }
+        amt.classList.remove('flip-out', 'flip-in');
+
+        const commitPlanValues = () => {
+          if (currentCycle !== cycle) return;
+          amt.textContent = nextPrice;
+          if (per) per.textContent = periodMap[cycle];
+          if (sub && subnoteMap[plan]) sub.textContent = subnoteMap[plan][cycle];
+        };
+
+        if (isUserClick && cycleChanged && !REDUCED_MOTION) {
           amt.classList.add('flip-out');
-          setTimeout(() => {
-            amt.textContent = nextPrice;
+          priceFlipTimers[plan] = setTimeout(() => {
+            priceFlipTimers[plan] = null;
+            if (currentCycle !== cycle) {
+              amt.classList.remove('flip-out', 'flip-in');
+              return;
+            }
+            commitPlanValues();
             amt.classList.remove('flip-out');
             amt.classList.add('flip-in');
             void amt.offsetWidth;
             amt.classList.remove('flip-in');
-          }, 120);
+          }, 95);
         } else {
-          amt.textContent = nextPrice;
+          commitPlanValues();
         }
-        const per = document.querySelector('[data-period-for="' + plan + '"]');
-        const sub = document.querySelector('[data-subnote-for="' + plan + '"]');
-        if (per) per.textContent = periodMap[cycle];
-        if (sub && subnoteMap[plan]) sub.textContent = subnoteMap[plan][cycle];
       });
 
       refreshAllCheckoutLinks(cycle);
@@ -1290,17 +1339,25 @@
       }
     }
 
-    billingBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
+    if (billingSwitchEl) {
+      billingSwitchEl.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('.billing-btn') : null;
+        if (!btn) return;
         applyBillingCycle(btn.getAttribute('data-cycle'), true);
       });
-    });
+    } else {
+      billingBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyBillingCycle(btn.getAttribute('data-cycle'), true);
+        });
+      });
+    }
 
     const initialAttr = getAttribution();
     if (initialAttr.cycle && periodMap[initialAttr.cycle]) {
       applyBillingCycle(initialAttr.cycle, false);
     } else {
-      refreshAllCheckoutLinks(currentCycle);
+      applyBillingCycle(currentCycle, false);
     }
 
     // 1) PageView (Pixel + CAPI + Mini Clarity)
