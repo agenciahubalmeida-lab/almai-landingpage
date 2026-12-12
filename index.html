@@ -1984,7 +1984,7 @@
       border-top: var(--line-light);
     }
 
-    /* ================= BLOCO 6 · PLANOS (NOVA GRADE) ================= */
+    /* ================= BLOCO 6 · PLANOS V7.6 (ABAS MOBILE + FAIXA DINÂMICA + COMPARATIVO) ================= */
     .plans-section {
       background: var(--papel-soft);
       padding: 60px 0;
@@ -1992,7 +1992,7 @@
       border-bottom: var(--line-light);
     }
     .plans-head {
-      max-width: 680px;
+      max-width: 720px;
       margin-bottom: 22px;
     }
 
@@ -2003,7 +2003,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .billing-switch {
       position: relative;
@@ -2011,13 +2011,12 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       padding: 4px;
       border-radius: 16px;
       background: var(--papel-warm);
       border: var(--line-light);
     }
-
     .billing-btn {
       position: relative;
       z-index: 1;
@@ -2073,97 +2072,29 @@
     }
     .billing-badge.blue { background: var(--azul); color: var(--papel); }
 
-    /* Value Stack Compacto (Chips Desktop / Acordeão Mobile) */
-    .vs-wrap {
-      background: var(--papel-pure);
-      border: var(--line-light);
-      border-radius: 16px;
-      margin-bottom: 22px;
-      overflow: hidden;
-    }
-    .vs-toggle {
+    /* Abas Mobile de Planos (ocultas no desktop >= 768px) */
+    .plan-tabs-mobile {
       display: none;
-      width: 100%;
-      height: 44px;
-      padding: 0 14px;
-      border: none;
-      background: transparent;
-      color: var(--tinta);
-      font-size: 12.5px;
-      font-weight: 700;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .vs-toggle-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .vs-toggle-arrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--azul);
-      transition: transform 240ms var(--ease-out-expo);
-    }
-    .vs-wrap.is-open .vs-toggle-arrow { transform: rotate(180deg); }
-    .vs-panel { display: block; }
-    .vs-desk-head {
-      padding: 13px 18px 0;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--azul);
-    }
-    .vs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 18px;
-      padding: 12px 18px 16px;
-    }
-    .vs-chip {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--tinta-soft);
-    }
-    .vs-chip strong { color: var(--tinta); font-weight: 700; }
-    .vs-chip.is-wide { grid-column: 1 / -1; }
-    .vs-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(31, 79, 216, 0.12);
-      color: var(--azul);
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
     }
 
-    /* Cards de Planos */
+    /* Cards de Planos (3 lado a lado no desktop >= 768px) */
     .plans-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       align-items: stretch;
     }
     .plan-card {
       background: var(--papel);
       border: var(--line-light);
       border-radius: 22px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
+      min-width: 0;
     }
     .plan-card.featured {
       background: var(--papel-pure);
@@ -2197,17 +2128,56 @@
     }
     .plan-badge.hot { background: var(--azul); color: var(--papel); }
     .plan-badge.soft { background: var(--papel-warm); color: var(--tinta); }
-    .plan-badge.dark { background: rgba(242, 106, 27, 0.22); color: #FDBA74; }
+    .plan-badge.dark { background: rgba(242, 106, 27, 0.24); color: #FDBA74; }
     .plan-desc {
-      font-size: 13.5px;
+      font-size: 13.4px;
       color: var(--tinta-soft);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.38;
     }
-    .plan-card.dark-tier .plan-desc { color: rgba(239, 230, 210, 0.78); }
+    .plan-card.dark-tier .plan-desc { color: rgba(239, 230, 210, 0.80); }
 
+    /* 3 Pílulas de Escala dentro do Card */
+    .plan-scale-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .scale-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--papel-warm);
+      border: 1px solid rgba(17, 17, 17, 0.10);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--tinta);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .plan-card.featured .scale-pill {
+      background: rgba(31, 79, 216, 0.09);
+      border-color: rgba(31, 79, 216, 0.24);
+      color: var(--azul);
+    }
+    .plan-card.dark-tier .scale-pill {
+      background: rgba(239, 230, 210, 0.10);
+      border-color: rgba(239, 230, 210, 0.20);
+      color: var(--papel);
+    }
+    .plan-card.dark-tier .scale-pill.is-accent {
+      background: rgba(242, 106, 27, 0.20);
+      border-color: rgba(242, 106, 27, 0.45);
+      color: #FDBA74;
+    }
+
+    /* Bloco de Preço + Faixa Dinâmica do Ciclo */
     .plan-price-wrap {
-      padding: 12px 0;
+      padding: 12px 0 14px;
       border-top: var(--line-light);
       border-bottom: var(--line-light);
       margin-bottom: 14px;
@@ -2257,24 +2227,136 @@
     .plan-subnote {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      line-height: 1.4;
+      line-height: 1.35;
       color: var(--tinta-soft);
-      margin-top: 6px;
+      margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }
-    .plan-card.dark-tier .plan-subnote { color: rgba(239, 230, 210, 0.80); }
+    .plan-card.dark-tier .plan-subnote { color: rgba(239, 230, 210, 0.78); }
+
+    /* Faixa Dinâmica do Ciclo dentro do Card */
+    .plan-cycle-band {
+      margin-top: 11px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(17, 17, 17, 0.045);
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+    .plan-cycle-band[data-cycle-tone="quarterly"] {
+      background: rgba(242, 106, 27, 0.11);
+      border-color: rgba(242, 106, 27, 0.36);
+    }
+    .plan-cycle-band[data-cycle-tone="annual"] {
+      background: rgba(31, 79, 216, 0.09);
+      border-color: rgba(31, 79, 216, 0.34);
+    }
+    .plan-card.dark-tier .plan-cycle-band {
+      background: rgba(239, 230, 210, 0.07);
+      border-color: rgba(239, 230, 210, 0.16);
+    }
+    .plan-card.dark-tier .plan-cycle-band[data-cycle-tone="quarterly"] {
+      background: rgba(242, 106, 27, 0.18);
+      border-color: rgba(242, 106, 27, 0.48);
+    }
+    .plan-card.dark-tier .plan-cycle-band[data-cycle-tone="annual"] {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.44);
+    }
+    .cycle-band-headline {
+      font-size: 12.2px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--tinta);
+      margin-bottom: 6px;
+    }
+    .plan-cycle-band[data-cycle-tone="quarterly"] .cycle-band-headline { color: #B44108; }
+    .plan-cycle-band[data-cycle-tone="annual"] .cycle-band-headline { color: var(--azul); }
+    .plan-card.dark-tier .cycle-band-headline { color: var(--papel); }
+    .plan-card.dark-tier .plan-cycle-band[data-cycle-tone="quarterly"] .cycle-band-headline { color: #FDBA74; }
+    .plan-card.dark-tier .plan-cycle-band[data-cycle-tone="annual"] .cycle-band-headline { color: var(--verde-vivo); }
+
+    .cycle-band-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cycle-band-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11.4px;
+      line-height: 1.35;
+      color: var(--tinta-soft);
+    }
+    .plan-card.dark-tier .cycle-band-items li { color: rgba(239, 230, 210, 0.84); }
+    .cycle-band-items .cb-dot {
+      color: var(--azul);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .plan-cycle-band[data-cycle-tone="quarterly"] .cb-dot { color: var(--laranja); }
+    .plan-card.dark-tier .cb-dot { color: var(--verde-vivo); }
+    .plan-card.dark-tier .plan-cycle-band[data-cycle-tone="quarterly"] .cb-dot { color: #FDBA74; }
+
+    /* Bloco "O que você consegue rodar aqui" */
+    .plan-usecase {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--papel-soft);
+      border: 1px solid rgba(17, 17, 17, 0.09);
+      margin-bottom: 14px;
+    }
+    .plan-card.featured .plan-usecase {
+      background: rgba(31, 79, 216, 0.055);
+      border-color: rgba(31, 79, 216, 0.16);
+    }
+    .plan-card.dark-tier .plan-usecase {
+      background: rgba(239, 230, 210, 0.055);
+      border-color: rgba(239, 230, 210, 0.13);
+    }
+    .plan-usecase-label {
+      font-family: var(--font-mono);
+      font-size: 9.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+    .plan-card.dark-tier .plan-usecase-label { color: #FDBA74; }
+    .plan-usecase p {
+      font-size: 12.6px;
+      line-height: 1.44;
+      color: var(--tinta-soft);
+    }
+    .plan-usecase strong { color: var(--tinta); font-weight: 700; }
+    .plan-card.dark-tier .plan-usecase p { color: rgba(239, 230, 210, 0.82); }
+    .plan-card.dark-tier .plan-usecase strong { color: var(--papel); }
+
+    .plan-list-title {
+      font-family: var(--font-mono);
+      font-size: 9.4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--tinta-soft);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .plan-card.dark-tier .plan-list-title { color: rgba(239, 230, 210, 0.68); }
 
     .plan-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
     .plan-list li {
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      font-size: 13.3px;
+      font-size: 13px;
       line-height: 1.4;
     }
     .plan-list .ck {
@@ -2285,6 +2367,11 @@
     }
     .plan-card.dark-tier .plan-list .ck { color: var(--verde-vivo); }
 
+    .plan-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
     .plan-cta {
       display: inline-flex;
       align-items: center;
@@ -2295,6 +2382,7 @@
       font-size: 13.8px;
       font-weight: 700;
       text-decoration: none;
+      touch-action: manipulation;
       transition: transform 220ms var(--ease-out-expo), background-color 200ms ease;
     }
     .plan-cta:hover { transform: translateY(-2px); }
@@ -2311,6 +2399,186 @@
     .plan-cta.paper {
       background: var(--papel);
       color: var(--tinta);
+    }
+    .plan-cta-micro {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      color: var(--tinta-soft);
+      line-height: 1.3;
+    }
+    .plan-card.dark-tier .plan-cta-micro { color: rgba(239, 230, 210, 0.72); }
+
+    /* Bloco Compacto · Incluso em Todos os Planos (11 itens) */
+    .vs-wrap {
+      background: var(--papel-pure);
+      border: var(--line-light);
+      border-radius: 18px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .vs-toggle {
+      display: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--tinta);
+      font-size: 13px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vs-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .vs-toggle-arrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--azul);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 240ms var(--ease-out-expo);
+    }
+    .vs-wrap.is-open .vs-toggle-arrow { transform: rotate(180deg); }
+    .vs-panel { display: block; }
+    .vs-desk-head {
+      padding: 16px 20px 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+    .vs-desk-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--azul);
+    }
+    .vs-desk-sub {
+      font-size: 12.8px;
+      color: var(--tinta-soft);
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px 16px;
+      padding: 12px 20px 18px;
+    }
+    .vs-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: var(--tinta-soft);
+    }
+    .vs-chip strong { color: var(--tinta); font-weight: 700; }
+    .vs-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(31, 79, 216, 0.12);
+      color: var(--azul);
+      font-size: 9.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Mini-Comparativo Enxuto (6 Linhas · Essencial x Pro x Escala) */
+    .compare-plans-card {
+      background: var(--papel-pure);
+      border: var(--line-light);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .compare-plans-head {
+      padding: 16px 20px 12px;
+      border-bottom: var(--line-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .compare-plans-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--tinta);
+      letter-spacing: -0.01em;
+    }
+    .compare-plans-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--azul);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 11px 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      font-size: 12.6px;
+      line-height: 1.32;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+      width: 34%;
+      font-weight: 700;
+      color: var(--tinta);
+    }
+    .compare-table thead th {
+      background: var(--papel);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--tinta);
+    }
+    .compare-table th.col-pro,
+    .compare-table td.col-pro {
+      background: rgba(31, 79, 216, 0.075);
+      color: var(--tinta);
+      font-weight: 700;
+    }
+    .compare-table thead th.col-pro {
+      background: var(--azul);
+      color: var(--papel);
+    }
+    .compare-table td.cell-muted {
+      color: var(--neg-muted);
+      font-weight: 600;
+    }
+    .compare-table td.cell-yes {
+      color: var(--verde-light);
+      font-weight: 700;
+    }
+    .compare-table td.col-pro.cell-yes {
+      color: var(--azul);
     }
 
     /* Garantia Compacta */
@@ -2548,15 +2816,94 @@
       .closing-card { flex-direction: column; align-items: flex-start; }
       .closing-cta-col { width: 100%; align-items: flex-start; }
       .closing-trust { text-align: left; }
+      .plans-grid { gap: 12px; }
+      .plan-card { padding: 18px 16px; }
+      .vs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 899px) {
       .compare-desktop-grid { display: none; }
       .compare-mobile-wrap { display: block; }
       .tab-panel { grid-template-columns: 1fr; gap: 16px; }
-      .plans-grid { grid-template-columns: 1fr; }
       .guarantee-card { grid-template-columns: 52px 1fr; }
       .guarantee-pill { display: none; }
+    }
+
+    /* Mobile Planos <= 767px: Abas fixas horizontais (Essencial | Pro ★ | Escala) + 1 card ativo */
+    @media (max-width: 767px) {
+      .plan-tabs-mobile {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .plan-tab-btn {
+        position: relative;
+        min-width: 0;
+        min-height: 58px;
+        padding: 8px 5px;
+        border-radius: 14px;
+        border: 1.5px solid rgba(17, 17, 17, 0.14);
+        background: var(--papel-pure);
+        color: var(--tinta);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        text-align: center;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 140ms ease;
+      }
+      .plan-tab-btn > * { pointer-events: none; }
+      .plan-tab-btn:active { transform: scale(0.98); }
+      .plan-tab-name {
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      .plan-tab-meta {
+        font-family: var(--font-mono);
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--tinta-soft);
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .plan-tab-btn.active {
+        background: var(--azul);
+        border-color: var(--azul);
+        color: var(--papel);
+        box-shadow: 0 8px 20px rgba(31, 79, 216, 0.28);
+      }
+      .plan-tab-btn.active .plan-tab-meta {
+        color: #DBEAFE;
+      }
+      .plan-tab-btn[data-plan-tab="escala"].active {
+        background: var(--tinta);
+        border-color: var(--tinta);
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.26);
+      }
+      .plan-tab-btn[data-plan-tab="escala"].active .plan-tab-meta {
+        color: #FDBA74;
+      }
+
+      .plans-grid {
+        display: block;
+        margin-bottom: 18px;
+      }
+      .plans-grid .plan-card {
+        display: none;
+      }
+      .plans-grid .plan-card.is-mobile-active {
+        display: flex;
+        animation: tabPanelIn 220ms ease-out both;
+      }
+
       .vs-toggle { display: flex; }
       .vs-desk-head { display: none; }
       .vs-panel {
@@ -2569,11 +2916,30 @@
       .vs-grid {
         grid-template-columns: 1fr;
         gap: 9px;
-        padding: 10px 14px 14px;
+        padding: 12px 14px 16px;
         border-top: var(--line-light);
       }
       .vs-chip { font-size: 12.4px; }
-      .vs-chip.is-wide { grid-column: auto; }
+
+      .compare-plans-head {
+        padding: 13px 14px 10px;
+      }
+      .compare-plans-title { font-size: 14.5px; }
+      .compare-table th,
+      .compare-table td {
+        padding: 9px 5px;
+        font-size: 10.6px;
+        line-height: 1.28;
+      }
+      .compare-table thead th {
+        font-size: 9.2px;
+        padding: 9px 4px;
+      }
+      .compare-table th:first-child,
+      .compare-table td:first-child {
+        width: 34%;
+        padding-left: 10px;
+      }
     }
 
     @media (max-width: 720px) {
@@ -2783,6 +3149,7 @@
 
       /* Bloco 6: Planos Mobile */
       .plans-section { padding: 42px 0; }
+      .billing-wrap { margin-bottom: 10px; }
       .billing-switch { max-width: 100%; gap: 4px; }
       .billing-btn {
         flex-direction: column;
@@ -2792,10 +3159,11 @@
         font-size: 12.2px;
       }
       .billing-badge { font-size: 8.8px; padding: 1.5px 6px; }
-      .plan-card { padding: 20px; gap: 14px; }
+      .plan-card { padding: 18px 16px; gap: 14px; }
       .plan-amount { font-size: 32px; }
       .plan-period { font-size: 11px; }
       .plan-subnote { font-size: 10px; }
+      .scale-pill { font-size: 9.5px; padding: 4px 8px; }
       .guarantee-card { padding: 16px; gap: 12px; }
       .guarantee-seal { width: 50px; height: 50px; }
 
@@ -3524,14 +3892,14 @@
       </div>
     </section>
 
-    <!-- ================= BLOCO 6 · PLANOS (NOVA GRADE OFICIAL) ================= -->
+    <!-- ================= BLOCO 6 · PLANOS V7.6 (ABAS MOBILE + FAIXA DINÂMICA + COMPARATIVO) ================= -->
     <section class="plans-section" id="planos">
       <div class="container">
-        <!-- CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 -->
+        <!-- CAMADA SAZONAL FIM DE ANO: TROCAR EM 28/12 -> H2 PERENE: "De 1 a 10 agentes rodando no seu WhatsApp." -->
         <div class="plans-head reveal">
-          <div class="eyebrow-clean">++ 06 · Planos e valores</div>
-          <h2 class="sec-h2 display">Ative hoje. Entre em 2027 com seu WhatsApp vendendo.</h2>
-          <p class="sec-sub">Acesso imediato no Pix ou cartão, simulador liberado na hora e 7 dias de garantia total.</p>
+          <div class="eyebrow-clean">++ 06 · Planos e escala</div>
+          <h2 class="sec-h2 display">De 1 a 10 agentes. Comece 2027 sem plantão.</h2>
+          <p class="sec-sub">Escolha entre 1, 2 ou até 5 WhatsApps conectados conforme o tamanho da sua operação. Acesso imediato, com garantia de 7 dias.</p>
         </div>
 
         <!-- Seletor de ciclo (Mensal / Trimestral -16% / Anual -33%) -->
@@ -3551,107 +3919,266 @@
           </div>
         </div>
 
-        <!-- Value Stack Claro (7 itens: aberto no desktop, acordeão fechado no mobile) -->
-        <div class="vs-wrap reveal" id="value-stack-wrap">
-          <button type="button" class="vs-toggle" id="value-stack-toggle" aria-expanded="false" aria-controls="value-stack-panel">
-            <span class="vs-toggle-left">
-              <span class="vs-check" aria-hidden="true">✓</span>
-              <span>7 recursos liberados em todos os planos</span>
-            </span>
-            <span class="vs-toggle-arrow" aria-hidden="true">Ver ▾</span>
+        <!-- Abas Mobile de Planos (<= 767px · Pro ★ ativo por padrão na 1ª dobra) -->
+        <div class="plan-tabs-mobile reveal" id="plan-tabs-mobile" role="tablist" aria-label="Escolha o nível do plano">
+          <button type="button" class="plan-tab-btn" role="tab" aria-selected="false" aria-controls="plan-card-essencial" data-plan-tab="essencial">
+            <span class="plan-tab-name">Essencial</span>
+            <span class="plan-tab-meta">1 WPP · 1 IA</span>
           </button>
-          <div class="vs-desk-head">✦ Incluso em todos os planos (7 recursos completos)</div>
-          <div class="vs-panel" id="value-stack-panel">
-            <div class="vs-panel-inner">
-              <div class="vs-grid">
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Atendimento 24h no seu tom:</strong> responde como parte da sua equipe, sem cara de robô.</div></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Leitura de fotos e envio de mídia:</strong> entende imagens recebidas e envia catálogos e PDFs.</div></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Agendamento na Google Agenda:</strong> consulta horários reais e confirma direto no WhatsApp.</div></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>CRM Kanban de 8 etapas:</strong> organiza cada lead do primeiro "oi" até o pagamento.</div></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Memória ativa por cliente:</strong> lembra o que cada pessoa já pediu sem repetir perguntas.</div></div>
-                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Follow-up automático:</strong> retoma orçamentos parados para recuperar vendas esfriadas.</div></div>
-                <div class="vs-chip is-wide"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Simulador Sandbox + pausa em 1 clique:</strong> teste antes de ligar e assuma qualquer chat na hora.</div></div>
-              </div>
-            </div>
-          </div>
+          <button type="button" class="plan-tab-btn active" role="tab" aria-selected="true" aria-controls="plan-card-pro" data-plan-tab="pro">
+            <span class="plan-tab-name">Pro ★</span>
+            <span class="plan-tab-meta">2 WPPs · 3 IAs</span>
+          </button>
+          <button type="button" class="plan-tab-btn" role="tab" aria-selected="false" aria-controls="plan-card-escala" data-plan-tab="escala">
+            <span class="plan-tab-name">Escala</span>
+            <span class="plan-tab-meta">5 WPPs · 10 IAs</span>
+          </button>
         </div>
 
-        <!-- 3 Cartões de Planos na Nova Grade Oficial -->
-        <div class="plans-grid reveal" data-active-cycle="monthly">
-          <!-- Essencial -->
-          <article class="plan-card featured" data-plan-card="essencial">
+        <!-- 3 Cartões de Planos na Nova Grade Oficial (Desktop: 3 lado a lado · Mobile: 1 ativo por aba) -->
+        <div class="plans-grid reveal" id="plans-grid" data-active-cycle="monthly" data-active-plan="pro">
+          <!-- PLANO 1 · ESSENCIAL -->
+          <article class="plan-card" id="plan-card-essencial" data-plan-card="essencial">
             <div>
               <div class="plan-top-row">
                 <h3 class="plan-name display">Essencial</h3>
-                <span class="plan-badge hot">Mais escolhido</span>
+                <span class="plan-badge soft">Para começar</span>
               </div>
-              <p class="plan-desc">Ideal para autônomos, clínicas, lojas e negócios que querem <strong style="color:var(--tinta);">1 WhatsApp atendendo, agendando e vendendo 24h</strong> sem deixar nenhum cliente esperando.</p>
+              <p class="plan-desc">Para começar com 1 WhatsApp atendendo e vendendo 24h.</p>
+
+              <div class="plan-scale-pills" aria-label="Escala do plano Essencial">
+                <span class="scale-pill">1 WhatsApp</span>
+                <span class="scale-pill">1 Agente de IA</span>
+                <span class="scale-pill">Até 3 usuários</span>
+              </div>
+
               <div class="plan-price-wrap">
                 <div class="plan-price-line">
                   <span class="plan-currency">R$</span>
                   <span class="plan-amount display" data-plan="essencial" data-monthly="97" data-quarterly="247" data-annual="797">97</span>
                   <span class="plan-period" data-period-for="essencial">/mês</span>
                 </div>
-                <div class="plan-subnote" data-subnote-for="essencial">Cobrança mensal de R$ 97 · sem fidelidade</div>
+                <div class="plan-subnote" data-subnote-for="essencial">Cobrança mensal · R$ 97/mês</div>
+
+                <div class="plan-cycle-band" data-cycle-band-for="essencial" data-cycle-tone="monthly">
+                  <div class="cycle-band-headline" data-cycle-headline-for="essencial">Entrada leve, sem fidelidade</div>
+                  <ul class="cycle-band-items" data-cycle-items-for="essencial">
+                    <li><span class="cb-dot" aria-hidden="true">✦</span><span>Cancele em 1 clique direto no painel quando quiser</span></li>
+                    <li><span class="cb-dot" aria-hidden="true">✦</span><span>Acesso imediato após o pagamento + garantia de 7 dias</span></li>
+                  </ul>
+                </div>
               </div>
+
+              <div class="plan-usecase">
+                <div class="plan-usecase-label">O que você consegue rodar aqui</div>
+                <p><strong>1 agente polivalente</strong> cuidando do seu número principal: responde dúvidas de preço, lê fotos enviadas pelo cliente, agenda no Google Agenda e faz follow-up de orçamentos parados no mesmo WhatsApp.</p>
+              </div>
+
+              <div class="plan-list-title">Diferenciais deste nível</div>
               <ul class="plan-list">
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>1 número de WhatsApp</strong> conectado direto pelo QR Code</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>1 agente de IA completo</strong> com leitura de fotos, agenda, Kanban e follow-up</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Acesso imediato</strong> no Pix ou cartão, sem fidelidade e cancelamento em 1 clique</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Atendimento completo em 1 número:</strong> ideal para autônomos, consultórios, lojas e negócios enxutos</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Texto + envio de mídia pronta:</strong> envia seus catálogos, tabelas, fotos e PDFs (até 50 MB) direto no chat</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Painel para até 3 pessoas</strong> acompanharem o funil e assumirem conversas quando precisarem</span></li>
               </ul>
             </div>
-            <a href="https://almai.hubalmeida.com.br/checkout?plan=essencial&amp;cycle=monthly" class="plan-cta primary" data-signup-cta data-checkout-link="essencial" data-plan-key="essencial" data-cycle="monthly" data-cta-location="plan_essencial">Começar no Essencial →</a>
+
+            <div class="plan-cta-wrap">
+              <a href="https://almai.hubalmeida.com.br/checkout?plan=essencial&amp;cycle=monthly" class="plan-cta ink" data-signup-cta data-checkout-link="essencial" data-plan-key="essencial" data-cycle="monthly" data-cta-location="plan_essencial">Começar no Essencial →</a>
+              <div class="plan-cta-micro">Liberação imediata após o pagamento</div>
+            </div>
           </article>
 
-          <!-- Pro -->
-          <article class="plan-card" data-plan-card="pro">
+          <!-- PLANO 2 · PRO ★ MAIS ESCOLHIDO (ATIVO POR PADRÃO NO MOBILE) -->
+          <article class="plan-card featured is-mobile-active" id="plan-card-pro" data-plan-card="pro">
             <div>
               <div class="plan-top-row">
                 <h3 class="plan-name display">Pro</h3>
-                <span class="plan-badge soft">Para equipes</span>
+                <span class="plan-badge hot">★ Mais escolhido</span>
               </div>
-              <p class="plan-desc">Para negócios com mais movimento ou frentes separadas (comercial, agendamento e suporte) que precisam de <strong style="color:var(--tinta);">mais números, mais agentes e envio de voz natural</strong>.</p>
+              <p class="plan-desc">Time de agentes especialistas com a sua voz clonada no WhatsApp.</p>
+
+              <div class="plan-scale-pills" aria-label="Escala do plano Pro">
+                <span class="scale-pill">Até 2 WhatsApps</span>
+                <span class="scale-pill">Até 3 Agentes de IA</span>
+                <span class="scale-pill">Até 10 usuários</span>
+              </div>
+
               <div class="plan-price-wrap">
                 <div class="plan-price-line">
                   <span class="plan-currency">R$</span>
                   <span class="plan-amount display" data-plan="pro" data-monthly="197" data-quarterly="497" data-annual="1.597">197</span>
                   <span class="plan-period" data-period-for="pro">/mês</span>
                 </div>
-                <div class="plan-subnote" data-subnote-for="pro">Cobrança mensal de R$ 197 · sem fidelidade</div>
+                <div class="plan-subnote" data-subnote-for="pro">Cobrança mensal · R$ 197/mês</div>
+
+                <div class="plan-cycle-band" data-cycle-band-for="pro" data-cycle-tone="monthly">
+                  <div class="cycle-band-headline" data-cycle-headline-for="pro">Entrada flexível, sem fidelidade</div>
+                  <ul class="cycle-band-items" data-cycle-items-for="pro">
+                    <li><span class="cb-dot" aria-hidden="true">✦</span><span>Cancele em 1 clique direto no painel quando quiser</span></li>
+                    <li><span class="cb-dot" aria-hidden="true">✦</span><span>Acesso imediato após o pagamento + garantia de 7 dias</span></li>
+                  </ul>
+                </div>
               </div>
+
+              <div class="plan-usecase">
+                <div class="plan-usecase-label">O que você consegue rodar aqui</div>
+                <p><strong>Um time dividido por função</strong> com roteamento automático no WhatsApp. Na prática: <strong>Agente de Vendas</strong> + <strong>Agente de Suporte</strong> + <strong>Agente de Agendamento e Follow-up</strong> trabalhando juntos.</p>
+              </div>
+
+              <div class="plan-list-title">Diferenciais exclusivos sobre o Essencial</div>
               <ul class="plan-list">
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 2 números de WhatsApp e 3 agentes de IA</strong> divididos por função</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Capacidade ampliada</strong> para maior volume diário de conversas e follow-ups</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Envio de áudios com voz natural</strong> para deixar o atendimento ainda mais próximo</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Voz natural clonada inclusa:</strong> o agente responde clientes em áudio usando a sua própria voz</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 3 agentes especialistas com roteamento automático:</strong> cada conversa cai no agente certo sem você intervir</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 2 números de WhatsApp</strong> para separar comercial e suporte ou duas frentes do negócio</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Painel para até 10 pessoas</strong> da equipe operando juntas no CRM e no inbox humano</span></li>
               </ul>
             </div>
-            <a href="https://almai.hubalmeida.com.br/checkout?plan=pro&amp;cycle=monthly" class="plan-cta ink" data-signup-cta data-checkout-link="pro" data-plan-key="pro" data-cycle="monthly" data-cta-location="plan_pro">Ativar plano Pro →</a>
+
+            <div class="plan-cta-wrap">
+              <a href="https://almai.hubalmeida.com.br/checkout?plan=pro&amp;cycle=monthly" class="plan-cta primary" data-signup-cta data-checkout-link="pro" data-plan-key="pro" data-cycle="monthly" data-cta-location="plan_pro">Ativar o plano Pro →</a>
+              <div class="plan-cta-micro">Liberação imediata após o pagamento</div>
+            </div>
           </article>
 
-          <!-- Escala -->
-          <article class="plan-card dark-tier" data-plan-card="escala">
+          <!-- PLANO 3 · ESCALA -->
+          <article class="plan-card dark-tier" id="plan-card-escala" data-plan-card="escala">
             <div>
               <div class="plan-top-row">
                 <h3 class="plan-name display">Escala</h3>
                 <span class="plan-badge dark">Alto volume</span>
               </div>
-              <p class="plan-desc">Para operações robustas, múltiplas unidades ou times comerciais que precisam de <strong style="color:var(--papel);">volume máximo, gestão centralizada e integração por webhooks</strong>.</p>
+              <p class="plan-desc">Operação completa por setor ou filiais integrada aos seus sistemas.</p>
+
+              <div class="plan-scale-pills" aria-label="Escala do plano Escala">
+                <span class="scale-pill is-accent">Até 5 WhatsApps</span>
+                <span class="scale-pill is-accent">Até 10 Agentes de IA</span>
+                <span class="scale-pill">Até 25 usuários</span>
+              </div>
+
               <div class="plan-price-wrap">
                 <div class="plan-price-line">
                   <span class="plan-currency">R$</span>
                   <span class="plan-amount display" data-plan="escala" data-monthly="397" data-quarterly="997" data-annual="3.197">397</span>
                   <span class="plan-period" data-period-for="escala">/mês</span>
                 </div>
-                <div class="plan-subnote" data-subnote-for="escala">Cobrança mensal de R$ 397 · sem fidelidade</div>
+                <div class="plan-subnote" data-subnote-for="escala">Cobrança mensal · R$ 397/mês</div>
+
+                <div class="plan-cycle-band" data-cycle-band-for="escala" data-cycle-tone="monthly">
+                  <div class="cycle-band-headline" data-cycle-headline-for="escala">Flexibilidade mensal, sem fidelidade</div>
+                  <ul class="cycle-band-items" data-cycle-items-for="escala">
+                    <li><span class="cb-dot" aria-hidden="true">✦</span><span>Cancele em 1 clique direto no painel quando quiser</span></li>
+                    <li><span class="cb-dot" aria-hidden="true">✦</span><span>Acesso imediato após o pagamento + garantia de 7 dias</span></li>
+                  </ul>
+                </div>
               </div>
+
+              <div class="plan-usecase">
+                <div class="plan-usecase-label">O que você consegue rodar aqui</div>
+                <p><strong>Operação inteira por setor ou filiais</strong> rodando ao mesmo tempo. Na prática: <strong>Triagem/SDR</strong>, <strong>Vendas</strong>, <strong>Suporte</strong>, <strong>Agendamento</strong>, <strong>Pós-venda/Cobrança</strong> e <strong>Reativação</strong> em até 5 WhatsApps.</p>
+              </div>
+
+              <div class="plan-list-title">Diferenciais exclusivos sobre o Pro</div>
               <ul class="plan-list">
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 5 números de WhatsApp e 10 agentes de IA</strong> rodando em paralelo</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Volume máximo + envio de áudios</strong> com voz natural em toda a operação</span></li>
-                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Agente Gestor + webhooks</strong> para integrar pedidos e dados ao seu sistema</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Até 5 WhatsApps e 10 agentes especialistas</strong> ativos em paralelo por departamento ou unidade</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Voz natural clonada em maior volume</strong> para atender operações de alto giro diário</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Agente Gestor incluso</strong> para coordenar fluxos e manter toda a operação alinhada</span></li>
+                <li><span class="ck" aria-hidden="true">✓</span><span><strong>Ações HTTP personalizadas + Webhooks assinados</strong> para integrar pedidos e dados com seus sistemas</span></li>
               </ul>
             </div>
-            <a href="https://almai.hubalmeida.com.br/checkout?plan=escala&amp;cycle=monthly" class="plan-cta paper" data-signup-cta data-checkout-link="escala" data-plan-key="escala" data-cycle="monthly" data-cta-location="plan_escala">Escolher plano Escala →</a>
+
+            <div class="plan-cta-wrap">
+              <a href="https://almai.hubalmeida.com.br/checkout?plan=escala&amp;cycle=monthly" class="plan-cta paper" data-signup-cta data-checkout-link="escala" data-plan-key="escala" data-cycle="monthly" data-cta-location="plan_escala">Escolher o plano Escala →</a>
+              <div class="plan-cta-micro">Liberação imediata após o pagamento</div>
+            </div>
           </article>
+        </div>
+
+        <!-- Bloco Compacto · Incluso em Todos os Planos (11 recursos · aberto no desktop, acordeão limpo no mobile) -->
+        <div class="vs-wrap reveal" id="value-stack-wrap">
+          <button type="button" class="vs-toggle" id="value-stack-toggle" aria-expanded="false" aria-controls="value-stack-panel">
+            <span class="vs-toggle-left">
+              <span class="vs-check" aria-hidden="true">✓</span>
+              <span>Incluso em todos os planos (11 recursos)</span>
+            </span>
+            <span class="vs-toggle-arrow" aria-hidden="true">Ver ▾</span>
+          </button>
+          <div class="vs-desk-head">
+            <span class="vs-desk-title">✦ Incluso em todos os planos</span>
+            <span class="vs-desk-sub">Do Essencial ao Escala, você entra com a estrutura completa liberada na hora:</span>
+          </div>
+          <div class="vs-panel" id="value-stack-panel">
+            <div class="vs-panel-inner">
+              <div class="vs-grid">
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>WhatsApp 24h via QR Code</strong> conectado em minutos</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Leitura de fotos</strong> enviadas pelos clientes</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Envio de catálogos, PDFs e imagens</strong> (até 50 MB)</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Agendamento ao vivo</strong> no Google Agenda</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Link de pagamento + frete Correios</strong> direto no chat</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>CRM Kanban de 8 etapas</strong> atualizado automaticamente</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Inbox humano com pausa em 1 clique</strong> para assumir na hora</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Memória ativa do lead</strong> lembrando conversas anteriores</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Follow-up automático</strong> para resgatar orçamentos parados</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Simulador Sandbox</strong> para testar antes de ligar no seu número</div></div>
+                <div class="vs-chip"><span class="vs-check" aria-hidden="true">✓</span><div><strong>Analytics no painel</strong> para acompanhar conversas e vendas</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Comparativo Enxuto (6 linhas · Essencial x Pro ★ x Escala) -->
+        <div class="compare-plans-card reveal" id="comparativo-planos">
+          <div class="compare-plans-head">
+            <h3 class="compare-plans-title">Compare Essencial, Pro e Escala</h3>
+            <span class="compare-plans-tag">Visão rápida</span>
+          </div>
+          <table class="compare-table" aria-label="Comparativo entre Essencial, Pro e Escala">
+            <thead>
+              <tr>
+                <th scope="col">Recurso</th>
+                <th scope="col">Essencial</th>
+                <th scope="col" class="col-pro">Pro ★</th>
+                <th scope="col">Escala</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>WhatsApps conectados</td>
+                <td>1 WhatsApp</td>
+                <td class="col-pro">Até 2 WhatsApps</td>
+                <td>Até 5 WhatsApps</td>
+              </tr>
+              <tr>
+                <td>Agentes de IA ativos</td>
+                <td>1 agente completo</td>
+                <td class="col-pro">Até 3 especialistas</td>
+                <td>Até 10 especialistas</td>
+              </tr>
+              <tr>
+                <td>Roteamento entre agentes</td>
+                <td class="cell-muted">—</td>
+                <td class="col-pro cell-yes">✓ Automático</td>
+                <td class="cell-yes">✓ Por setor ou filial</td>
+              </tr>
+              <tr>
+                <td>Usuários no painel</td>
+                <td>Até 3 usuários</td>
+                <td class="col-pro">Até 10 usuários</td>
+                <td>Até 25 usuários</td>
+              </tr>
+              <tr>
+                <td>Voz natural clonada (áudio)</td>
+                <td class="cell-muted">—</td>
+                <td class="col-pro cell-yes">✓ Inclusa</td>
+                <td class="cell-yes">✓ Inclusa (maior volume)</td>
+              </tr>
+              <tr>
+                <td>Agente Gestor + HTTP/Webhooks</td>
+                <td class="cell-muted">—</td>
+                <td class="col-pro cell-muted">—</td>
+                <td class="cell-yes">✓ Incluso</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <!-- Garantia de 7 dias -->
@@ -3664,7 +4191,7 @@
             <h3>Teste sem risco com garantia total de 7 dias.</h3>
             <p>Ative hoje, configure com as regras da sua empresa e teste à vontade no simulador e no seu WhatsApp. Se em até 7 dias você sentir que não fez sentido para a sua rotina, devolvemos <strong style="color:var(--tinta);">100% do valor pago</strong>, sem burocracia.</p>
           </div>
-          <span class="guarantee-pill">✦ 100% de volta · Sem fidelidade</span>
+          <span class="guarantee-pill">✦ 100% de volta · Garantia total</span>
         </div>
       </div>
     </section>
@@ -3837,6 +4364,6 @@
   </footer>
 </div>
 
-<script src="/app.js?v=7.5.1" defer></script>
+<script src="/app.js?v=7.6.0" defer></script>
 </body>
 </html>

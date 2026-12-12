@@ -1255,30 +1255,153 @@
       }
     })();
 
-    // Seletor de ciclo dos planos blindado contra race condition no Price Flip
+    // Seletor de ciclo dos planos (V7.6) + Faixa Dinâmica por Ciclo + Abas Mobile (Pro ★ padrão)
     const billingSwitchEl = document.getElementById('billing-switch');
     const billingBtns = document.querySelectorAll('.billing-btn');
-    const plansGridEl = document.querySelector('.plans-grid');
+    const plansGridEl = document.getElementById('plans-grid') || document.querySelector('.plans-grid');
+    const planTabsMobileEl = document.getElementById('plan-tabs-mobile');
+    const planTabBtns = document.querySelectorAll('.plan-tab-btn');
+    const planCards = document.querySelectorAll('[data-plan-card]');
     const cycleIndexMap = { monthly: '0', quarterly: '1', annual: '2' };
     const periodMap = { monthly: '/mês', quarterly: '/trimestre', annual: '/ano' };
     const subnoteMap = {
       essencial: {
-        monthly: 'Cobrança mensal de R$ 97 · sem fidelidade',
-        quarterly: 'Cobrança trimestral · equivale a R$ 82/mês (-16%)',
-        annual: 'Cobrança anual · equivale a R$ 66/mês (-33%)'
+        monthly: 'Cobrança mensal · R$ 97/mês',
+        quarterly: 'equivale a R$ 82/mês',
+        annual: 'equivale a R$ 66/mês'
       },
       pro: {
-        monthly: 'Cobrança mensal de R$ 197 · sem fidelidade',
-        quarterly: 'Cobrança trimestral · equivale a R$ 165/mês (-16%)',
-        annual: 'Cobrança anual · equivale a R$ 133/mês (-33%)'
+        monthly: 'Cobrança mensal · R$ 197/mês',
+        quarterly: 'equivale a R$ 165/mês',
+        annual: 'equivale a R$ 133/mês'
       },
       escala: {
-        monthly: 'Cobrança mensal de R$ 397 · sem fidelidade',
-        quarterly: 'Cobrança trimestral · equivale a R$ 332/mês (-16%)',
-        annual: 'Cobrança anual · equivale a R$ 266/mês (-33%)'
+        monthly: 'Cobrança mensal · R$ 397/mês',
+        quarterly: 'equivale a R$ 332/mês',
+        annual: 'equivale a R$ 266/mês'
+      }
+    };
+    const cycleBandMap = {
+      essencial: {
+        monthly: {
+          headline: 'Entrada leve, sem fidelidade',
+          items: [
+            'Cancele em 1 clique direto no painel quando quiser',
+            'Acesso imediato após o pagamento + garantia de 7 dias'
+          ]
+        },
+        quarterly: {
+          headline: 'Economize R$ 44 · preço congelado por 3 meses',
+          items: [
+            'Pagamento único trimestral, sem cobrança todo mês',
+            'Acesso imediato na hora + garantia total de 7 dias'
+          ]
+        },
+        annual: {
+          headline: 'Economize R$ 367 · quase 4 meses grátis',
+          items: [
+            'Preço travado por 12 meses, imune a reajustes em 2027',
+            'Todas as atualizações do plano inclusas o ano todo + garantia de 7 dias'
+          ]
+        }
+      },
+      pro: {
+        monthly: {
+          headline: 'Entrada flexível, sem fidelidade',
+          items: [
+            'Cancele em 1 clique direto no painel quando quiser',
+            'Acesso imediato após o pagamento + garantia de 7 dias'
+          ]
+        },
+        quarterly: {
+          headline: 'Economize R$ 94 · preço congelado por 3 meses',
+          items: [
+            'Pagamento único trimestral, sem cobrança todo mês',
+            'Acesso imediato na hora + garantia total de 7 dias'
+          ]
+        },
+        annual: {
+          headline: 'Economize R$ 767 · quase 4 meses grátis',
+          items: [
+            'Preço travado por 12 meses, imune a reajustes em 2027',
+            'Todas as atualizações do plano inclusas o ano todo + garantia de 7 dias'
+          ]
+        }
+      },
+      escala: {
+        monthly: {
+          headline: 'Flexibilidade mensal, sem fidelidade',
+          items: [
+            'Cancele em 1 clique direto no painel quando quiser',
+            'Acesso imediato após o pagamento + garantia de 7 dias'
+          ]
+        },
+        quarterly: {
+          headline: 'Economize R$ 194 · preço congelado por 3 meses',
+          items: [
+            'Pagamento único trimestral, sem cobrança todo mês',
+            'Acesso imediato na hora + garantia total de 7 dias'
+          ]
+        },
+        annual: {
+          headline: 'Economize R$ 1.567 · quase 4 meses grátis',
+          items: [
+            'Preço travado por 12 meses, imune a reajustes em 2027',
+            'Todas as atualizações do plano inclusas o ano todo + garantia de 7 dias'
+          ]
+        }
       }
     };
     const priceFlipTimers = {};
+    let currentMobilePlan = 'pro';
+
+    function renderCycleBand(plan, cycle) {
+      const bandData = cycleBandMap[plan] && cycleBandMap[plan][cycle];
+      if (!bandData) return;
+      const bandEl = document.querySelector('[data-cycle-band-for="' + plan + '"]');
+      const headEl = document.querySelector('[data-cycle-headline-for="' + plan + '"]');
+      const itemsEl = document.querySelector('[data-cycle-items-for="' + plan + '"]');
+      if (bandEl) bandEl.setAttribute('data-cycle-tone', cycle);
+      if (headEl) headEl.textContent = bandData.headline;
+      if (itemsEl) {
+        itemsEl.innerHTML = bandData.items.map((txt) => (
+          '<li><span class="cb-dot" aria-hidden="true">✦</span><span>' + escapeHtml(txt) + '</span></li>'
+        )).join('');
+      }
+    }
+
+    function applyMobilePlanTab(planKey, isUserClick) {
+      if (!PLAN_CATALOG[planKey]) return;
+      currentMobilePlan = planKey;
+      if (plansGridEl) plansGridEl.setAttribute('data-active-plan', planKey);
+      planTabBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-plan-tab') === planKey;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      planCards.forEach((card) => {
+        const active = card.getAttribute('data-plan-card') === planKey;
+        card.classList.toggle('is-mobile-active', active);
+      });
+      if (isUserClick) {
+        sendPixelCustom('PlanTabSelect', { plan: planKey, cycle: currentCycle });
+        sendControlTrack('plan_select', { label: 'plan_tab_' + planKey, plan_code: planKey, billing_cycle: currentCycle }, false);
+      }
+    }
+
+    if (planTabsMobileEl) {
+      planTabsMobileEl.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('.plan-tab-btn') : null;
+        if (!btn) return;
+        applyMobilePlanTab(btn.getAttribute('data-plan-tab'), true);
+      });
+    } else {
+      planTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyMobilePlanTab(btn.getAttribute('data-plan-tab'), true);
+        });
+      });
+    }
 
     function applyBillingCycle(cycle, isUserClick) {
       if (!periodMap[cycle]) return;
@@ -1311,6 +1434,7 @@
           amt.textContent = nextPrice;
           if (per) per.textContent = periodMap[cycle];
           if (sub && subnoteMap[plan]) sub.textContent = subnoteMap[plan][cycle];
+          renderCycleBand(plan, cycle);
         };
 
         if (isUserClick && cycleChanged && !REDUCED_MOTION) {
@@ -1354,6 +1478,11 @@
     }
 
     const initialAttr = getAttribution();
+    if (initialAttr.plan && PLAN_CATALOG[initialAttr.plan]) {
+      applyMobilePlanTab(initialAttr.plan, false);
+    } else {
+      applyMobilePlanTab('pro', false);
+    }
     if (initialAttr.cycle && periodMap[initialAttr.cycle]) {
       applyBillingCycle(initialAttr.cycle, false);
     } else {
@@ -1362,10 +1491,10 @@
 
     // 1) PageView (Pixel + CAPI + Mini Clarity)
     sendDualMetaEvent('PageView', {
-      content_name: 'ALM AI LP V7.5',
+      content_name: 'ALM AI LP V7.6',
       content_category: 'saas'
     }, true, false);
-    sendControlTrack('pageview', { label: 'lp_v75_open' }, false);
+    sendControlTrack('pageview', { label: 'lp_v76_open' }, false);
 
     // 2) ViewContent quando #planos entra em foco
     const plansEl = document.getElementById('planos');
@@ -1380,7 +1509,7 @@
                 if (firedViewContent) return;
                 firedViewContent = true;
                 const vcData = {
-                  content_name: 'Planos ALM AI V7.5',
+                  content_name: 'Planos ALM AI V7.6',
                   content_category: 'saas_plan',
                   content_type: 'product',
                   content_ids: ['alm_ai_essencial', 'alm_ai_pro', 'alm_ai_escala']
@@ -1472,6 +1601,7 @@
         !target ||
         target.hasAttribute('data-signup-cta') ||
         target.classList.contains('billing-btn') ||
+        target.classList.contains('plan-tab-btn') ||
         target.classList.contains('faq-trigger') ||
         target.classList.contains('push-dot') ||
         target.classList.contains('tab-pill') ||
